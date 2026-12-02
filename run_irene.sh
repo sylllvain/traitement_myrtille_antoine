@@ -14,11 +14,11 @@
 #  prorata du nombre de coeurs (-c). -c 32 = ~57 Go ; -c 128 = noeud entier.
 #  Si le job est tue faute de memoire (OOM), augmenter -c.
 #
-#  Variables lues par le programme : directory_input (termine par '/'),
-#  prefix_string, tintv_dmpin_string, tbgn_dmpin_string, tend_dmpin_string,
-#  nb_fil_string (vide = calcule ; sinon doit valoir (tend-tbgn)/tintv+1),
-#  moy_temps_string (0/1/2, defaut 1) et duree_moy_string (s, defaut 1800).
-#  Les autres options restent codees en dur dans le programme principal.
+#  Parametres : namelist stat_arps.nml du repertoire de soumission (ou
+#  namelist_file=...) ; y mettre directory_input en chemin absolu sur le
+#  scratch. Les variables d'environnement directory_input, prefix_string,
+#  tintv/tbgn/tend_dmpin_string, nb_fil_string, moy_temps_string et
+#  duree_moy_string, si elles sont definies, remplacent la namelist.
 #  Les sorties sont ecrites dans OUTDIR (par defaut le repertoire de soumission) ;
 #  NaN/Inf y sont ecrits -999. (nan2m999.sh et TECDAT_M999).
 #=======================================================================
@@ -39,20 +39,14 @@ cd "$SUBMIT_DIR" || exit 1
 # Environnement : memes modules que pour 'make' (bibliotheques Intel et MKL)
 module load intel mkl 2>/dev/null || echo "Attention : 'module load intel mkl' a echoue" >&2
 
-# 1. Parametres du programme ; directory_input doit se terminer par '/'
-#    Mettre les donnees sur le scratch (Lustre), pas sur le home.
-export directory_input="${directory_input:-$CCCSCRATCHDIR/BRfoc/}"
-case "$directory_input" in */) ;; *) directory_input="$directory_input/" ;; esac
-export prefix_string=${prefix_string:-BRfoc}
-export tintv_dmpin_string=${tintv_dmpin_string:-300}
-export tbgn_dmpin_string=${tbgn_dmpin_string:-0}
-export tend_dmpin_string=${tend_dmpin_string:-300}
-export nb_fil_string=${nb_fil_string:-}
-# Moyenne temporelle des sorties HETEROGENY (Champs_y, Champs_y_soil, Profil_moy_y) :
-#   0 = pas de moyenne (une zone par fichier), 1 = moyenne sur tous les fichiers,
-#   2 = moyenne par periodes de duree_moy_string secondes (periode incomplete ignoree)
-export moy_temps_string=${moy_temps_string:-1}
-export duree_moy_string=${duree_moy_string:-1800}
+# 1. Fichier de parametres (namelist) ; directory_input y est en chemin absolu
+#    (donnees sur le scratch Lustre, pas sur le home)
+export namelist_file="${namelist_file:-$SUBMIT_DIR/stat_arps.nml}"
+case "$namelist_file" in /*) ;; *) namelist_file="$SUBMIT_DIR/$namelist_file" ;; esac
+if [ ! -f "$namelist_file" ]; then
+    echo "Fichier namelist $namelist_file introuvable." >&2
+    exit 1
+fi
 
 OUTDIR="${OUTDIR:-$SUBMIT_DIR}"
 mkdir -p "$OUTDIR" || exit 1
@@ -71,12 +65,12 @@ if [ ! -x "$EXE" ]; then
     echo "Executable $EXE introuvable : lancer 'make' d'abord." >&2
     exit 1
 fi
-if [ ! -d "$directory_input" ]; then
+if [ -n "${directory_input:-}" ] && [ ! -d "$directory_input" ]; then
     echo "Repertoire de donnees $directory_input introuvable." >&2
     exit 1
 fi
 
-echo "Debut : $(date)   donnees : $directory_input   sorties : $OUTDIR"
+echo "Debut : $(date)   namelist : $namelist_file   sorties : $OUTDIR"
 
 # 3. Lancement dans OUTDIR (/usr/bin/time -v donne le pic memoire dans le fichier .e)
 cd "$OUTDIR" || exit 1

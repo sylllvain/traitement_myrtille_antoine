@@ -1,21 +1,33 @@
 !*****************************************************************************
 
-
        Program moyenne
 
-      
 !*****************************************************************************
 
-
 ! PURPOSE :
+!   Statistiques des sorties LES ARPS-MuSICA (fichiers <prefix>.binNNNNNN
+!   et <prefix>.musNNNNNN) : profils moyens, moments, flux, quadrants,
+!   hauteur de CLA, spectres/ondelettes, autocorrelations, champs moyennes
+!   en y (HETEROGENY). Parametres : namelist stat_arps.nml (cf. LIRE_PARAMETRES).
+!
+! PLAN DU PROGRAMME PRINCIPAL
+!   1. Declarations
+!   2. Parametres (namelist, environnement) et periodes de moyenne
+!   3. Grille, allocations, initialisations, ouverture des fichiers
+!   4. Boucle sur les fichiers (lecture ARPS/MuSICA, statistiques par fichier)
+!   5. Moyennes temporelles et statistiques finales
+!   6. Ecriture des sorties
+!   7. Liberation de la memoire
+!   8. Sous-programmes internes (lecture des parametres)
 
-! Sortie des resultats lus dans le fichier restart sous format tecplot
+!=======================================================================
+!  1. DECLARATIONS
+!=======================================================================
 
       use ieee_arithmetic
 
       USE I_TECIO
       USE tecio_m999        ! NaN/Inf -> -999 dans les .plt binaires
-      !Include "tecio.f90"
       USE precision_wavelet
 
       IMPLICIT none
@@ -26,7 +38,7 @@
 
 	  PARAMETER(Cpair=1010., Lvapr=2.50078E6, Md=0.028966) !Md=mol_weight_air
 
-      REAL omega,lattitude,pi,Ugeo,Vgeo,lat,phi,sinphi,cosphi
+      REAL omega,lattitude,pi,Ugeo,Vgeo,phi
 
       PARAMETER (phi=0.,Ugeo=0.0,Vgeo=0.0) !hetero
       PARAMETER (omega=0.0000727, lattitude=43.11, pi=3.141592654)
@@ -37,17 +49,11 @@
 
       INTEGER :: nzsoil            ! Number of grid points in the soil  
 
-      CHARACTER*80 typ
-
       INTEGER nb_fil,hdmpinopt
 
 	  REAL Hcanopee
 
-	  INTEGER icorrel,jcorrel,kcorrel
-
 	  REAL nb_filinv
-
-      INTEGER nxny
 
       CHARACTER (LEN=666) :: hdmpftrailer
 
@@ -62,7 +68,6 @@
       CHARACTER (LEN=666) :: hisfile(nhisfile_max)
 
       CHARACTER (LEN=666) :: hisfile_musica(nhisfile_max)
-
 
       REAL, allocatable ::  u( :, :, :)	! Total u-velocity (m/s)
 
@@ -85,9 +90,6 @@
       REAL, allocatable ::  pt( :, :, :)	! Total w-velocity (m/s)
 
       REAL, allocatable ::  p( :, :, :)	! Total w-velocity (m/s)
-
-
-
 
       REAL, allocatable ::  ventmoytp(:,:)		!
 
@@ -207,8 +209,6 @@
                wcI(:,:,:),wcII(:,:,:),wcIII(:,:,:),wcIV(:,:,:),wcInb(:,:,:),wcIInb(:,:,:),wcIIInb(:,:,:),wcIVnb(:,:,:),&
                wcIm(:,:,:),wcIIm(:,:,:),wcIIIm(:,:,:),wcIVm(:,:,:),wcInbm(:,:,:),wcIInbm(:,:,:),wcIIInbm(:,:,:),wcIVnbm(:,:,:)
 
-
-
       REAL, allocatable :: x( :),y( :),z( :),zp( :, :, :)
       REAL, allocatable ::  zpsoil( :, :, :)	! Physical height coordinate defined at
                                ! w-point of the soil (m).
@@ -287,12 +287,9 @@
       REAL, allocatable ::tsoil(:,:,:)
       REAL, allocatable ::qsoil(:,:,:)
 
-
       REAL, allocatable ::  qv( :, :, :)	! Water vapor specific humidity (kg/kg)
 
-
       REAL, allocatable ::  qvsfc( :, :)	! Effective S. H. at the surface (kg/kg)
-
 
       REAL, allocatable ::umoycts(:,:)        ! Work arrays
       REAL, allocatable ::vmoycts(:,:)        ! Work arrays
@@ -301,8 +298,6 @@
 	  REAL, ALLOCATABLE ::	xscal(:),yscal(:),zpscal(:,:,:)
 	  REAL, allocatable :: j1( :, :, :),j2( :, :, :),j3( :, :, :),j3inv( :, :, :)
 	  REAL, allocatable :: nsqed( :, :, :),rprntl( :, :, :)
-
-       INTEGER :: onvf
 
 	  REAL, ALLOCATABLE :: uwsous( :, :, :),vwsous( :, :, :)
 	  REAL, ALLOCATABLE :: wptsous( :, :, :),wqvsous( :, :, :),wpolsous( :, :, :)
@@ -315,23 +310,17 @@
 
 !-----------------------------------------------------------------------
 
-	  REAL nxnyinv,nxnyinv2,truc,truc2,nyinv
+	  REAL nxnyinv,nxnyinv2,truc,nyinv
 
-      INTEGER	i,j,k,l, iostat, ios1, ios2, ios3, istat,kref,zzz
+      INTEGER	i,j,k,l, istat,kref
 
 	  CHARACTER (LEN=80) :: timsnd
-
-      INTEGER :: tmstrln
-
-      CHARACTER (LEN=666) :: file_name_u,file_name_v,file_name_w,file_name_t,file_name_q,file_name_c,file_name_rn,file_name_hsens,file_name_le,file_name_co2,file_name_tsoil,file_name_qsoil,file_name_ts
 
 	  REAL :: rho00,theta0
       REAL, ALLOCATABLE :: ustar(:),wstar(:),wstarm(:),thetastar(:),thetavstar(:),zLobuk(:,:),qvstar(:),polstar(:),max_ptgrad(:),max_qvgrad(:),max_polgrad(:),ptgrad(:,:)
 
 	  REAL, ALLOCATABLE :: vent_musica(:),pression_musica(:),temp_musica(:),qv_musica(:),co2_musica(:),radsw_musica(:),radlwin_musica(:),dirvent_musica(:)
 	  REAL, ALLOCATABLE :: tsoil_musica(:,:),qsoil_musica(:,:)
-      !        REAL :: radsw_musica2,radlwin_musica2 ![CARO]
-      !       REAL, ALLOCATABLE :: tsoil_musica2(:),qsoil_musica2(:) ![CARO]
 
      INTEGER :: Nkcorrel
      INTEGER, allocatable :: kkcorrel(:)
@@ -340,8 +329,6 @@
 
       INTEGER :: Nxtraces,Nxcorrel
       INTEGER, allocatable :: txtraces(:),txcorrel(:)
-
-      REAL :: utmp,vtmp,wtmp,ptmp,pttmp,qvtmp,poltmp
 
       REAL, ALLOCATABLE :: uxkl(:,:,:)
       REAL, ALLOCATABLE :: ucartxkl(:,:,:)
@@ -372,9 +359,6 @@
       REAL, ALLOCATABLE :: pt3xkl(:,:,:)
       REAL, ALLOCATABLE :: qv3xkl(:,:,:)
       REAL, ALLOCATABLE :: pol3xkl(:,:,:)
-      !REAL, ALLOCATABLE :: u4xkl(:,:,:)
-      !REAL, ALLOCATABLE :: v4xkl(:,:,:)
-      !REAL, ALLOCATABLE :: w4xkl(:,:,:)
       REAL, ALLOCATABLE :: uwsousxkl(:,:,:)
       REAL, ALLOCATABLE :: vwsousxkl(:,:,:)
       REAL, ALLOCATABLE :: wptsousxkl(:,:,:)
@@ -403,7 +387,6 @@
       REAL, ALLOCATABLE :: TsCshadexkl(:,:,:)
         
       !Pour la normalisation
-      REAL :: theta0my,rho00my,wstarmy,ustarmy,wstarmmy,thetastarmy,qvstarmy,polstarmy,pbldepthmy,wscalmeanmy,uscalmeanmy,vscalmeanmy
       REAL, ALLOCATABLE :: ptmoymy(:),qvmoymy(:)
 
       INTEGER :: Ncenters
@@ -415,8 +398,6 @@
       REAL, allocatable :: time_per(:), ustar_per(:), wstar_per(:), wstarm_per(:), &
                            thetastar_per(:), thetavstar_per(:), qvstar_per(:), polstar_per(:)
 
-      INTEGER :: fph
-
       !Fin ajouts Myrtille
 
 	    REAL :: HH,mm
@@ -426,13 +407,6 @@
 	    INTEGER :: HHmm
       
       REAL, ALLOCATABLE :: time_arps(:),time_arps2(:)
-
-      real,dimension(:),allocatable           :: xq,yq
-      real,dimension(:),allocatable           :: xl,yl
-      real,dimension(:),allocatable            :: u1D,w1D,t1D,q1D,c1D
-      real,dimension(:,:,:),allocatable  :: u_interp,w_interp,t_interp,q_interp,c_interp
-      integer,dimension(:),allocatable           :: nq
-      INTEGER :: np,line,Nline
 
       INTEGER :: MMM
       INTEGER :: nx2,ny2,f,it,kt
@@ -463,7 +437,6 @@
       REAL, ALLOCATABLE, DIMENSION(:,:,:,:) :: spectre_wavelet_0h_wc,spectre_wavelet_1h_wc
       REAL, ALLOCATABLE, DIMENSION(:,:,:,:) :: fspectre_wavelet_0h_wc,fspectre_wavelet_1h_wc
       REAL(stnd_double_wave), ALLOCATABLE, DIMENSION(:,:,:) :: spectre_wavelet_0h_temp,spectre_wavelet_1h_temp
-      REAL(stnd_double_wave), ALLOCATABLE, DIMENSION(:,:,:) :: fspectre_wavelet_0h_temp,fspectre_wavelet_1h_temp
       REAL(stnd_double_wave), ALLOCATABLE, DIMENSION(:) :: log2_periode_temp,log2_scale_temp,COI_0h_temp,COI_1h_temp
       REAL, ALLOCATABLE, DIMENSION(:,:,:) :: log2_periode,log2_scale,COI_0h,COI_1h
       INTEGER :: nx_tree,Pow2_sonic,Nscale,N0h_new,N1h_new,block_0h,block_1h
@@ -471,29 +444,15 @@
 	CHARACTER (LEN=666) :: wavname
 	INTEGER :: nv
 
-
       INTEGER :: itcorrel,ktcorrel,demi_largeur_zone,center,height_max
       REAL, allocatable ::  Ruu2d( :, :, :, :, :, :)	!
       REAL, allocatable ::  Rww2d( :, :, :, :, :, :)	!
-      !REAL, allocatable ::  Rpp2d( :, :, :, :, :, :)	!
-      !REAL, allocatable ::  Rwu2d( :, :, :, :, :, :)	!
-      !REAL, allocatable ::  Rtt2d( :, :, :, :, :, :)	!
-      !REAL, allocatable ::  Rwt2d( :, :, :, :, :, :)	!
-      !REAL, allocatable ::  Ruul( :, :, :, :, :, :)	!
-      !REAL, allocatable ::  Rwwl( :, :, :, :, :, :)	!
-      !REAL, allocatable ::  Rttl( :, :, :, :, :, :)	!
       REAL, allocatable ::  ufull (:,:,:,:)
       REAL, allocatable ::  wfull (:,:,:,:)
-      !REAL, allocatable ::  pfull (:,:,:,:)
-      !REAL, allocatable ::  ptfull(:,:,:,:)
       REAL, allocatable ::  umoyt(:,:,:)
       REAL, allocatable ::  wmoyt(:,:,:)
-      !REAL, allocatable ::  pprtmoyt(:,:,:)
-      !REAL, allocatable ::  ptprtmoyt(:,:,:)
       REAL, allocatable ::  uprime2(:,:,:)
       REAL, allocatable ::  wprime2(:,:,:)
-      !REAL, allocatable ::  pprime2(:,:,:)
-      !REAL, allocatable ::  ptprime2(:,:,:)
       
       REAL wuratio
 
@@ -513,9 +472,6 @@
   INTEGER spectre, animation, wavelet, autocorrel, heterogeny
   INTEGER n_veg_layer,n_species_max
 
-  LOGICAL OK
-
-
   CHARACTER ficdyn*6
 
 !-----------------------------------------------------------------------
@@ -523,26 +479,21 @@
 !  TECPLOT
 !
 !-----------------------------------------------------------------------
-      INTEGER*4   Debug,III,NPts,NElm,DIsDouble,VIsDouble,ShareConnectivity
-      INTEGER*4   IMax,JMax,KMax   
+      INTEGER*4   Debug,III,DIsDouble,VIsDouble,ShareConnectivity
+      INTEGER*4   KMax
       CHARACTER*1 NULCHAR
-      INTEGER*4   Zero
       POINTER     (NullPtr,Null)
       INTEGER*4   Null(*)
       INTEGER*4   StrandID,ParentZn
-      INTEGER*4   SharingZone(3)
       REAL*8      SolTime
-      INTEGER*4,allocatable,dimension(:,:) :: NM
       CHARACTER*50 title_zone,zone_nb
       INTEGER ii,jj,kk
 
-      INTEGER LL
       real,allocatable,dimension(:,:)::temm1,temm2,temm3,temm4,temm5,temm6,temm7
       LOGICAL res
 
     CHARACTER*666 directory_input
-    CHARACTER*666 env_string
-    INTEGER env_stat, nb_fil_temps
+    INTEGER nb_fil_temps
 
 !-----------------------------------------------------------------------
 !
@@ -554,10 +505,7 @@
 
   hinfmt = 1  ! Data format set to 1 for unformatted binary
 
-!  nt = nb_fil  -> deplace apres la lecture de nb_fil dans l'environnement
-
 !. -- formats
-
 
  6000 FORMAT('Les dimensions sont : nx = ',I10,', ny = ',I10,', nz = ',&
 
@@ -573,172 +521,16 @@
 
       'fichier "',A,'" : iostat = ',I10)
 
+!=======================================================================
+!  2. PARAMETRES (namelist stat_arps.nml, variables d'environnement)
+!=======================================================================
+
+      CALL lire_parametres()
 
 !-----------------------------------------------------------------------
-!
-!       Debut de l'execution
-!
+!  2.1 Periodes de moyenne temporelle (moy_temps)
 !-----------------------------------------------------------------------
 
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-
-      CALL GET_ENVIRONMENT_VARIABLE('directory_input',directory_input)
-      read(directory_input,'(a)') directory_input
-      print *,'###directory_input=',directory_input
-
-      Hcanopee = 30.	! Hauteur de la canopee (m)
-
-	  typ = 'flat'!'topo'		! Type de terrain 'flat' ou 'topo'
-
-!-----------------------------------------------------------------------
-!     Parametres lus dans l'environnement (cf. run.sh / run_irene.sh)
-!     Valeur par defaut (entre parentheses) si la variable est absente :
-!       prefix_string      : prefixe des fichiers ARPS ('BRfoc') ->
-!                            <prefix>.bingrdbas, <prefix>.bin<temps>...
-!       tintv_dmpin_string : intervalle entre fichiers, s (300)
-!       tbgn_dmpin_string  : temps du premier fichier, s (0)
-!       tend_dmpin_string  : temps du dernier fichier, s (300)
-!       nb_fil_string      : nombre de fichiers ((tend-tbgn)/tintv+1) ;
-!                            doit etre coherent avec tbgn/tend/tintv
-!-----------------------------------------------------------------------
-
-      hdmpfheader = 'BRfoc'
-      CALL GET_ENVIRONMENT_VARIABLE('prefix_string',env_string,status=env_stat)
-      IF (env_stat == 0 .AND. len_trim(env_string) > 0) hdmpfheader = trim(adjustl(env_string))
-      grdbasfn = trim(hdmpfheader)//'.bingrdbas'   ! fichier etat de base et grille (binaire)
-
-	  hdmpinopt = 1		! 1 - Data are at a constant time interval given start and end time
-									! 2 - Data are explicitly listed
-
-	  hdmpftrailer = ''		! Whatever character string following the time in the hostory file name (hdmpinopt=1)
-
-      tintv_dmpin = 300.0	! Time interval between history data dumps used (hdmpinopt=1)
-      CALL GET_ENVIRONMENT_VARIABLE('tintv_dmpin_string',env_string,status=env_stat)
-      IF (env_stat == 0 .AND. len_trim(env_string) > 0) THEN
-        read(env_string,*,iostat=env_stat) tintv_dmpin
-        IF (env_stat /= 0) STOP 'tintv_dmpin_string illisible'
-      ENDIF
-
-      tbgn_dmpin = 0.	! Time at which input history data begins (hdmpinopt=1)
-      CALL GET_ENVIRONMENT_VARIABLE('tbgn_dmpin_string',env_string,status=env_stat)
-      IF (env_stat == 0 .AND. len_trim(env_string) > 0) THEN
-        read(env_string,*,iostat=env_stat) tbgn_dmpin
-        IF (env_stat /= 0) STOP 'tbgn_dmpin_string illisible'
-      ENDIF
-
-      tend_dmpin = 300.	! Time at which input history data ends (hdmpinopt=1)
-      CALL GET_ENVIRONMENT_VARIABLE('tend_dmpin_string',env_string,status=env_stat)
-      IF (env_stat == 0 .AND. len_trim(env_string) > 0) THEN
-        read(env_string,*,iostat=env_stat) tend_dmpin
-        IF (env_stat /= 0) STOP 'tend_dmpin_string illisible'
-      ENDIF
-
-      IF (tintv_dmpin <= 0. .OR. tend_dmpin < tbgn_dmpin) &
-        STOP 'Il faut tintv_dmpin > 0 et tend_dmpin >= tbgn_dmpin'
-
-      ! Nombre de fichiers implique par les temps (meme regle que GTHINFNS)
-      nb_fil_temps = floor((tend_dmpin + 0.01*tintv_dmpin - tbgn_dmpin)/tintv_dmpin) + 1
-
-      nb_fil = nb_fil_temps    ! Nombre de fichiers pour la moyenne en temps
-      CALL GET_ENVIRONMENT_VARIABLE('nb_fil_string',env_string,status=env_stat)
-      IF (env_stat == 0 .AND. len_trim(env_string) > 0) THEN
-        read(env_string,*,iostat=env_stat) nb_fil
-        IF (env_stat /= 0) STOP 'nb_fil_string illisible'
-      ENDIF
-      IF (nb_fil /= nb_fil_temps) THEN
-        print *,'ERREUR : nb_fil =',nb_fil,' mais (tend-tbgn)/tintv+1 =',nb_fil_temps
-        STOP 'nb_fil incoherent avec tbgn_dmpin, tend_dmpin, tintv_dmpin'
-      ENDIF
-      nt = nb_fil
-
-      ! moy_temps_string : moyenne temporelle des sorties HETEROGENY (1)
-      !   0 = pas de moyenne (chaque fichier), 1 = tous les fichiers,
-      !   2 = par periodes de duree_moy secondes
-      moy_temps = 1
-      CALL GET_ENVIRONMENT_VARIABLE('moy_temps_string',env_string,status=env_stat)
-      IF (env_stat == 0 .AND. len_trim(env_string) > 0) THEN
-        read(env_string,*,iostat=env_stat) moy_temps
-        IF (env_stat /= 0) STOP 'moy_temps_string illisible'
-      ENDIF
-      ! duree_moy_string : duree des periodes de moyenne pour moy_temps = 2, s (1800)
-      duree_moy = 1800.
-      CALL GET_ENVIRONMENT_VARIABLE('duree_moy_string',env_string,status=env_stat)
-      IF (env_stat == 0 .AND. len_trim(env_string) > 0) THEN
-        read(env_string,*,iostat=env_stat) duree_moy
-        IF (env_stat /= 0) STOP 'duree_moy_string illisible'
-      ENDIF
-
-      print *,'### prefix=',trim(hdmpfheader),'  nb_fil=',nb_fil,'  tbgn_dmpin=',tbgn_dmpin, &
-              '  tend_dmpin=',tend_dmpin,'  tintv_dmpin=',tintv_dmpin
-      print *,'### moy_temps=',moy_temps,'  duree_moy=',duree_moy
-       
-	    dz=14.3!21.4
-	    kcanopee = 12
-	    kref = 13
-        n_veg_layer = 10
-        n_species_max = 3  !/!\ CHANGE !!!!!!
-
-    !PARAMETRES A CALCULER
-	  spectre = 0		    ! si 1 sortie de donnees pour le calcul du spectre sinon 0
-	  wavelet = 0		    ! si 1 sortie de donnees pour le calcul wavelet sinon 0
-      autocorrel = 0        ! si 1 sortie de donnees pour le calcul des autocorrelations
-	  heterogeny = 1       ! si 1 sortie de donnees coupes et champs avec y differencie
-      animation = 0		    ! si 1 sortie de donnees pour l'animation sinon 0
-	  rotation = 1		    ! si 1 rotation sur horizontale
-	  coupe = 0		        ! coupe sylvain, peut valoir -1 ou 0 ou 1
-      musica =1 
-      trbisotp = 0
-
-
-    !PARAMETRES WAVELET
-        !MMM=100; !basse resolution pour spectre
-        MMM=800; !haute resolution pour spectre
-    	!wavname='DOG';
-    	wavname='MORLET'
-        nv=10 !number of voice per octave
-
-    !PARAMETRES AUTOCORREL
-	  icorrel = 75		! coordonnee i du point d'autocorrelation
-	  jcorrel = 85		! coordonnee j du point d'autocorrelation
-	  kcorrel = 13		! coordonnee k du point d'autocorrelation
-      Nkcorrel=1
-      ALLOCATE(kkcorrel(Nkcorrel))
-      !kkcorrel(1)=4 !7.5 m
-      kkcorrel(1)=12 !30 m
-      !kkcorrel(3)=26 !122 m
-
-      demi_largeur_zone = 110
-      ! ATTENTION, NXTRACES et TXTRACES servent aussi pour lautocorrelation
-
- dtbig = 0.3 !pour cftmix
- prantl=1. !pour cftmix
-
-    !PARAMETRES HETEROGENY
-        ! Pour fichier de sortie avec les profils moyennés sur y uniquement
-        ! Sortir les profils à tous les pas de temps et toutes les hauteurs, pour les x choisis.
-      !Attention, txtraces(1) et txtraces(Nxtraces) sont utilisés pour le calcul des radiations au milieu du champs et au milieu de la canopée
-      !Pour chaque centre, tous les txcorrels sont sortis. 
-      !La fig est centree sur le centre et regarde la correlation au point indique.
-      !Decalage de 500 mailles pour avoir la continuite en trailing
-      Nxcorrel=1!13!8
-      txcorrel = (/ 0 /) !(/ -250, -100, -80, -60, -40, -20, 0, 20, 40, 60, 80, 100, 250 /)!(/ 1636, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 380, 515, 650, 750, 770, 790, 810, 830, 850, 870, 910, 930, 950, 1050, 1253 /)
-      !centers = (/ 180, 515, 850, 1253 /) !lisieres a 180, 850 reels, milieu a 1342 plutot 
-      centers = (/ 310, 350, 390, 550, 842, 1035, 1135, 1235, 1295, 1335, 1375 /) !soustraire les 500 dus au decalage
-      Ncenters = 11
-      !centers = (/ 140, 180, 220, 810, 850, 890, 1050, 1342 /) !soustraire les 500 dus au decalage
-      height_max = 36 !z max pour les autocorrelations
-      !-20h, -10h, -8h, -6h, -4h, -2h, 0h, 2h, 4h, 6h, 8h, 10h, 20h pour chaque lisière
-      !avec en plus le milieu du champs de mais 515 et le milieu de la foret 1253
-      Nxtraces = 3
-      ALLOCATE(txtraces(Nxtraces))
-      !txtraces(1)=516!535!milieu clairiere
-      !txtraces(2)=851!770!80!770!80!97 !première maille forêt
-      !txtraces(3)=1300!860!89 !milieu bois
-      txtraces(1)=76!535!milieu clairiere
-      txtraces(2)=108!770!80!770!80!97 !première maille forêt
-      txtraces(3)=159!860!89 !milieu bois
-        
-      !-----------------------------------------------------------------
       ! Periodes de moyenne temporelle des sorties HETEROGENY (Champs_y,
       ! Champs_y_soil, Profil_moy_y ; coupes_xz et coupes_xy_* : 1er fichier de chaque
       ! periode). Periode iper = fichiers per_deb(iper)..per_fin(iper).
@@ -746,7 +538,6 @@
       !   moy_temps = 1 : une seule periode, tous les fichiers
       !   moy_temps = 2 : periodes de nint(duree_moy/tintv_dmpin) fichiers ;
       !                   une periode incomplete en fin de serie est ignoree
-      !-----------------------------------------------------------------
       SELECT CASE (moy_temps)
       CASE (0)
         nfper = 1
@@ -783,12 +574,13 @@
       WRITE(63,*)'dernier fichier de chaque periode :',per_fin
       CLOSE(63)
 
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-! Obtain the grid dimensions from input data.
+!=======================================================================
+!  3. GRILLE, ALLOCATIONS, INITIALISATIONS
+!=======================================================================
 
-!	WRITE(6,'(5x,a/)') 'Nom du fichier etat de bas et grille (binaire) fich.grb.. : '
-!
-!    READ(5,'(a)') grdbasfn
+!-----------------------------------------------------------------------
+!  3.1 Dimensions de la grille
+!-----------------------------------------------------------------------
 
     grdbasfn = trim(directory_input) // trim(grdbasfn)
     hdmpfheader = trim(directory_input) // trim(hdmpfheader)
@@ -810,8 +602,10 @@
 
   WRITE(6,'(3(a,i5))') 'nx =',nx,', ny=',ny,', nz=',nz
 
-
 !-----------------------------------------------------------------------
+!  3.2 Allocation des tableaux
+!-----------------------------------------------------------------------
+
       allocate ( zpsoil( nx, ny, nzsoil),stat=istatus)	!Physical height coordinate defined at
                                ! w-point of the soil (m). 
       allocate ( qsoil_arps(nx,ny,nzsoil,0:nstyps),stat=istatus)	!Soil moisture (m**3/m**3) 
@@ -903,7 +697,6 @@
       ALLOCATE (rnflx_3d(nx,ny,nz))
       ALLOCATE (dragflx_3d(nx,ny,nz))
       ALLOCATE (as_veg_3d(nx,ny,nz))
-!      ALLOCATE (pbldpth(nx,ny))
       ALLOCATE (TsC(nx,ny,nz),TsC_sun(nx,ny,nz),TsC_shade(nx,ny,nz))
       ALLOCATE (tsoil(nx,ny,nzsoil))
       ALLOCATE (qsoil(nx,ny,nzsoil))
@@ -959,9 +752,6 @@ IF (HETEROGENY.EQ.1) THEN
       allocate ( pt3xkl(nx,nz,nb_fil), stat=istatus )
       allocate ( qv3xkl(nx,nz,nb_fil), stat=istatus )
       allocate ( pol3xkl(nx,nz,nb_fil), stat=istatus )
-      !allocate ( u4xkl(nx,nz,nb_fil), stat=istatus )
-      !allocate ( v4xkl(nx,nz,nb_fil), stat=istatus )
-      !allocate ( w4xkl(nx,nz,nb_fil), stat=istatus )
       allocate ( uwsousxkl(nx,nz,nb_fil), stat=istatus )
       allocate ( vwsousxkl(nx,nz,nb_fil), stat=istatus )
       allocate ( wptsousxkl(nx,nz,nb_fil), stat=istatus )
@@ -995,32 +785,18 @@ ENDIF
 
 IF(AUTOCORREL.EQ.1) THEN
       allocate(Ruu2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      !allocate(Rtt2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      !allocate(Rwt2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
       allocate(Rww2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      !allocate(Rpp2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      !allocate(Rwu2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      !allocate(Ruul(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      !allocate(Rttl(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      !allocate(Rwwl(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
       WRITE(*,*)"allocation of Rxx done"
       allocate(ufull(nx,ny,height_max,nb_fil),stat=istatus)
       allocate(wfull(nx,ny,height_max,nb_fil),stat=istatus)
-      !allocate(pfull(nx,ny,nz,nb_fil),stat=istatus)
-      !allocate(ptfull(nx,ny,nz,nb_fil),stat=istatus)
       WRITE(*,*)"allocation of xfull done"
       allocate(umoyt(nx,ny,height_max),stat=istatus)
-      !allocate(ptprtmoyt(nx,ny,nz),stat=istatus)
       allocate(wmoyt(nx,ny,height_max),stat=istatus)
-      !allocate(pprtmoyt(nx,ny,nz),stat=istatus)
       allocate(uprime2(nx,ny,height_max),stat=istatus)
-      !allocate(ptprime2(nx,ny,nz),stat=istatus)
       allocate(wprime2(nx,ny,height_max),stat=istatus)
-      !allocate(pprime2(nx,ny,nz),stat=istatus)
       WRITE(*,*)"full allocation done"
 ENDIF
     ALLOCATE(ustar(nb_fil),wstar(nb_fil),wstarm(nb_fil),thetastar(nb_fil),thetavstar(nb_fil),zLobuk(nz,nb_fil),qvstar(nb_fil),polstar(nb_fil),max_ptgrad(nb_fil),max_qvgrad(nb_fil),max_polgrad(nb_fil),ptgrad(nz,nb_fil))
-
 
       umoycts=0.
       vmoycts=0.
@@ -1046,17 +822,8 @@ ENDIF
 	  j2=0.
 	  j3=0.
 
-!-------------------------------------------------------------------------------
-
-!
-!	WRITE(*,*)'flat OR topo ?'
-!
-! 	READ(5,FMT='(A)') typ
-!
-!	WRITE(*,*)'Number of files for the time average ?'
-!
-!	READ(5,FMT='(I4)') nb_fil
-!
+!-----------------------------------------------------------------------
+!  3.3 Noms des fichiers ARPS
 !-----------------------------------------------------------------------
 
   CALL get_input_file_names(hinfmt,grdbasfn,hisfile,nb_fil,&
@@ -1065,7 +832,8 @@ ENDIF
 							nhisfile_max)
 
 !-----------------------------------------------------------------------
-!	Mise a zero des grandeurs var(k) servant a calculer les sommes
+!  3.4 Mise a zero des sommes
+!-----------------------------------------------------------------------
 
 	uscal = 0.0
 	vscal = 0.0
@@ -1084,30 +852,15 @@ ENDIF
 
 IF (AUTOCORREL.EQ.1) THEN
     Ruu2d		= 0.0
-    !Rtt2d		= 0.0
-    !Rwt2d		= 0.0
     Rww2d		= 0.0
-    !Rpp2d		= 0.0
-    !Rwu2d		= 0.0
-    !Ruul		= 0.0
-    !Rttl		= 0.0
-    !Rwwl		= 0.0
     ufull       = 0.0
     wfull       = 0.0
-    !pfull       = 0.0
-    !ptfull      = 0.0
     umoyt       = 0.0
     wmoyt       = 0.0
-    !pprtmoyt    = 0.0
-    !ptprtmoyt    = 0.0
     uprime2       = 0.0
     wprime2       = 0.0
-    !pprime2    = 0.0
-    !ptprime2    = 0.0
 
 ENDIF
-
-
 
  IF (ANIMATION.EQ.1) THEN
 
@@ -1232,8 +985,6 @@ ENDIF
                wcI(nx,nz,nb_fil),wcII(nx,nz,nb_fil),wcIII(nx,nz,nb_fil),wcIV(nx,nz,nb_fil),wcInb(nx,nz,nb_fil),wcIInb(nx,nz,nb_fil),wcIIInb(nx,nz,nb_fil),wcIVnb(nx,nz,nb_fil),&
                wcIm(nx,nz,nb_fil),wcIIm(nx,nz,nb_fil),wcIIIm(nx,nz,nb_fil),wcIVm(nx,nz,nb_fil),wcInbm(nx,nz,nb_fil),wcIInbm(nx,nz,nb_fil),wcIIInbm(nx,nz,nb_fil),wcIVnbm(nx,nz,nb_fil))
 
-
-
       ventmoytp = 0.		! 
       vent2moytp = 0.		! 
       umoytp = 0.		! 
@@ -1336,7 +1087,6 @@ ENDIF
      tsurf=0
      pbldpth_moytp=0.
 
-
       x=0.
 	  y=0.
 	  z=0.
@@ -1422,9 +1172,9 @@ ENDIF
       wcIIInbm=0.
       wcIVnbm=0.
 
-!-------------------------------------------------------------------------------
-! LECTURE MuSICA
-!-------------------------------------------------------------------------------
+!-----------------------------------------------------------------------
+!  3.5 Fichiers MuSICA : noms, ouverture de input_musica*.dat
+!-----------------------------------------------------------------------
 
   CALL get_input_file_names_musica(hinfmt,grdbasfn,hisfile_musica,nb_fil,&
                             hdmpinopt,hdmpfheader,hdmpftrailer,&
@@ -1448,7 +1198,6 @@ ENDIF
        ALLOCATE(vent_musica(nb_fil),dirvent_musica(nb_fil),pression_musica(nb_fil),temp_musica(nb_fil),qv_musica(nb_fil),&
                  co2_musica(nb_fil),radsw_musica(nb_fil),radlwin_musica(nb_fil))
        ALLOCATE(tsoil_musica(nzsoil,nb_fil),qsoil_musica(nzsoil,nb_fil))
-    !        ALLOCATE(tsoil_musica2(nzsoil),qsoil_musica2(nzsoil)) ![CARO]
        vent_musica=0.
         dirvent_musica=0.
         pression_musica=0.
@@ -1459,12 +1208,12 @@ ENDIF
         radlwin_musica=0.
         tsoil_musica=0.
         qsoil_musica=0.
-    !        radsw_musica2=0. ! [CARO]
-    !        radlwin_musica2=0. ! [CARO]
-    !        tsoil_musica2=0. ! [CARO]
-    !        qsoil_musica2=0. ! [CARO]
 
     ENDIF
+
+!-----------------------------------------------------------------------
+!  3.6 Spectres et ondelettes : allocations
+!-----------------------------------------------------------------------
 
     IF (SPECTRE.EQ.1) THEN
 	nx2=(nx)/2;
@@ -1476,7 +1225,6 @@ ENDIF
 		spectre_moy_tt(nx2,nz,nb_fil),spectre_moy_qq(nx2,nz,nb_fil),spectre_moy_cc(nx2,nz,nb_fil),&
 		spectre_moy_uw(nx2,nz,nb_fil),spectre_moy_wt(nx2,nz,nb_fil),spectre_moy_wq(nx2,nz,nb_fil),spectre_moy_wc(nx2,nz,nb_fil))
     ENDIF
-
 
     IF (WAVELET.EQ.1) THEN
         dx = x(2)-x(1)
@@ -1537,10 +1285,11 @@ ENDIF
 	ALLOCATE(fspectre_wavelet_1h_wc(Nscale,N1h_new,nz,nb_fil))
 
     ENDIF
-    
 
+!-----------------------------------------------------------------------
+!  3.7 HETEROGENY : ouverture des fichiers de coupes (coupes_xz, coupes_xy_*)
+!-----------------------------------------------------------------------
 
-  !Modif Myrtille
   IF (HETEROGENY.EQ.1) THEN
   
   OPEN(96, FILE = "coupes_xz.plt", FORM = "formatted", STATUS = "unknown", IOSTAT = istat)
@@ -1585,30 +1334,16 @@ ENDIF
                   "TKE" "winddir" &
                   "uw" "wpt" "wqv" "wpol"'
  ENDIF
-   !Fin modif
 
-!-------------------------------------------------------------------------------
-!-------------------------------------------------------------------------------
-!*******************************************************************************
-!-------------------------------------------------------------------------------
-!-------------------------------------------------------------------------------
-!*******************************************************************************    
-!-------------------------------------------------------------------------------
-!-------------------------------------------------------------------------------
-!*******************************************************************************
+!=======================================================================
+!  4. BOUCLE SUR LES FICHIERS (l = 1..nb_fil)
+!=======================================================================
+
 	  DO l=1,nb_fil
-!*******************************************************************************
-!-------------------------------------------------------------------------------
-!-------------------------------------------------------------------------------
-!*******************************************************************************
-!-------------------------------------------------------------------------------
-!-------------------------------------------------------------------------------
-!*******************************************************************************
-!-------------------------------------------------------------------------------
-!-------------------------------------------------------------------------------
-!*******************************************************************************
-!-------------------------------------------------------------------------------
-!-------------------------------------------------------------------------------
+
+!-----------------------------------------------------------------------
+!  4.1 Lecture du fichier ARPS l
+!-----------------------------------------------------------------------
 
       uprt=0.
       vprt=0.
@@ -1663,7 +1398,6 @@ ENDIF
       tem2=0.
       tem3=0.
 
-
 	    IF (hdmpinopt.eq.2) THEN
 
 		 WRITE(6,'(5x,a/)') 'Nom du fichier historique fich.rs.. : '
@@ -1676,8 +1410,6 @@ ENDIF
 
 		lenfil = len_trim(filename)
 
-
-	  
         CALL dtaread(nx,ny,nz,nzsoil,nstyps,                              &
            hinfmt, nchin,grdbasfn,lengbf,                         &
 		   filename,lenfil, time,                                 &
@@ -1696,8 +1428,6 @@ ENDIF
 
            ireturn, tem1, tem2, tem3)
 
-
-	  
          curtim = time
          
          time_arps(l) = Hour+(curtim+minute*60.)/3600.
@@ -1705,7 +1435,6 @@ ENDIF
 
          print *,'### FILE, time ===',filename,time_arps(l),Hour,minute,curtim
          
-
     u = uprt + ubar
 
 	v = vprt + vbar
@@ -1745,8 +1474,10 @@ ENDIF
 	  ENDDO
 	  ENDDO
 	ENDIF
-	
-!	Calcul de u,v,w aux points scalaires
+
+!-----------------------------------------------------------------------
+!  4.2 Vitesses aux points scalaires
+!-----------------------------------------------------------------------
 
     CALL avgx (u,0,nx,ny,nz,1,nx-1,1,ny-1,2,nz-1,uscal)
 
@@ -1774,9 +1505,9 @@ ENDIF
 
         print *,'##### dx=',x(2)-x(1)
 
-!-------------------------------------------------------------------------------
-! LECTURE MuSICA
-!-------------------------------------------------------------------------------
+!-----------------------------------------------------------------------
+!  4.3 Lecture du fichier MuSICA l
+!-----------------------------------------------------------------------
 
 	IF (hdmpinopt.eq.2) THEN
 
@@ -1790,7 +1521,6 @@ ENDIF
 
     inquire( file=trim(filename), exist=res )
     
-
     IF (res) THEN
 
     lenfil = len_trim(filename)
@@ -1862,8 +1592,10 @@ ELSE !If res==0, ie no mus file found
 
 ENDIF !MuSICA filse not found
 
-!-------------------------------------------------------------------------------
-!-------------------------------------------------------------------------------
+!-----------------------------------------------------------------------
+!  4.4 Hauteurs, jacobien, rotation, stabilite, flux sous-maille
+!-----------------------------------------------------------------------
+
     OPEN(80,file='hauteur.dat',form='formatted')
 
 	DO k=1,nz
@@ -1903,7 +1635,6 @@ IF (ROTATION.EQ.1) THEN
 	  thetamoycts(k,l)=ATAN(vmoycts(k,l)/umoycts(k,l))
 
     ! AJOUT MYRTILLE, cf fonctions angleRotation et averageAngle dans statistiques.py sur Ysysinstru
-    !IF (HETEROGENY.EQ.1) THEN
     DO i=1, nx-1
       DO j=1, ny-1
         tem5(i,j,k)=ATAN(vscal(i,j,k)/uscal(i,j,k))
@@ -1916,14 +1647,11 @@ IF (ROTATION.EQ.1) THEN
        ENDDO
       thetaxkl(i,k,l)=ATAN(SUM(SIN(tem5(i,2:ny-1,k)))/SUM(COS(tem5(i,2:ny-1,k)))) !pas besoin de diviser par le nombre de valeurs, ca s’annule
       
-      !thetaxkl(i,k,l) = ATAN(SUM(vscal(i,2:ny-1,k))/(ny-2)/(SUM(uscal(i,2:ny-1,k))/(ny-2)))
     ENDDO
-    !ENDIF
     ! FIN AJOUT
 
-
 	ENDDO
-    print *,'#### angle rotation canopy top = ',thetamoycts(kcorrel,l)*180/3.141592654
+    print *,'#### angle rotation canopy top = ',thetamoycts(kref,l)*180/3.141592654
 
 	uscalcart = uscal
 	vscalcart = vscal
@@ -1937,13 +1665,8 @@ print *,"vscal is nan before rotation?",ANY(ieee_is_nan(vscal))
     DO j=1,ny-1
     DO i=1,nx-1
     
-   ! IF (HETEROGENY.EQ.1) THEN
 	uscal(i,j,k) = uscalcart(i,j,k)*COS(thetaxkl(i,k,l))+vscalcart(i,j,k)*SIN(thetaxkl(i,k,l))
 	vscal(i,j,k) = vscalcart(i,j,k)*COS(thetaxkl(i,k,l))-uscalcart(i,j,k)*SIN(thetaxkl(i,k,l))
-!	ELSEIF (HETEROGENY.EQ.0) THEN
-!    uscal(i,j,k) = uscalcart(i,j,k)*COS(thetamoycts(k,l))+vscalcart(i,j,k)*SIN(thetamoycts(k,l))
-!	vscal(i,j,k) = vscalcart(i,j,k)*COS(thetamoycts(k,l))-uscalcart(i,j,k)*SIN(thetamoycts(k,l))
-!    ENDIF
 
     END DO
     END DO
@@ -1959,7 +1682,6 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
         usflx(i,j) = usflx(i,j)*COS(thetaxkl(i,2,l))+vsflx(i,j)*SIN(thetaxkl(i,2,l))
     ENDDO
     ENDDO
-
 
    ELSE
         uscalcart=uscal
@@ -1986,12 +1708,9 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
 
 !-----------------------------------------------------------------------
 !
-! height of PBL top
+! Flux sous-maille (SOUSMAILLE_momentum, SOUSMAILLE_scalaire)
 !
 !-----------------------------------------------------------------------
-
-!   CALL pbldepth(nx,ny,nz, u+ubar,v+vbar,w,ptprt,qv+qvbar,ptbar, zp,j3,shflx_tot,        &
-!                  pbldpth,kcanopee)
 
     dx=x(2)-x(1)
     dy=y(2)-y(1)
@@ -2018,9 +1737,9 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
 	                      kmv,rprntl,wpolsous,&
 	                      tem1,tem2,tem3,tem4)
 
-!--------------------------------------------------------------------
-! Impression animation avec tecplot
-!--------------------------------------------------------------------
+!-----------------------------------------------------------------------
+!  4.5 Animation (animation = 1)
+!-----------------------------------------------------------------------
 
  IF (ANIMATION.EQ.1) THEN
 
@@ -2033,7 +1752,6 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
 
 	enddo
 	enddo
-
 
     !
     WRITE (83,*)'ZONE T="CHAMPS',l,'temps" I=', nx-1,'J=',39
@@ -2085,7 +1803,6 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
        write(84,*) yscal(j)/Hcanopee, zpscal(i,j,k)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k)
 	enddo
 	enddo
-
 
     !
     ! Open Instant_TS.plt and write the header information.
@@ -2169,8 +1886,6 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
       enddo
       enddo
 
-
-
       III       = (nx-1)*(ny-1)
       DIsDouble = 0
 
@@ -2208,13 +1923,9 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
 
  ENDIF
 
-!--------------------------------------------------------------------
-!	DEALLOCATE ( xscal)
-!	DEALLOCATE ( yscal)
-
-!--------------------------------------------------------------------
-! Ecriture de fichiers pour le calcul des spectres
-!--------------------------------------------------------------------
+!-----------------------------------------------------------------------
+!  4.6 Spectres (spectre = 1)
+!-----------------------------------------------------------------------
 
  IF (SPECTRE.EQ.1) THEN
 
@@ -2231,6 +1942,10 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
 	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,pol,MMM,krad(:,:,l),spectre_rad_wc(:,:,l),kmoy(:,:,l),spectre_moy_wc(:,:,l))
     
  ENDIF !spectre
+
+!-----------------------------------------------------------------------
+!  4.7 Ondelettes (wavelet = 1)
+!-----------------------------------------------------------------------
 
 IF (WAVELET.EQ.1) THEN
 
@@ -2340,7 +2055,6 @@ IF (WAVELET.EQ.1) THEN
 	DEALLOCATE(spectre_wavelet_1h_temp)
 	DEALLOCATE(log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
 
-
 	DO k=2,nz-1
 	DO it=1,Nscale-1
 		fspectre_wavelet_0h_uu(it,:,k,l)=0.5*(spectre_wavelet_0h_uu(it,:,k,l)+spectre_wavelet_0h_uu(it+1,:,k,l)) * &
@@ -2406,8 +2120,11 @@ IF (WAVELET.EQ.1) THEN
 	ENDDO
 	ENDDO
 
-
 ENDIF !wavelet
+
+!-----------------------------------------------------------------------
+!  4.8 Autocorrelations : stockage des champs (autocorrel = 1)
+!-----------------------------------------------------------------------
 
 IF(AUTOCORREL.EQ.1) THEN
            
@@ -2420,8 +2137,6 @@ DO k=2,height_max
    DO i=1,nx-500-1
       ufull(i,j,k,l) = uscal(i+500,j,k)
       wfull(i,j,k,l) = wscal(i+500,j,k)
-      !pfull(:,:,:,l) = pprt(:,:,:)
-      !ptfull(:,:,:,l) = ptprt(:,:,:)
       umoyt(i,j,k) = umoyt(i,j,k) + uscal(i+500,j,k)
       wmoyt(i,j,k) = wmoyt(i,j,k) + wscal(i+500,j,k)
    ENDDO
@@ -2440,35 +2155,15 @@ DO k=2,height_max
 ENDDO
 ENDDO
 
-
-!DO j=2,ny-1
-!DO k=2,height_max
-!   DO i=2,nx-1sor
-!      ufull(i,j,k,l) = uscal(i,j,k)
-!      wfull(i,j,k,l) = wscal(i,j,k)
-!      !pfull(:,:,:,l) = pprt(:,:,:)
-!      !ptfull(:,:,:,l) = ptprt(:,:,:)
-!      umoyt(i,j,k) = umoyt(i,j,k) + uscal(i,j,k)
-!      wmoyt(i,j,k) = wmoyt(i,j,k) + wscal(i,j,k)
-!   ENDDO
-!ENDDO
-!ENDDO
-
 ENDIF
 
- !Ajout Myrtille 18/04/24 pour debug les wavelets quand plusieurs fichiers dans la boucle l
-!DEALLOCATE ( xscal )
-!DEALLOCATE ( yscal )
-
-
-!--------------------------------------------------------------------
+!-----------------------------------------------------------------------
+!  4.9 Statistiques moyennees sur x-y (STATISTIQUE)
+!-----------------------------------------------------------------------
 
 	CALL STATISTIQUE(nx,ny,nz,nzsoil,uscal,vscal,wscal,&
 
-!            !modification myrtille
-!            l,nb_fil,Nttraces,time_arps,tttraces,&
             Nxtraces,txtraces,&
-!            !fin modification
   
             p,pt,qv,pol,tke,shflx_3d,latflx_3d,co2flx_3d,rnflx_3d,&
 	           TsC,TsC_sun,TsC_shade,tsoil,qsoil,&
@@ -2508,6 +2203,10 @@ ENDIF
 			   
 			   )
 
+!-----------------------------------------------------------------------
+!  4.10 MuSICA : forcages et flux moyens (input_musica*.dat)
+!-----------------------------------------------------------------------
+
 	IF (MUSICA.EQ.1) THEN
 
        point_mesure = 25.0 !41.5 ! [CARO]
@@ -2544,10 +2243,6 @@ ENDIF
       			      ((zpscal(1,1,k)-point_mesure)*(polbar(i,j,k-1)+polprt(i,j,k-1)) + &
       				  (point_mesure-zpscal(1,1,k-1))*(polbar(i,j,k)+polprt(i,j,k)))&
       				  /(zpscal(1,1,k)-zpscal(1,1,k-1))
-                        !                  radsw_musica = radsw_musica + radsw(i,j)
-                        !                  radlwin_musica = radlwin_musica + radlwin(i,j)
-                        !                  tsoil_musica(:) = tsoil_musica(:) + tsoil(i,j,:)
-                        !                  qsoil_musica(:) = qsoil_musica(:) + qsoil(i,j,:)
 			ENDDO
 			ENDDO
 		  ENDIF
@@ -2555,8 +2250,6 @@ ENDIF
 ! [CARO]
                 DO j=1,ny-1
                 DO i=1,nx-1
-      !              radsw_musica = radsw_musica + radsw(i,j)
-      !              radlwin_musica = radlwin_musica + radlwin(i,j)
       tsoil_musica(:,l) = tsoil_musica(:,l) + tsoil(i,j,:)
       qsoil_musica(:,l) = qsoil_musica(:,l) + qsoil(i,j,:)
                   ENDDO
@@ -2564,7 +2257,6 @@ ENDIF
 radsw_musica(l) = SUM(radsw(1:nx-1,1:ny-1))
 radlwin_musica(l) = SUM(radlwin(1:nx-1,1:ny-1))
 ![\CARO]
-
 
 IF (l.eq.1) THEN
 OPEN ( 12, FILE = 'as_veg.plt', FORM = 'formatted')
@@ -2595,10 +2287,6 @@ dragflx_3d(:,:,:) = as_veg_3d(:,:,:) / (1 + pi/2) * 0.2 * uscal(:,:,:) * SQRT(us
        radlwin_musica(l) = radlwin_musica(l)/((nx-1)*(ny-1))
        tsoil_musica(:,l) = tsoil_musica(:,l)/((nx-1)*(ny-1))-273.15
        qsoil_musica(:,l) = qsoil_musica(:,l)/((nx-1)*(ny-1))
-!       radsw_musica2 = radsw_musica2/((nx-1)*(ny-1)) ![CARO]
-!       radlwin_musica2 = radlwin_musica2/((nx-1)*(ny-1)) ![CARO]
-!       tsoil_musica2 = tsoil_musica2/((nx-1)*(ny-1))-273.15 ![CARO]
-!       qsoil_musica2 = qsoil_musica2/((nx-1)*(ny-1)) ![CARO]
 
 	   HH = Hour+int((curtim+minute*60.)/3600.) 
        mm = nint(((curtim+minute*60.)/3600.-int((curtim+minute*60)/3600.))*60.)
@@ -2612,28 +2300,11 @@ dragflx_3d(:,:,:) = as_veg_3d(:,:,:) / (1 + pi/2) * 0.2 * uscal(:,:,:) * SQRT(us
 
 	   WRITE(34,'(I4,1(",",I4),21(",",F14.8))')YEAR,JDAY,HH+MM/60.,tsoil_musica(:,l),qsoil_musica(:,l)
 
-!write(*,*) '[CARO]'
-!write(*,*) zpsoil(1,1,1:nzsoil)
-!write(*,*) tsoil_musica(:)
-!write(*,*) tsoil_musica2(:)
-!write(*,*) tsoil_musica2(:)+273.15
-!write(*,*) qsoil_musica(:)
-!write(*,*) qsoil_musica2(:)
-!write(*,*) radsw_musica,radsw_musica2
-!write(*,*) radlwin_musica,radlwin_musica2
-!write(*,*) '[\CARO]'
-
-
-
-       !print *,'#######',MOD(ATAN2(5.,0.),2*3.141592654)*180./3.141592654,dirvent_musica
 	ENDIF   
 
-
-!----------------------------------------------------------------------!
-!
-!            MYRTILLE : création tableaux moyennes sur y               !
-!
-!----------------------------------------------------------------------!
+!-----------------------------------------------------------------------
+!  4.11 HETEROGENY : sommes sur y des champs (tableaux *xkl)
+!-----------------------------------------------------------------------
 
 IF (HETEROGENY.EQ.1) THEN
 DO i=2,nx-1
@@ -2647,7 +2318,6 @@ rh_3dmyr(i,j,k) = (qv(i,j,k) + qvbar(i,j,k)) * 101325 / &
 ENDDO
 ENDDO
 ENDDO
-
 
     DO i=2, nx-1
       DO k=1, nz-1
@@ -2687,16 +2357,6 @@ ENDDO
         qv3xkl(i,k,l) = SUM(qv(i,2:ny-1,k)**3)
         pol3xkl(i,k,l) = SUM(pol(i,2:ny-1,k)**3)
         !Calcul des écarts-types normalisés par la moyenne locale
-        !u2xkl(i,k,l) = SQRT(SUM((uscal(i,2:ny-1,k)-uxkl(i,k,l))**2))/(ny-2)/uxkl(i,k,l)
-        !v2xkl(i,k,l) = SQRT(SUM((vscal(i,2:ny-1,k)-vxkl(i,k,l))**2))/(ny-2)/vxkl(i,k,l)
-        !w2xkl(i,k,l) = SQRT(SUM((wscal(i,2:ny-1,k)-wxkl(i,k,l))**2))/(ny-2)/wxkl(i,k,l)
-        !pt2xkl(i,k,l) = SQRT(SUM((pt(i,2:ny-1,k)-ptxkl(i,k,l))**2))/(ny-2)/ptxkl(i,k,l)
-        !qv2xkl(i,k,l) = SQRT(SUM((qv(i,2:ny-1,k)-qvxkl(i,k,l))**2))/(ny-2)/qvxkl(i,k,l)
-        !pol2xkl(i,k,l) = SQRT(SUM((pol(i,2:ny-1,k)-polxkl(i,k,l))**2))/(ny-2)/polxkl(i,k,l)
-        !Calcul des kurtosis (à normaliser par quoi ?)
-        !u4xkl(i,k,l) = SUM((uscal(i,2:ny-1,k)-uxkl(i,k,l))**4)/(ny-2)
-        !v4xkl(i,k,l) = SUM((vscal(i,2:ny-1,k)-vxkl(i,k,l))**4)/(ny-2)
-        !w4xkl(i,k,l) = SUM((wscal(i,2:ny-1,k)-wxkl(i,k,l))**4)/(ny-2)
         !Calcul des flux (sous-maille et flux totaux)
         uwsousxkl(i,k,l) = SUM(uwsous(i,2:ny-1,k))
         vwsousxkl(i,k,l) = SUM(vwsous(i,2:ny-1,k))
@@ -2753,14 +2413,13 @@ ENDDO
     write(*,*) 'tableaux .xkl créés pour l=',l
 ENDIF !HETEROGENY
 
-	!JtAir = cpair*JtAir/((zp(1,1,kref+1)-zp(1,1,2))*(x(nx-1)-x(1))*(y(ny-1)-y(1)))
-	!JqAir = Lvapr*JqAir/((zp(1,1,kref+1)-zp(1,1,2))*(x(nx-1)-x(1))*(y(ny-1)-y(1)))
+!-----------------------------------------------------------------------
+!  4.12 Hauteur de la CLA et echelles (u*, w*, theta*, q*, c*)
+!-----------------------------------------------------------------------
 
             CALL pbldepth_moy_old(nz,ptmoytp(:,l),qvmoytp(:,l),ptbar(1,1,:),zp(1,1,:),       &
                               pbldpth_moytp(l),kcanopee)
             
-
-
                         DO k=2,nz
         DO i=1,3
 			   rnflxmoytp_can(l,i) = rnflxmoytp_can(l,i) + rnflxmoytp(k,l,i)
@@ -2770,21 +2429,11 @@ ENDIF !HETEROGENY
         ENDDO
 			ENDDO
                         
-      			!print *,'H, LE, CO2, Rn, Zi',shflxmoytp_can,latflxmoytp_can,co2flxmoytp_can,rnflxmoytp_can,pbldpth_moytp
-			!print *,'flux H, LE, CO2',rhobar(5,5,kref)*cpair*(wptmoytp(kref)+wptsousmoytp(kref)),&
-			!                          rhobar(5,5,kref)*Lvapr*(wqvmoytp(kref)+wqvsousmoytp(kref)),&
-			!						  (rhobar(5,5,kref)/Md)*(wpolmoytp(kref)+wpolsousmoytp(kref))
-			!print *,'H, LE, CO2, Rn, sol',shflxmoytp(1),latflxmoytp(1),co2flxmoytp(1),rnflxmoytp(1)
-			!print *,'JtAir, JqAir',JtAir,JqAir
             rho00 = rhobar(5,5,kref)
 
 			theta0 = ptbar(5,5,kref) + ptmoytp(kref,l)
-			!wstar(l) = (9.81*pbldpth_moytp(l)*((shflxmoytp_can(l)+shflxmoytp(1,l))/(Cpair*rho00)+0.608*(latflxmoytp_can(l)+latflxmoytp(1,l))/(Lvapr*rho00)))**(1./3.)
 
 			wstar(l) = (9.81*pbldpth_moytp(l)*(wptmoytp(kref,l)+wptsousmoytp(kref,l)+0.608*wqvmoytp(kref,l)+0.608*wqvsousmoytp(kref,l))/((ptbar(1,1,kref)+ptmoytp(kref,l))*(1+0.608*qvmoytp(kref,l))))**(1./3.)
-
-           !zLobuk(k,l) = zpscal(1,1,k)/(-SQRT(SQRT(uwmoytp(k,l)**2+vwmoytp(k,l)**2))**3*(ptbar(1,1,k)+ptmoytp(k,l))*(1+0.608*qvmoytp(k,l))/(0.40*9.81*(wptmoytp(k,l)+wptsousmoytp(k,l)+0.608*wqvmoytp(k,l)+0.608*wqvsousmoytp(k,l))))
-
 
 			ustar(l) = SQRT(SQRT((uwmoytp(kref,l)+uwsousmoytp(kref,l))**2+(vwmoytp(kref,l)+vwsousmoytp(kref,l))**2))
             
@@ -2801,15 +2450,18 @@ ENDIF !HETEROGENY
                         PRINT *,"l, zref, wstar, pbldpth_moytp, ustar, uwmoytp, uwsousmoytp, vwmoytp, vwsousmoytp, wstarm, uwsousmoytp(kref+1,l), uwxkl, uwsousxkl"
                         PRINT *,l,zpscal(1,1,kref),wstar(l),pbldpth_moytp(l),ustar(l),uwmoytp(kref,l),uwsousmoytp(kref,l),vwmoytp(kref,l),vwsousmoytp(kref,l),wstarm(l),uwsousmoytp(kref+1,l),uwxkl(10,kref,l),uwsousxkl(10,kref,l)
 
+!-----------------------------------------------------------------------
+!  4.13 HETEROGENY : coupes instantanees x-z et x-y (premier fichier de chaque periode)
+!-----------------------------------------------------------------------
+
 IF (HETEROGENY.EQ.1) THEN
-  !Modification Myrtille : écriture champs x-y à t fixé
+  !Ecriture des champs x-y à t fixé
   !p, qv, pt, pol sont les perturbations par rapport à l’état initial.
   !il faut donc retirer la moyenne de cette perturbation sur la coupe pour avoir p’ pt’ qv’ pol’
 
   nxnyinv = 1./ (((nx-2)*(ny-2)))
 
   IF (ANY(per_deb(1:Nper)==l)) THEN !instantanes au premier fichier de chaque periode de moyenne
-!  IF (ANY(tttraces(1:Nttraces)==l)) THEN !pour moyenne temporelle en python par la suite, sur tous les pas de temps de tttraces
 
   WRITE(96,*) 'ZONE T="t=',time_arps(l),'", I=',nx-2,'J=',nz
   DO k=1, nz
@@ -2918,26 +2570,16 @@ ENDIF
 
 DEALLOCATE ( xscal )
 DEALLOCATE ( yscal )
-!------------------------------------------------------------------------------
-!------------------------------------------------------------------------------
-!******************************************************************************!------------------------------------------------------------------------------
-!------------------------------------------------------------------------------
-!******************************************************************************
-!------------------------------------------------------------------------------
-!------------------------------------------------------------------------------
-!******************************************************************************
-    ENDDO !nbfile
-!******************************************************************************
-!------------------------------------------------------------------------------
-!------------------------------------------------------------------------------
-!******************************************************************************
-!------------------------------------------------------------------------------
-!******************************************************************************
-!------------------------------------------------------------------------------
-!------------------------------------------------------------------------------
-!------------------------------------------------------------------------------
 
-    !Modif Myrtille
+    ENDDO ! fin de la boucle sur les fichiers
+
+!=======================================================================
+!  5. MOYENNES TEMPORELLES ET STATISTIQUES FINALES
+
+!-----------------------------------------------------------------------
+!  5.1 Fermeture des fichiers de coupes
+!-----------------------------------------------------------------------
+
 IF (HETEROGENY.EQ.1) THEN
     CLOSE(97)
     CLOSE(98)
@@ -2948,8 +2590,10 @@ IF (HETEROGENY.EQ.1) THEN
     DEALLOCATE(ptmoymy)
     DEALLOCATE(qvmoymy)
 ENDIF
-    !Fin modif
 
+!-----------------------------------------------------------------------
+!  5.2 Spectres : cospectra.plt
+!-----------------------------------------------------------------------
 
 IF (SPECTRE.EQ.1) THEN
         OPEN ( 12, FILE = 'cospectra.plt', FORM = 'formatted')
@@ -2987,8 +2631,6 @@ IF (SPECTRE.EQ.1) THEN
 
         CLOSE(12)
 
-
-
       Debug=0
 
       allocate(temmm1(MMM,nz-1,nb_fil),temmm2(MMM,nz-1,nb_fil),temmm3(MMM,nz-1,nb_fil),temmm4(MMM,nz-1,nb_fil),&
@@ -2999,7 +2641,6 @@ IF (SPECTRE.EQ.1) THEN
       ficdyn='cospec'
       WRITE ( UNIT = timsnd, FMT = '(i6.6)') Nint( curtim)
 
-      
       filename = trim(ficdyn) // trim(timsnd) // '.plt'//NULCHAR
 
       I = TECINI112('Spectrum'//NULCHAR, &
@@ -3046,7 +2687,6 @@ IF (SPECTRE.EQ.1) THEN
                     Null, &
                     Null, &
                     ShareConnectivity)
-      
       
       do k=2,nz-1
       do f=2,MMM
@@ -3115,7 +2755,6 @@ IF (SPECTRE.EQ.1) THEN
                     Null, &
                     ShareConnectivity)
       
-      
       do k=2,nz-1
       do f=2,nx2
          temmm1(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)
@@ -3161,6 +2800,9 @@ IF (SPECTRE.EQ.1) THEN
 		spectre_moy_uw,spectre_moy_wt,spectre_moy_wq,spectre_moy_wc)
 ENDIF !spectre
 
+!-----------------------------------------------------------------------
+!  5.3 Ondelettes : sorties
+!-----------------------------------------------------------------------
 
 IF (WAVELET.EQ.1) THEN
 
@@ -3237,6 +2879,9 @@ IF (WAVELET.EQ.1) THEN
 
 ENDIF !wavelet
 
+!-----------------------------------------------------------------------
+!  5.4 Autocorrelations : moyennes, variances, coefficients
+!-----------------------------------------------------------------------
 
 IF (AUTOCORREL.EQ.1) THEN
 
@@ -3249,8 +2894,6 @@ IF (AUTOCORREL.EQ.1) THEN
           DO k=2,height_max
             umoyt(i,j,k) = umoyt(i,j,k)*nb_filinv
             wmoyt(i,j,k) = wmoyt(i,j,k)*nb_filinv
-            !pprtmoyt(i,j,k) = pprtmoyt(i,j,k)*nb_filinv
-            !ptprtmoyt(i,j,k) = ptprtmoyt(i,j,k)*nb_filinv
           ENDDO
         ENDDO
       ENDDO
@@ -3271,10 +2914,6 @@ IF (AUTOCORREL.EQ.1) THEN
                   ktcorrel = kkcorrel(kt)
                   Ruu2d(i,j,k,center,it,kt) = Ruu2d(i,j,k,center,it,kt) + (ufull(itcorrel,j,ktcorrel,l) - umoyt(itcorrel,j,ktcorrel)) * (ufull(i,j,k,l) - umoyt(i,j,k))
                   Rww2d(i,j,k,center,it,kt) = Rww2d(i,j,k,center,it,kt) + (wfull(itcorrel,j,ktcorrel,l) - wmoyt(itcorrel,j,ktcorrel)) * (wfull(i,j,k,l) - wmoyt(i,j,k))
-                  !Rpp2d(i,j,k,center,it,kt) = Rpp2d(i,j,k,center,it,kt) + (pfull(itcorrel,j,ktcorrel,l) - pprtmoyt(itcorrel,j,ktcorrel)) * (pfull(i,j,k,l) - pprtmoyt(i,j,k))
-                  !Rwu2d(i,j,k,center,it,kt) = Rwu2d(i,j,k,center,it,kt) + (wfull(itcorrel,j,ktcorrel,l) - wmoyt(itcorrel,j,ktcorrel)) * (ufull(i,j,k,l) - umoyt(i,j,k))
-                  !Rtt2d(i,j,k,center,it,kt) = Rtt2d(i,j,k,center,it,kt) + (ptfull(itcorrel,j,ktcorrel,l) - ptprtmoyt(itcorrel,j,ktcorrel)) * (ptfull(i,j,k,l) - ptprtmoyt(i,j,k))
-                  !Rwt2d(i,j,k,center,it,kt) = Rwt2d(i,j,k,center,it,kt) + (wfull(itcorrel,j,ktcorrel,l) - wmoyt(itcorrel,j,ktcorrel)) * (ptfull(i,j,k,l) - ptprtmoyt(i,j,k))
                 ENDDO
               ENDDO
             ENDDO
@@ -3291,8 +2930,6 @@ IF (AUTOCORREL.EQ.1) THEN
           DO i=2,nx-1
             uprime2(i,j,k) = uprime2(i,j,k) + (ufull(i,j,k,l) - umoyt(i,j,k)) ** 2
             wprime2(i,j,k) = wprime2(i,j,k) + (wfull(i,j,k,l) - wmoyt(i,j,k)) ** 2
-            !pprime2(i,j,k) = pprime2(i,j,k) + (pfull(i,j,k,l) - pprtmoyt(i,j,k)) ** 2
-            !ptprime2(i,j,k) = ptprime2(i,j,k) + (ptfull(i,j,k,l) - ptprtmoyt(i,j,k)) ** 2
           ENDDO
         ENDDO
       ENDDO
@@ -3300,14 +2937,8 @@ IF (AUTOCORREL.EQ.1) THEN
 
 		Ruu2d(:,:,:,:,:,:)	= Ruu2d(:,:,:,:,:,:)*nb_filinv
 		Rww2d(:,:,:,:,:,:)	= Rww2d(:,:,:,:,:,:)*nb_filinv
-		!Rpp2d(:,:,:,:,:,:)	= Rpp2d(:,:,:,:,:,:)*nb_filinv
-		!Rwu2d(:,:,:,:,:,:)	= Rwu2d(:,:,:,:,:,:)*nb_filinv
-		!Rtt2d(:,:,:,:,:,:)	= Rtt2d(:,:,:,:,:,:)*nb_filinv
-		!Rwt2d(:,:,:,:,:,:)	= Rwt2d(:,:,:,:,:,:)*nb_filinv
     uprime2(:,:,:) = uprime2(:,:,:)*nb_filinv
     wprime2(:,:,:) = wprime2(:,:,:)*nb_filinv
-    !pprime2(:,:,:) = pprime2(:,:,:)*nb_filinv
-    !ptprime2(:,:,:) = ptprime2(:,:,:)*nb_filinv
 
     WRITE(*,*)"Calcul des (co)variances termine, debut calcul correlations"
 
@@ -3325,10 +2956,6 @@ IF (AUTOCORREL.EQ.1) THEN
                 ktcorrel = kkcorrel(kt)
                 Ruu2d(i,j,k,center,it,kt) = Ruu2d(i,j,k,center,it,kt) / SQRT(ABS(uprime2(itcorrel,j,ktcorrel)*uprime2(i,j,k)))
                 Rww2d(i,j,k,center,it,kt) = Rww2d(i,j,k,center,it,kt) / SQRT(ABS(wprime2(itcorrel,j,ktcorrel)*wprime2(i,j,k)))
-                !Rpp2d(i,j,k,center,it,kt) = Rpp2d(i,j,k,center,it,kt) / SQRT(ABS(pprime2(itcorrel,j,ktcorrel)*pprime2(i,j,k)))
-                !Rwu2d(i,j,k,center,it,kt) = Rwu2d(i,j,k,center,it,kt) / SQRT(ABS(wprime2(itcorrel,j,ktcorrel)*uprime2(i,j,k)))
-                !Rtt2d(i,j,k,center,it,kt) = Rtt2d(i,j,k,center,it,kt) / SQRT(ABS(ptprime2(itcorrel,j,ktcorrel)*ptprime2(i,j,k)))
-                !Rwt2d(i,j,k,center,it,kt) = Rwt2d(i,j,k,center,it,kt) / SQRT(ABS(wprime2(itcorrel,j,ktcorrel)*ptprime2(i,j,k)))
               ENDDO
             ENDDO
           ENDDO
@@ -3338,27 +2965,11 @@ IF (AUTOCORREL.EQ.1) THEN
 
     WRITE(*,*)"Calcul des correlations termine"
 
-    ! Replace infinite values
-    !where (abs(Ruu2d)>HUGE(abs(Ruu2d))) Ruu2d=-999.
-    !where (abs(Rww2d)>HUGE(abs(Rww2d))) Rww2d=-999.
-    !where (abs(Rpp2d)>HUGE(abs(Rpp2d))) Rpp2d=-999.
-    !where (abs(Rwu2d)>HUGE(abs(Rwu2d))) Rwu2d=-999.
-    !where (abs(Ruul)>HUGE(abs(Ruul))) Ruul=-999.
-    !where (abs(Rwwl)>HUGE(abs(Rwwl))) Rwwl=-999.
-    ! Replace nan values
-    !where (ieee_is_nan(Ruu2d)) Ruu2d=-999.
-    !where (ieee_is_nan(Rww2d)) Rww2d=-999.
-    !where (ieee_is_nan(Rpp2d)) Rpp2d=-999.
-    !where (ieee_is_nan(Rwu2d)) Rwu2d=-999.
-    !where (ieee_is_nan(Ruul)) Ruul=-999.
-    !where (ieee_is_nan(Rwwl)) Rwwl=-999.
-
 ENDIF
 
-    !Suppression Myrtille 18/04/24 pour debug wavelets
-	!DEALLOCATE ( xscal)
-
-	!DEALLOCATE ( yscal)
+!-----------------------------------------------------------------------
+!  5.5 Fermeture des fichiers MuSICA, liberation des tableaux de lecture
+!-----------------------------------------------------------------------
 
 	IF (MUSICA.EQ.1) THEN
 
@@ -3367,11 +2978,8 @@ ENDIF
 
        DEALLOCATE(vent_musica,dirvent_musica,pression_musica,temp_musica,qv_musica,&
                  co2_musica)
-       !DEALLOCATE(tsoil_musica,qsoil_musica)
-!        DEALLOCATE(tsoil_musica2,qsoil_musica2) ! [CARO]
 
 	ENDIF
-
 
       deallocate(radswnet)
       deallocate(radlwin)
@@ -3401,16 +3009,6 @@ ENDIF
       deallocate(dqdt)
       deallocate(dcdt)
 
-      !DEALLOCATE (co2flx_3d)
-      !DEALLOCATE (shflx_3d)
-      !DEALLOCATE (latflx_3d)
-      !DEALLOCATE (rnflx_3d)
-      !DEALLOCATE (TsC)
-      !DEALLOCATE (tsoil_arps)
-      !DEALLOCATE (qsoil_arps)
-      !DEALLOCATE (tsoil)
-      !DEALLOCATE (qsoil)
-!      DEALLOCATE (pbldpth)
       deallocate ( j1 )
       deallocate ( j2 )
       deallocate ( j3inv )
@@ -3423,41 +3021,16 @@ ENDIF
       deallocate ( wqvsous )
       deallocate ( wpolsous )
 
+!-----------------------------------------------------------------------
+!  5.6 Profils moyens : moments normalises, variances, covariances
+!-----------------------------------------------------------------------
+
 	    nxnyinv = 1./ (((nx-2)*(ny-2)))
 
 	    nxnyinv2 = 1./ (((nx-3)*(ny-3)))
 
-
 !	calcul des fluctuations par rapport a la moyenne spatio-temporelle calculee ci-dessus
 
-	    !u3moytp	= u3moytp	+ 2*umoytp**3 - 3*umoytp*u2moytp
-	    !v3moytp	= v3moytp	+ 2*vmoytp**3 - 3*vmoytp*v2moytp
-	    !w3moytp	= w3moytp	+ 2*wmoytp**3 - 3*wmoytp*w2moytp
-        !pt3moytp	= pt3moytp	+ 2*ptmoytp**3 - 3*ptmoytp*pt2moytp
-        !qv3moytp	= qv3moytp	+ 2*qvmoytp**3 - 3*qvmoytp*qv2moytp
-	    !pol3moytp	= pol3moytp	+ 2*polmoytp**3 - 3*polmoytp*pol2moytp
-	    !u4moytp	= u4moytp	- umoytp**4 - 6*(u2moytp-umoytp*umoytp)*umoytp**2 - 4*umoytp*u3moytp
-	    !v4moytp	= v4moytp	- vmoytp**4 - 6*(v2moytp-vmoytp*vmoytp)*vmoytp**2 - 4*vmoytp*v3moytp
-	    !w4moytp	= w4moytp	- wmoytp**4 - 6*(w2moytp-wmoytp*wmoytp)*wmoytp**2 - 4*wmoytp*w3moytp
-	    !pt4moytp	= pt4moytp	- ptmoytp**4 - 6*(pt2moytp-ptmoytp*ptmoytp)*ptmoytp**2 - 4*ptmoytp*pt3moytp
-	    !qv4moytp	= qv4moytp	- qvmoytp**4 - 6*(qv2moytp-qvmoytp*qvmoytp)*qvmoytp**2 - 4*qvmoytp*qv3moytp
-	    !pol4moytp	= pol4moytp	- polmoytp**4 - 6*(pol2moytp-polmoytp*polmoytp)*polmoytp**2 - 4*polmoytp*pol3moytp
-	    !vent2moytp	= vent2moytp	- ventmoytp*ventmoytp
-	    !u2moytp	= u2moytp	- umoytp*umoytp
-	    !v2moytp	= v2moytp	- vmoytp*vmoytp
-	    !w2moytp	= w2moytp	- wmoytp*wmoytp
-	    !p2moytp	= p2moytp	- pmoytp*pmoytp
-	    !pt2moytp	= pt2moytp	- ptmoytp*ptmoytp
-	    !qv2moytp	= qv2moytp	- qvmoytp*qvmoytp
-	    !pol2moytp	= pol2moytp	- polmoytp*polmoytp
-	    !wpmoytp	= wpmoytp	- wmoytp*pmoytp
-	    !uvmoytp	= uvmoytp	- umoytp*vmoytp
-	    !uwmoytp	= uwmoytp	- umoytp*wmoytp
-	    !vwmoytp	= vwmoytp	- vmoytp*wmoytp
-	    !wptmoytp	= wptmoytp	- wmoytp*ptmoytp
-	    !wqvmoytp	= wqvmoytp	- wmoytp*qvmoytp
-	    !wpolmoytp	= wpolmoytp	- wmoytp*polmoytp
-       
 ! Moyennes temporelles des champs moyennes en y : voir MOYENNES PAR PERIODE (avant Champs_y)
 
      	where (u2moytp.ne.0.) 
@@ -3483,8 +3056,6 @@ ENDIF
             w4moytp=-999.
         end where
 
-        !print *,'pt3,pt2,skt=',pt3moytp(1:7,1),pt2moytp(1:7,1),pt3moytp(1:7,1)/(ABS(pt2moytp(1:7,1))**(3/2.))
-
      	where (pt2moytp.ne.0.) 
 			pt3moytp=pt3moytp/(ABS(pt2moytp)**(3/2.))
 			pt4moytp=pt4moytp/(ABS(pt2moytp)**(4/2.))
@@ -3509,20 +3080,6 @@ ENDIF
             pol4moytp=-999.
         end where
         
-        !where (abs(u3moytp).gt.1000) u3moytp=-999.
-        !where (abs(v3moytp).gt.1000) v3moytp=-999.
-        !where (abs(w3moytp).gt.1000) w3moytp=-999.
-        !where (abs(pt3moytp).gt.1000) pt3moytp=-999.
-        !where (abs(qv3moytp).gt.1000) qv3moytp=-999.
-        !where (abs(pol3moytp).gt.1000) pol3moytp=-999.
-
-        !where (abs(u4moytp).gt.1000) u4moytp=-999.
-        !where (abs(v4moytp).gt.1000) v4moytp=-999.
-        !where (abs(w4moytp).gt.1000) w4moytp=-999.
-        !where (abs(pt4moytp).gt.1000) pt4moytp=-999.
-        !where (abs(qv4moytp).gt.1000) qv4moytp=-999.
-        !where (abs(pol4moytp).gt.1000) pol4moytp=-999.
-
         ! Replace Infinity values
         where (abs(u3moytp)>HUGE(abs(u3moytp))) u3moytp=-999.
         where (abs(v3moytp)>HUGE(abs(v3moytp))) v3moytp=-999.
@@ -3654,14 +3211,11 @@ ENDIF
 
 			print *,'---------------------------------------------------------'
 
-			!print *,'ustar, wstar, thetavstar',ustar,wstar,thetavstar
+!-----------------------------------------------------------------------
+!  5.7 Gradients verticaux (pt, qv, pol) de chaque fichier
+!-----------------------------------------------------------------------
 
-			!Lobuk(l) = -ustar(l)**3/(0.40*9.81*((shflxmoytp_can(l)+shflxmoytp(1,l))/(Cpair*rho00)+0.608*(latflxmoytp_can(l)+latflxmoytp(1,l))/(Lvapr*rho00)))
-
-			!print *,'Lobuk, -Zi/Lobuk',Lobuk,-pbldpth_moytp/Lobuk
-
-			!print *,'---------------------------------------------------------'
-!-----------------------------------------------------------------------------------------------------------------
+      DO l=1,nb_fil
 	        CALL max_gradient(1,1,nz,ptbar(1,1,:)+ptmoytp(:,l),j3,dx,dy,dz,&
 	                      max_ptgrad(l),&
 	                      tem1,tem2,tem3,tem4)
@@ -3672,24 +3226,26 @@ ENDIF
 	                      max_polgrad(l),&
 	                      tem1,tem2,tem3,tem4)
 
-			!print *,'gradient max pt, qv, pol',max_ptgrad,max_qvgrad,max_polgrad
-            
             CALL vert_gradient(1,1,nz,ptbar(1,1,:)+ptmoytp(:,l),j3,dx,dy,dz,&
 	                      ptgrad(:,l),&
 	                      tem1,tem2,tem3,tem4)
+      ENDDO
 
-
-
-            !print *,'ustar,wstar,pbl=',ustar(1),wstar(1),pbldpth_moytp(1)
       deallocate ( j3 )
       deallocate(tem1)
       deallocate(tem2)
       deallocate(tem3)
       deallocate(tem4)
       deallocate(tem5)
-!-----------------------------------------------------------------------------------------------------------------
 
-      
+!=======================================================================
+!  6. ECRITURE DES SORTIES
+!=======================================================================
+
+!-----------------------------------------------------------------------
+!  6.1 FOURIERTEC (un seul fichier) et SORTIDYNTEC (STAT_BRAY_ARPS, Profile_time, Quadrant_time...)
+!-----------------------------------------------------------------------
+
    IF (nb_fil == 1) THEN
 
         CALL FOURIERTEC(coupe,nx,ny,nz,nzsoil,nt,x,y,zp,z,zpsoil,nb_fil,&
@@ -3699,7 +3255,6 @@ ENDIF
 
    ENDIF
 
-!	  deallocate(zpsoil)
       DEALLOCATE (co2flx_3d)
       DEALLOCATE (shflx_3d)
       DEALLOCATE (latflx_3d)
@@ -3710,10 +3265,6 @@ ENDIF
       DEALLOCATE (qsoil_arps)
       DEALLOCATE (tsoil)
       DEALLOCATE (qsoil)
-
-
-!_sortie Tecplot
-
 
         CALL SORTIDYNTEC(nb_fil,nx,ny,nz,rotation,curtim,x,y,z,zp,time_arps,time_arps2,&
 		
@@ -3750,11 +3301,9 @@ ENDIF
                 TsCmoytp,TsCsunmoytp,TsCshademoytp&
         )
 
-
 !-----------------------------------------------------------------------
-      !do k=1,kref+5
-      !print *,'rn=',zpscal(1,1,k),rnflxmoytp(k,58)
-      !enddo
+!  6.2 Series temporelles des flux (Flux_time, Flux_time_y, Profil_correlation)
+!-----------------------------------------------------------------------
 
     IF (MUSICA.EQ.1) THEN
 
@@ -3838,13 +3387,11 @@ IF (HETEROGENY.EQ.1) THEN
 
 ENDIF
 
-
        DEALLOCATE(radsw_musica,radlwin_musica)
        DEALLOCATE(tsoil_musica,qsoil_musica)
 
     ENDIF !MUSICA
 
-      
       !-------------------------------------------------
       OPEN(95,file='Profil_correlation.plt',form='formatted')
 
@@ -3958,20 +3505,14 @@ ENDIF
 	
 	  CLOSE(95)
 
-
-!----------------------------------------------------------------------!
-!
-!            MYRTILLE : création fichiers moyennes sur y               !
-!
-!----------------------------------------------------------------------!
+!-----------------------------------------------------------------------
+!  6.3 HETEROGENY : moyennes par periode, Champs_y, Champs_y_soil, Profil_moy_y
+!-----------------------------------------------------------------------
 
 ! paramètres utilisés : Cpair = 1010, Lvapr = 2.50078E6, rho00 = rhobar(5,5,kref)
 
 IF (HETEROGENY.EQ.1) THEN
     
-
-        
-        
     !=================================================================
     ! MOYENNES PAR PERIODE des champs moyennes en y (cf. moy_temps)
     ! Avant : *xkl(i,k,l) = sommes sur y (2:ny-1) pour le fichier l
@@ -4152,11 +3693,6 @@ IF (HETEROGENY.EQ.1) THEN
                     "CO2flxmus" "LEflxmus" "Hflxmus" "Rnflxmus" "Dragflxmus" &
                     "TsC" "TsCsun" "TsCshade" "w_u"'
 
-    !fph=INT( 3600 / tintv_dmpin )
-
-    !DO l=fph+1, nb_fil, fph !on fait la moyenne toutes les heures des fichiers de sortie qui composent l’heure
-    !DO l = 1, Nttraces !Parcourir tous les t d’intérêt
-        !WRITE(95,*) 'ZONE T="temps=',time_arps(tttraces(l)),'", I=',nx-2,'J=',nz-1
     DO iper=1,Nper !une zone par periode de moyenne
         l = iper !indice des tableaux moyennes par periode
         lper1 = per_deb(iper)
@@ -4235,11 +3771,9 @@ IF (HETEROGENY.EQ.1) THEN
         ENDDO
     ENDDO !iper
 
-
     CLOSE(95)
 
     write(*,*) 'Écriture du fichier champs_y.plt réussie'
-
 
     OPEN(95, FILE='Champs_y_soil.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
     WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
@@ -4255,8 +3789,6 @@ IF (HETEROGENY.EQ.1) THEN
         ENDDO
     ENDDO
     CLOSE(95)
-
-
 
     OPEN(95, FILE='Profil_moy_y.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
     WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
@@ -4294,6 +3826,10 @@ IF (HETEROGENY.EQ.1) THEN
       write(*,*) 'Écriture du fichier profil_moy_y.plt réussie'
 ENDIF !HETEROGENY
 
+!-----------------------------------------------------------------------
+!  6.4 Autocorrelation.plt
+!-----------------------------------------------------------------------
+
 IF (AUTOCORREL.EQ.1) THEN
     nyinv = 1./(ny-2)
     OPEN(95, FILE='Autocorrelation.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
@@ -4313,9 +3849,6 @@ IF (AUTOCORREL.EQ.1) THEN
                 DO i=centers(center)-demi_largeur_zone,centers(center)+demi_largeur_zone
                     WRITE(95,*)0.5*(x(i)+x(i+1)),zpscal(i,1,k),centers(center),itcorrel,ktcorrel,&
                     SUM(Ruu2d(i,2:ny-1,k,center,it,kt))*nyinv,SUM(Rww2d(i,2:ny-1,k,center,it,kt))*nyinv
-                    !SUM(Rpp2d(i,2:ny-1,k,center,it,kt))*nyinv,SUM(Rwu2d(i,2:ny-1,k,center,it,kt))*nyinv,&
-                    !SUM(Rtt2d(i,2:ny-1,k,center,it,kt))*nyinv,SUM(Rwt2d(i,2:ny-1,k,center,it,kt))*nyinv!,&
-                    !SUM(Ruul(i,1:ny-1,k,center,it,kt))*nyinv,SUM(Rwwl(i,1:ny-1,k,center,it,kt))*nyinv,&
                     !SUM(Rttl(i,1:ny-1,k,center,it,kt))*nyinv
                 ENDDO
               ENDDO
@@ -4325,9 +3858,10 @@ IF (AUTOCORREL.EQ.1) THEN
     CLOSE(95)
 ENDIF
 
-!-----------------------------------------------------------------------
-!_Desallocation
-      
+!=======================================================================
+!  7. LIBERATION DE LA MEMOIRE
+!=======================================================================
+
       deallocate(ustar)
       deallocate(wstar)
       deallocate(wstarm)
@@ -4339,7 +3873,6 @@ ENDIF
       deallocate(max_qvgrad)
       deallocate(max_polgrad)
       deallocate(ptgrad)
-
 
 	  DEALLOCATE ( zpscal)
       deallocate ( x)
@@ -4432,9 +3965,7 @@ ENDIF
       deallocate ( qvsflx )
       deallocate ( polsflx )
       deallocate ( polsflx_3d )
-     ! deallocate ( kkcorrel )
       deallocate ( zpsoil )
-
 
 IF (HETEROGENY.EQ.1) THEN
       deallocate ( uxkl )
@@ -4464,9 +3995,6 @@ IF (HETEROGENY.EQ.1) THEN
       deallocate ( pt3xkl )
       deallocate ( qv3xkl )
       deallocate ( pol3xkl )
-      !deallocate ( u4xkl )
-      !deallocate ( v4xkl )
-      !deallocate ( w4xkl )
       deallocate ( uwsousxkl )
       deallocate ( wptsousxkl )
       deallocate ( wqvsousxkl )
@@ -4500,27 +4028,13 @@ ENDIF
 IF (AUTOCORREL.EQ.1) THEN
       deallocate(Ruu2d)
       deallocate(Rww2d)
-      !deallocate(Rpp2d)
-      !deallocate(Rwu2d)
-      !deallocate(Rtt2d)
-      !deallocate(Rwt2d)
-      !deallocate(Ruul)
-      !deallocate(Rwwl)
-      !deallocate(Rttl)
       deallocate(ufull)
       deallocate(wfull)
-      !deallocate(pfull)
-      !deallocate(ptfull)
       deallocate(umoyt)
       deallocate(wmoyt)
-      !deallocate(pprtmoyt)
-      !deallocate(ptprtmoyt)
       deallocate(uprime2)
       deallocate(wprime2)
-      !deallocate(pprime2)
-      !deallocate(ptprime2)
 ENDIF
-!      deallocate ( xscal )
 
 !-----------------------------------------------------------------------
       deallocate(uprt)
@@ -4561,26 +4075,292 @@ ENDIF
                wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
                wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm)
 
-
         STOP
 
-	END
+!=======================================================================
+!  8. SOUS-PROGRAMMES INTERNES
+!=======================================================================
+      CONTAINS
 
+!-----------------------------------------------------------------------
+!  LIRE_PARAMETRES
+!  1. valeurs par defaut ;
+!  2. namelist du fichier $namelist_file (par defaut stat_arps.nml dans
+!     le repertoire courant) : les groupes absents gardent les valeurs
+!     par defaut ;
+!  3. variables d'environnement (prioritaires si definies et non vides) :
+!     directory_input, prefix_string, tbgn_dmpin_string, tend_dmpin_string,
+!     tintv_dmpin_string, nb_fil_string, moy_temps_string, duree_moy_string.
+!  Les valeurs retenues sont ecrites dans parametres_utilises.nml.
+!-----------------------------------------------------------------------
+      SUBROUTINE lire_parametres()
+      IMPLICIT NONE
+      INTEGER, PARAMETER :: nmax = 500, absent = -999999
+      CHARACTER(LEN=666) :: namelist_file, prefix, env
+      INTEGER :: u, ios, n, lnf
+      LOGICAL :: existe, dir_env
 
-	
+      NAMELIST /fichiers/ directory_input, prefix, tbgn_dmpin, tend_dmpin, tintv_dmpin, nb_fil
+      NAMELIST /moyenne/ moy_temps, duree_moy
+      NAMELIST /site/ Hcanopee, dz, kcanopee, kref, n_veg_layer, n_species_max
+      NAMELIST /sous_maille/ dtbig, prantl, trbisotp
+      NAMELIST /options/ spectre, wavelet, autocorrel, heterogeny, animation, rotation, coupe, musica
+      NAMELIST /ondelettes/ MMM, wavname, nv
+      NAMELIST /autocorrelation/ kkcorrel, txcorrel, centers, demi_largeur_zone, height_max
+      NAMELIST /heterogeny_par/ txtraces
+
+      ! 1. Valeurs par defaut
+      directory_input = ''
+      prefix      = 'BRfoc'
+      tbgn_dmpin  = 0.
+      tend_dmpin  = 300.
+      tintv_dmpin = 300.
+      nb_fil      = 0
+      moy_temps   = 1
+      duree_moy   = 1800.
+      Hcanopee    = 30.
+      dz          = 14.3
+      kcanopee    = 12
+      kref        = 13
+      n_veg_layer = 10
+      n_species_max = 3
+      dtbig       = 0.3
+      prantl      = 1.
+      trbisotp    = 0
+      spectre     = 0
+      wavelet     = 0
+      autocorrel  = 0
+      heterogeny  = 1
+      animation   = 0
+      rotation    = 1
+      coupe       = 0
+      musica      = 1
+      MMM         = 800
+      wavname     = 'MORLET'
+      nv          = 10
+      demi_largeur_zone = 110
+      height_max  = 36
+      ! tableaux : remplis de 'absent' ; defaut applique si la namelist ne les donne pas
+      ALLOCATE(kkcorrel(nmax), txcorrel(nmax), centers(nmax), txtraces(nmax))
+      kkcorrel = absent ; txcorrel = absent ; centers = absent ; txtraces = absent
+
+      ! 2. Namelist
+      namelist_file = 'stat_arps.nml'
+      CALL GET_ENVIRONMENT_VARIABLE('namelist_file',env)
+      IF (len_trim(env) > 0) namelist_file = adjustl(env)
+      INQUIRE(FILE=trim(namelist_file), EXIST=existe)
+      IF (.NOT. existe) THEN
+        print *,'ERREUR : fichier namelist introuvable : ',trim(namelist_file)
+        STOP 'namelist absente (variable namelist_file)'
+      ENDIF
+      print *,'### namelist = ',trim(namelist_file)
+      OPEN(NEWUNIT=u, FILE=trim(namelist_file), STATUS='old', ACTION='read')
+      READ(u, NML=fichiers, IOSTAT=ios)        ; CALL verif_nml(ios,'fichiers',namelist_file)
+      REWIND(u) ; READ(u, NML=moyenne, IOSTAT=ios)      ; CALL verif_nml(ios,'moyenne',namelist_file)
+      REWIND(u) ; READ(u, NML=site, IOSTAT=ios)         ; CALL verif_nml(ios,'site',namelist_file)
+      REWIND(u) ; READ(u, NML=sous_maille, IOSTAT=ios)  ; CALL verif_nml(ios,'sous_maille',namelist_file)
+      REWIND(u) ; READ(u, NML=options, IOSTAT=ios)      ; CALL verif_nml(ios,'options',namelist_file)
+      REWIND(u) ; READ(u, NML=ondelettes, IOSTAT=ios)   ; CALL verif_nml(ios,'ondelettes',namelist_file)
+      REWIND(u) ; READ(u, NML=autocorrelation, IOSTAT=ios) ; CALL verif_nml(ios,'autocorrelation',namelist_file)
+      REWIND(u) ; READ(u, NML=heterogeny_par, IOSTAT=ios)  ; CALL verif_nml(ios,'heterogeny_par',namelist_file)
+      CLOSE(u)
+
+      ! tableaux : garder les valeurs donnees (jusqu'a la premiere absente)
+      n = nb_donnes(kkcorrel,absent) ; IF (n == 0) THEN ; kkcorrel = (/ 12 /) ; ELSE ; kkcorrel = kkcorrel(1:n) ; ENDIF
+      n = nb_donnes(txcorrel,absent) ; IF (n == 0) THEN ; txcorrel = (/ 0 /)  ; ELSE ; txcorrel = txcorrel(1:n) ; ENDIF
+      n = nb_donnes(centers,absent)
+      IF (n == 0) THEN
+        centers = (/ 310, 350, 390, 550, 842, 1035, 1135, 1235, 1295, 1335, 1375 /)
+      ELSE
+        centers = centers(1:n)
+      ENDIF
+      n = nb_donnes(txtraces,absent) ; IF (n == 0) THEN ; txtraces = (/ 76, 108, 159 /) ; ELSE ; txtraces = txtraces(1:n) ; ENDIF
+      Nkcorrel = SIZE(kkcorrel)
+      Nxcorrel = SIZE(txcorrel)
+      Ncenters = SIZE(centers)
+      Nxtraces = SIZE(txtraces)
+
+      ! 3. Variables d'environnement (prioritaires)
+      CALL GET_ENVIRONMENT_VARIABLE('directory_input',env)
+      dir_env = len_trim(env) > 0
+      IF (dir_env) directory_input = adjustl(env)
+      CALL GET_ENVIRONMENT_VARIABLE('prefix_string',env)
+      IF (len_trim(env) > 0) prefix = adjustl(env)
+      CALL env_reel  ('tintv_dmpin_string', tintv_dmpin)
+      CALL env_reel  ('tbgn_dmpin_string',  tbgn_dmpin)
+      CALL env_reel  ('tend_dmpin_string',  tend_dmpin)
+      CALL env_entier('nb_fil_string',      nb_fil)
+      CALL env_entier('moy_temps_string',   moy_temps)
+      CALL env_reel  ('duree_moy_string',   duree_moy)
+
+      ! Repertoire des donnees : chemin relatif de la namelist = relatif au
+      ! repertoire de la namelist ; termine par '/'
+      IF (.NOT. dir_env .AND. len_trim(directory_input) > 0 .AND. directory_input(1:1) /= '/') THEN
+        lnf = INDEX(namelist_file, '/', BACK=.TRUE.)
+        IF (lnf > 0) directory_input = namelist_file(1:lnf)//trim(directory_input)
+      ENDIF
+      n = len_trim(directory_input)
+      IF (n > 0) THEN
+        IF (directory_input(n:n) /= '/') directory_input = trim(directory_input)//'/'
+      ENDIF
+
+      ! Fichiers ARPS : <prefix>.bingrdbas, <prefix>.binNNNNNN (temps constants)
+      hdmpfheader  = trim(prefix)
+      grdbasfn     = trim(prefix)//'.bingrdbas'
+      hdmpinopt    = 1     ! fichiers a intervalle de temps constant (2 = liste lue au clavier)
+      hdmpftrailer = ''    ! suffixe apres le temps dans le nom des fichiers
+
+      ! Coherence des temps et du nombre de fichiers (meme regle que GTHINFNS)
+      IF (tintv_dmpin <= 0. .OR. tend_dmpin < tbgn_dmpin) &
+        STOP 'Il faut tintv_dmpin > 0 et tend_dmpin >= tbgn_dmpin'
+      nb_fil_temps = floor((tend_dmpin + 0.01*tintv_dmpin - tbgn_dmpin)/tintv_dmpin) + 1
+      IF (nb_fil == 0) nb_fil = nb_fil_temps
+      IF (nb_fil /= nb_fil_temps) THEN
+        print *,'ERREUR : nb_fil =',nb_fil,' mais (tend-tbgn)/tintv+1 =',nb_fil_temps
+        STOP 'nb_fil incoherent avec tbgn_dmpin, tend_dmpin, tintv_dmpin'
+      ENDIF
+      nt = nb_fil
+
+      print *,'###directory_input=',trim(directory_input)
+      print *,'### prefix=',trim(hdmpfheader),'  nb_fil=',nb_fil,'  tbgn_dmpin=',tbgn_dmpin, &
+              '  tend_dmpin=',tend_dmpin,'  tintv_dmpin=',tintv_dmpin
+      print *,'### moy_temps=',moy_temps,'  duree_moy=',duree_moy
+
+      ! Trace des parametres utilises (repertoire courant = repertoire des sorties)
+      ! (format namelist relisible : namelist_file=parametres_utilises.nml)
+      OPEN(NEWUNIT=u, FILE='parametres_utilises.nml', STATUS='replace', ACTION='write')
+      WRITE(u,'(a)') '! Parametres utilises par statistic_arps_full (namelist : '//trim(namelist_file)//')'
+      WRITE(u,'(a)') '&fichiers'
+      WRITE(u,'(a)')    "  directory_input = '"//trim(directory_input)//"'"
+      WRITE(u,'(a)')    "  prefix          = '"//trim(prefix)//"'"
+      WRITE(u,'(a,g0)') '  tbgn_dmpin      = ',tbgn_dmpin
+      WRITE(u,'(a,g0)') '  tend_dmpin      = ',tend_dmpin
+      WRITE(u,'(a,g0)') '  tintv_dmpin     = ',tintv_dmpin
+      WRITE(u,'(a,g0)') '  nb_fil          = ',nb_fil
+      WRITE(u,'(a)') '/'
+      WRITE(u,'(a)') '&moyenne'
+      WRITE(u,'(a,g0)') '  moy_temps = ',moy_temps
+      WRITE(u,'(a,g0)') '  duree_moy = ',duree_moy
+      WRITE(u,'(a)') '/'
+      WRITE(u,'(a)') '&site'
+      WRITE(u,'(a,g0)') '  Hcanopee      = ',Hcanopee
+      WRITE(u,'(a,g0)') '  dz            = ',dz
+      WRITE(u,'(a,g0)') '  kcanopee      = ',kcanopee
+      WRITE(u,'(a,g0)') '  kref          = ',kref
+      WRITE(u,'(a,g0)') '  n_veg_layer   = ',n_veg_layer
+      WRITE(u,'(a,g0)') '  n_species_max = ',n_species_max
+      WRITE(u,'(a)') '/'
+      WRITE(u,'(a)') '&sous_maille'
+      WRITE(u,'(a,g0)') '  dtbig    = ',dtbig
+      WRITE(u,'(a,g0)') '  prantl   = ',prantl
+      WRITE(u,'(a,g0)') '  trbisotp = ',trbisotp
+      WRITE(u,'(a)') '/'
+      WRITE(u,'(a)') '&options'
+      WRITE(u,'(a,g0)') '  spectre    = ',spectre
+      WRITE(u,'(a,g0)') '  wavelet    = ',wavelet
+      WRITE(u,'(a,g0)') '  autocorrel = ',autocorrel
+      WRITE(u,'(a,g0)') '  heterogeny = ',heterogeny
+      WRITE(u,'(a,g0)') '  animation  = ',animation
+      WRITE(u,'(a,g0)') '  rotation   = ',rotation
+      WRITE(u,'(a,g0)') '  coupe      = ',coupe
+      WRITE(u,'(a,g0)') '  musica     = ',musica
+      WRITE(u,'(a)') '/'
+      WRITE(u,'(a)') '&ondelettes'
+      WRITE(u,'(a,g0)') '  MMM     = ',MMM
+      WRITE(u,'(a)')    "  wavname = '"//trim(wavname)//"'"
+      WRITE(u,'(a,g0)') '  nv      = ',nv
+      WRITE(u,'(a)') '/'
+      WRITE(u,'(a)') '&autocorrelation'
+      WRITE(u,'(a,*(g0,:,", "))') '  kkcorrel = ',kkcorrel
+      WRITE(u,'(a,*(g0,:,", "))') '  txcorrel = ',txcorrel
+      WRITE(u,'(a,*(g0,:,", "))') '  centers  = ',centers
+      WRITE(u,'(a,g0)') '  demi_largeur_zone = ',demi_largeur_zone
+      WRITE(u,'(a,g0)') '  height_max        = ',height_max
+      WRITE(u,'(a)') '/'
+      WRITE(u,'(a)') '&heterogeny_par'
+      WRITE(u,'(a,*(g0,:,", "))') '  txtraces = ',txtraces
+      WRITE(u,'(a)') '/'
+      CLOSE(u)
+
+      END SUBROUTINE lire_parametres
+
+!-----------------------------------------------------------------------
+!  VERIF_NML : arret si un groupe de la namelist est illisible
+!-----------------------------------------------------------------------
+      SUBROUTINE verif_nml(ios, groupe, fichier)
+      IMPLICIT NONE
+      INTEGER, INTENT(IN) :: ios
+      CHARACTER(LEN=*), INTENT(IN) :: groupe, fichier
+      IF (ios > 0) THEN
+        print *,'ERREUR de lecture du groupe &',groupe,' de ',trim(fichier),' (iostat=',ios,')'
+        STOP 'namelist illisible'
+      ELSEIF (ios < 0) THEN
+        print *,'Groupe &',groupe,' absent de la namelist : valeurs par defaut'
+      ENDIF
+      END SUBROUTINE verif_nml
+
+!-----------------------------------------------------------------------
+!  NB_DONNES : nombre de valeurs donnees en tete du tableau t (arret a la
+!  premiere valeur egale a absent)
+!-----------------------------------------------------------------------
+      INTEGER FUNCTION nb_donnes(t, absent)
+      IMPLICIT NONE
+      INTEGER, INTENT(IN) :: t(:), absent
+      nb_donnes = 0
+      DO WHILE (nb_donnes < SIZE(t))
+        IF (t(nb_donnes+1) == absent) EXIT
+        nb_donnes = nb_donnes + 1
+      ENDDO
+      END FUNCTION nb_donnes
+
+!-----------------------------------------------------------------------
+!  ENV_REEL / ENV_ENTIER : remplace x par la valeur de la variable
+!  d'environnement nom si elle est definie et non vide
+!-----------------------------------------------------------------------
+      SUBROUTINE env_reel(nom, x)
+      IMPLICIT NONE
+      CHARACTER(LEN=*), INTENT(IN) :: nom
+      REAL, INTENT(INOUT) :: x
+      CHARACTER(LEN=256) :: v
+      INTEGER :: st
+      CALL GET_ENVIRONMENT_VARIABLE(nom, v, status=st)
+      IF (st == 0 .AND. len_trim(v) > 0) THEN
+        READ(v,*,iostat=st) x
+        IF (st /= 0) THEN
+          print *,'ERREUR : variable d''environnement ',nom,' illisible : ',trim(v)
+          STOP 'variable d''environnement illisible'
+        ENDIF
+      ENDIF
+      END SUBROUTINE env_reel
+
+      SUBROUTINE env_entier(nom, i)
+      IMPLICIT NONE
+      CHARACTER(LEN=*), INTENT(IN) :: nom
+      INTEGER, INTENT(INOUT) :: i
+      CHARACTER(LEN=256) :: v
+      INTEGER :: st
+      CALL GET_ENVIRONMENT_VARIABLE(nom, v, status=st)
+      IF (st == 0 .AND. len_trim(v) > 0) THEN
+        READ(v,*,iostat=st) i
+        IF (st /= 0) THEN
+          print *,'ERREUR : variable d''environnement ',nom,' illisible : ',trim(v)
+          STOP 'variable d''environnement illisible'
+        ENDIF
+      ENDIF
+      END SUBROUTINE env_entier
+
+	END PROGRAM moyenne
+
 !*****************************************************************************
 !
 !
 !
 !*****************************************************************************
-
-
 
 	SUBROUTINE FOURIERTEC(coupe,nx,ny,nz,nzsoil,nt,x,y,zp,z,zpsoil,nb_fil,&
 		       U_time,V_time,W_time,PT_time,P_time,TKE_time,POL_time,qv_time,&
 			   curtim,Hcanopee,wstarm,thetastar,qvstar,polstar,Cpair,Lvapr,rho00,&
                rnflx_3d,shflx_3d,latflx_3d,co2flx_3d,Tsc,tsoil,qsoil)
-
 
 ! PURPOSE :
 
@@ -4593,13 +4373,11 @@ ENDIF
 
       IMPLICIT none
 
-
 	  INTEGER nx,ny,nz,nzsoil,nt,nb_fil,coupe
 
 	  REAL curtim,Hcanopee,Cpair,Lvapr,rho00
 
       REAL x(nx),y(ny),z(nz),zp(nx,ny,nz),zpsoil(nx,ny,nzsoil),wstarm(nb_fil),thetastar(nb_fil),qvstar(nb_fil),polstar(nb_fil),&
-
 
       U_time( nx, ny, nz, nb_fil),&		! Instantaneous u-velocity (m/s)
 
@@ -4620,13 +4398,11 @@ ENDIF
       rnflx_3d( nx, ny, nz, nb_fil),shflx_3d( nx, ny, nz, nb_fil),latflx_3d( nx, ny, nz, nb_fil),co2flx_3d( nx, ny, nz, nb_fil),Tsc( nx, ny, nz, nb_fil),&
       tsoil( nx, ny, nzsoil, nb_fil),qsoil( nx, ny, nzsoil, nb_fil)
 
-
 	REAL, ALLOCATABLE ::	xscal(:),&
 
                 yscal(:),&
 
      						zpscal(:,:,:)
-
 
       INTEGER i,j,k,t,ldyn,ldyn2,istat
 
@@ -4669,13 +4445,11 @@ ENDIF
 
 ! SUBROUTINE CALLED:
 
-
       EXTERNAL avgx
 
       EXTERNAL avgy
 
       EXTERNAL avgz
-
 
 !@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 !
@@ -4690,13 +4464,11 @@ ENDIF
 !
 !--------------------------------- Get a name for the tecplot data file.
 
-
 	ALLOCATE ( xscal(nx))
 
 	ALLOCATE ( yscal(ny))
 
 	ALLOCATE ( zpscal( nx,ny,nz))
-
 
 !-----------------------------------------------------------------------
 !
@@ -4717,7 +4489,6 @@ ENDIF
 
 	CALL avgz (zp,0,nx,ny,nz,1,nx-1,1,ny-1,1,nz-1,zpscal)
 
-    
 !--------------------------------------------------
 
       WRITE ( UNIT = timsnd, FMT = '(i6.6)') Nint( curtim)
@@ -4728,14 +4499,11 @@ ENDIF
 
       WRITE ( UNIT = tecout, FMT = '(a,a)') ficdyn // timsnd, '.plt'
 
-
       OPEN ( 12, FILE = tecout( 1 : ldyn),&
 
           FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
-
       IF ( istat .NE. 0 ) THEN
-
 
         WRITE ( UNIT = 6, FMT = '(/a,i2,/a/)')&
 
@@ -4747,9 +4515,7 @@ ENDIF
 
         STOP
 
-
       END IF
-
 
       WRITE ( UNIT = 6,&
 
@@ -4761,15 +4527,12 @@ ENDIF
 
       curtim, tecout( 1 : 17)
   
-
 	WRITE (12,*)'TITLE = "',tecout( 1 : ldyn),'"'
-
 
 	WRITE (12,'(a)')'VARIABLES="X","Y","Z","U_time",&
 	     "V_time","W_time" , "POL", "pt_time" , "qv_time"'
 
     DO t=1,nb_fil
-
 
     WRITE (12,*)'ZONE T="CHAMPS", I=', nx-1, 'J=', ny-1, 'K=', nz-2
 
@@ -4928,8 +4691,6 @@ ENDIF
 
       I = TECEND112() 
       
-      
-      
       !flux file
 
       temm1=0.
@@ -5037,7 +4798,6 @@ ENDIF
     enddo
 
       I = TECEND112() 
-      
       
       ! canopy source
 
@@ -5149,7 +4909,6 @@ ENDIF
 
       I = TECEND112() 
       
-      
       ! soil
 
       temm1=0.
@@ -5241,8 +5000,6 @@ ENDIF
 
       I = TECEND112() 
       
-      
-      
       DEALLOCATE (temm1)
       DEALLOCATE (temm2)
       DEALLOCATE (temm3)
@@ -5254,15 +5011,11 @@ ENDIF
       
       deallocate(k_coupe,k_coupe2,k_coupe3)
 
-
-
         WRITE ( UNIT = tecout2, FMT = '(a,a)') ficdyn // timsnd, '_xz.plt'
-
 
         OPEN ( 12, FILE = tecout2( 1 : ldyn2), FORM = 'formatted')
 
 	    WRITE (12,*)'TITLE = "',tecout2( 1 : ldyn2),'"'
-
 
 	    WRITE (12,'(a)')'VARIABLES="X","Z","U_time",&
 	     "V_time","W_time" , "pt_time" , "qv_time", "POL"&
@@ -5296,7 +5049,6 @@ ENDIF
              (W_time(i,j,k,t)-wmean)*(qv_time(i,j,k,t)-qvmean),&
              (W_time(i,j,k,t)-wmean)*(pol_time(i,j,k,t)-polmean)
 
-
 	    enddo
 	    enddo
 
@@ -5305,29 +5057,21 @@ ENDIF
 	  ENDIF
 !-------------------------------------------------------------------------------
 
-
-
-
 	DEALLOCATE ( xscal)
 
 	DEALLOCATE ( yscal)
 
 	DEALLOCATE ( zpscal)
 
-
       RETURN
 
       END
 
-
-
 !*****************************************************************************
 !
 !
 !
 !*****************************************************************************
-
-
 
 	SUBROUTINE SORTIDYNTEC(nb_fil,nx,ny,nz,rotation,curtim,x,y,z,zp,time_arps,time_arps2,&
 		
@@ -5374,7 +5118,6 @@ ENDIF
       
       IMPLICIT none
 
-
       REAL Cpair,Lvapr,Md,rho00
 
 	  PARAMETER(Cpair=1010., Lvapr=2.50078E6, Md=0.028966)
@@ -5407,7 +5150,6 @@ ENDIF
 
       z(nz),shflxmoytp(nz,nb_fil),latflxmoytp(nz,nb_fil),co2flxmoytp(nz,nb_fil),TsCmoytp(nz,nb_fil),TsCsunmoytp(nz,nb_fil),TsCshademoytp(nz,nb_fil)
 
-      
       REAL     uwI(nx,nz,nb_fil),uwII(nx,nz,nb_fil),uwIII(nx,nz,nb_fil),uwIV(nx,nz,nb_fil),uwInb(nx,nz,nb_fil),uwIInb(nx,nz,nb_fil),uwIIInb(nx,nz,nb_fil),uwIVnb(nx,nz,nb_fil),&
                uwIm(nx,nz,nb_fil),uwIIm(nx,nz,nb_fil),uwIIIm(nx,nz,nb_fil),uwIVm(nx,nz,nb_fil),uwInbm(nx,nz,nb_fil),uwIInbm(nx,nz,nb_fil),uwIIInbm(nx,nz,nb_fil),uwIVnbm(nx,nz,nb_fil),&
                wtI(nx,nz,nb_fil),wtII(nx,nz,nb_fil),wtIII(nx,nz,nb_fil),wtIV(nx,nz,nb_fil),wtInb(nx,nz,nb_fil),wtIInb(nx,nz,nb_fil),wtIIInb(nx,nz,nb_fil),wtIVnb(nx,nz,nb_fil),&
@@ -5416,7 +5158,6 @@ ENDIF
                wqIm(nx,nz,nb_fil),wqIIm(nx,nz,nb_fil),wqIIIm(nx,nz,nb_fil),wqIVm(nx,nz,nb_fil),wqInbm(nx,nz,nb_fil),wqIInbm(nx,nz,nb_fil),wqIIInbm(nx,nz,nb_fil),wqIVnbm(nx,nz,nb_fil),&
                wcI(nx,nz,nb_fil),wcII(nx,nz,nb_fil),wcIII(nx,nz,nb_fil),wcIV(nx,nz,nb_fil),wcInb(nx,nz,nb_fil),wcIInb(nx,nz,nb_fil),wcIIInb(nx,nz,nb_fil),wcIVnb(nx,nz,nb_fil),&
                wcIm(nx,nz,nb_fil),wcIIm(nx,nz,nb_fil),wcIIIm(nx,nz,nb_fil),wcIVm(nx,nz,nb_fil),wcInbm(nx,nz,nb_fil),wcIInbm(nx,nz,nb_fil),wcIIInbm(nx,nz,nb_fil),wcIVnbm(nx,nz,nb_fil)
-
 
       REAL, ALLOCATABLE :: xscal(:),yscal(:),zpscal(:,:,:),zc(:),zm(:,:,:),umoy(:),ugradz(:)
       
@@ -5440,7 +5181,6 @@ ENDIF
 
       PARAMETER (ldyn=16)
 
-
 !_Sylvain
 
       REAL, ALLOCATABLE ::  upprime2(:)
@@ -5459,13 +5199,11 @@ ENDIF
 
 ! SUBROUTINE CALLED:
 
-
       EXTERNAL avgx
 
       EXTERNAL avgy
 
       EXTERNAL avgz
-
 
 !@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 !
@@ -5480,26 +5218,21 @@ ENDIF
 !
 !--------------------------------- Get a name for the tecplot data file.
 
-
       ALLOCATE(xscal(nx),yscal(ny),zpscal(nx,ny,nz),zc(nz),zm(nx,ny,nz),umoy(nz),ugradz(nz))
       ALLOCATE(correl_max(nx))
       ALLOCATE(upprime2(nx))
       ALLOCATE(ustarcanopee(nb_fil), tkecanopee(nb_fil), ucanopee(nb_fil), Lobukref(nb_fil))
 
-
       WRITE ( UNIT = timsnd, FMT = '(i6.6)') Nint( curtim)
 
       WRITE ( UNIT = tecout, FMT = '(a,a)') ficdyn // timsnd, '.plt'
-
 
       !OPEN ( 11, FILE = tecout( 1 : ldyn),&
       OPEN ( 11, FILE = 'Profile_time.plt',&
 
           FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
-
       IF ( istat .NE. 0 ) THEN
-
 
         WRITE ( UNIT = 6, FMT = '(/a,i2,/a/)')&
 
@@ -5511,13 +5244,9 @@ ENDIF
 
         STOP
 
-
       END IF
     
-
 	CALL avgz (zp,0,nx,ny,nz,1,nx-1,1,ny-1,1,nz-1,zpscal)
-
-
 
 	DO i=1,nx-1
 
@@ -5530,8 +5259,6 @@ ENDIF
 	   yscal(j)=(y(j)+y(j+1))*0.5
 
 	ENDDO
-
-
 
 !-----------------------------------------------------------------------
 !
@@ -5548,7 +5275,6 @@ ENDIF
 !-------------------------------------------------------------------------
 
 DO l=1,nb_fil
-       
        
     somme = 0.
 
@@ -5640,7 +5366,6 @@ DO l=1,nb_fil
     ENDDO
 ENDDO !l
 
-
 !where (abs(zLobuk).gt.1e6) zLobuk=-9999999999.
 where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 !-------------------------------------------------------------------------------
@@ -5648,7 +5373,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 	pi = 3.14159265
 
 	WRITE (11,*)'TITLE = "',tecout( 1 : ldyn),'"'
-
 
 	WRITE (11,'(a)')'VARIABLES="z/h","time (h)","log10(z/h)","z/zi","z",&
 
@@ -5674,7 +5398,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 	"TsC" "TsC_sun" "TsC_shade" &
         "ustar" "wstar" "wstarm" "thetastar" "qvstar" "polstar" &
 	   '
-
 
  ucanopee = 1. !ATTENTION #######################################
  ustarcanopee = 1. !ATTENTION #######################################
@@ -5775,7 +5498,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
       enddo
       enddo
 	   
-
         WRITE (11,*)'ZONE T="norm Patton", I=', nz-3,'J=',nb_fil
 
 !print *,'theta',wstarm(1)*thetastar(1),(wptmoytp(kref,1)+wptsousmoytp(kref,1))
@@ -5868,12 +5590,8 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
               TsCmoytp(k,l),TsCsunmoytp(k,l),TsCshademoytp(k,l),&
               ustar(l),wstar(l),wstarm(l),thetastar(l),qvstar(l),polstar(l)
 
-
-
-
       enddo
       enddo
-      
       
         WRITE (11,*)'ZONE T="PBL pas norm", I=', nz-3,'J=',nb_fil
       do l=1,nb_fil
@@ -5981,9 +5699,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
      !print *,'rhobar=',rhobar(5,5,10)
       
-      
-      
-      
     OPEN ( 11, FILE = 'Quadrant_time.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 	WRITE (11,*)'TITLE = "',tecout( 1 : ldyn),'"'
 	WRITE (11,'(a)')'VARIABLES="x" "z" "z/h","log10(z/h)","z/zi","z",&
@@ -6025,11 +5740,9 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
     WRITE ( UNIT = tecout2, FMT = '(a,a)') 'STAT_BRAY_ARPS_'//timsnd//'.plt'
 
-
     OPEN (55, FILE = tecout2,FORM = 'formatted', STATUS = 'unknown')
 
 	WRITE (55,*)'TITLE = "',tecout2,'"'
-
 
 	WRITE(55,'(a)')'VARIABLES= "z" "time (h)" "u" "vent_dir" "w" "vent" &
 	           "Sigmau" "Sigmav" "Sigmaw" "uw" &
@@ -6045,7 +5758,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 			   "ecart_sktemp" "ecart_skqv" "ecart_skc" "ecart_kttemp" "ecart_ktqv" "ecart_ktc" &
 						   '
 	
-
         WRITE (55,*)'ZONE T="Canopee instable", I=', nz-3,'J=',nb_fil
 
         DO l=1,nb_fil
@@ -6119,7 +5831,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
       DEALLOCATE(upprime2)
       DEALLOCATE(ustarcanopee, tkecanopee, ucanopee, Lobukref)
       DEALLOCATE (uref,ustarref,thetaref,thetastarref,qvref,qvstarref,polref,polstarref)
-
 
       RETURN
 
@@ -6213,7 +5924,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
                wcI(nx,nz),wcII(nx,nz),wcIII(nx,nz),wcIV(nx,nz),wcInb(nx,nz),wcIInb(nx,nz),wcIIInb(nx,nz),wcIVnb(nx,nz),&
                wcIm(nx,nz),wcIIm(nx,nz),wcIIIm(nx,nz),wcIVm(nx,nz),wcInbm(nx,nz),wcIInbm(nx,nz),wcIIInbm(nx,nz),wcIVnbm(nx,nz)
 
-
 	REAL TsCmoy(nz,5),TsCsunmoy(nz),TsCshademoy(nz),tsoilmoy(nzsoil),qsoilmoy(nzsoil)
 	REAL TsC2moy(nz),TsCsun2moy(nz),TsCshade2moy(nz),tsoil2moy(nzsoil),qsoil2moy(nzsoil)
 
@@ -6263,7 +5973,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
     qsoil2moy(k)    = SUM((qsoil(2:nx-1,2:ny-1,k)-qsoilmoy(k))**2)*nxnyinv ! qsoil2moy(k)        +qsoil(i,j,k)*qsoil(i,j,k)
      ENDDO
      
-
   	 DO k=1,nz-1
          
          !moment order 1
@@ -6302,7 +6011,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
     co2flxmoy(k,5)    = co2flx(txtraces(1),10,k)
     rnflxmoy(k,5)    = rnflx(txtraces(1),10,k)
 
-
     ventmoy(k)  = SUM(SQRT(tmp_vent2(2:nx-1,2:ny-1,k)))*nxnyinv  ! ventmoy(k)        +SQRT(uscal(i,j,k)**2+vscal(i,j,k)**2)
 
     vent2moy(k)        = SUM(tmp_vent2(2:nx-1,2:ny-1,k))*nxnyinv ! vent2moy(k)        +(uscal(i,j,k)**2+vscal(i,j,k)**2)
@@ -6332,7 +6040,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
     wqvsousmoy(k)        = SUM(wqvsous(2:nx-1,2:ny-1,k))*nxnyinv ! wqvsousmoy(k)        + wqvsous(i,j,k)
 
     wpolsousmoy(k)        = SUM(wpolsous(2:nx-1,2:ny-1,k))*nxnyinv ! wpolsousmoy(k)        + wpolsous(i,j,k)
-
 
 !Moment order 2
     TsC2moy(k)    = SUM((TsC(2:nx-1,2:ny-1,k)-TsCmoy(k,1))**2)*nxnyinv ! TsC2moy(k)        +TsC(i,j,k)*TsC(i,j,k)
@@ -6453,7 +6160,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
       TsC_TsC_moytp(k) = SUM((TsC(2:nx-1,2:ny-1,1)-TsCmoy(1,1))*(TsC(2:nx-1,2:ny-1,2)-TsCmoy(2,1)))*nxnyinv
       TsC_tsoil_moytp(k) = SUM((TsC(2:nx-1,2:ny-1,1)-TsCmoy(1,1))*(tsoil(2:nx-1,2:ny-1,1)-tsoilmoy(1)))*nxnyinv
       TsC_qsoil_moytp(k) = SUM((TsC(2:nx-1,2:ny-1,1)-TsCmoy(1,1))*(qsoil(2:nx-1,2:ny-1,1)-qsoilmoy(1)))*nxnyinv
-
 
       DO k=2,nz-1
       shflx_vent_moytp(k) = SUM((shflx(2:nx-1,2:ny-1,k)-shflxmoy(k,1))*(SQRT(tmp_vent2(2:nx-1,2:ny-1,k))-ventmoy(k)))*nxnyinv
@@ -6653,7 +6359,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
     allocate(tau31(nx,ny,nz),stat=istatus)
     allocate(tau32(nx,ny,nz),stat=istatus)
 
-
     s11=0.
     s22=0.
     s33=0.
@@ -6706,7 +6411,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 ! composante suivant y du rotationnel ROTY=(du/dz - dw/dx)
 ! S13=(du/dz + dw/dx)
-
 
     onvf=1
    
@@ -6827,7 +6531,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 ! dv/dy
 ! S22 = (dv/dy + dv/dy)
-
 
     onvf=1
     tem2=vscal*j3
@@ -6983,7 +6686,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 	max_cgrad = tem2(1,1,INT(nz/2.)+k-1)/ABS(j3(1,1,INT(nz/2.)+k-1)) ! dc/dz au point scalaire
 
-
     RETURN
 
     END
@@ -7032,85 +6734,6 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
     RETURN
 
     END
-    
-!*****************************************************************************
-!
-!
-!
-!*****************************************************************************
-
-	SUBROUTINE SPECTRE_2D(nx,ny,nz,var,spectre1D) 
-
-	IMPLICIT none
-
-	INTEGER nx,ny,nz
-
-    REAL*8 var(NX,NY,NZ)
-
-	INTEGER :: i,j,k,pp
-
-	INTEGER IFAIL
-	REAL*8 XX(NX-1,NY-1)
-	CHARACTER*1 INIT
-
-	REAL*8 SPECTRE2D(NX-1,NY-1),SPECTRE1D((NX-1)/2,NZ)
-
-!-----------------------------------------------------------------------
-!
-!    WORK
-!
-!-----------------------------------------------------------------------
-
- DO k=2,NZ-1
-
-	IFAIL=0
-
-	DO j=1,NY-1
-	DO i=1,NX-1
-	   XX(i,j) = VAR(i,j,k)
-	ENDDO
-	ENDDO
-
-!    OPEN(1,file='sortie.dat',form='formatted', STATUS = 'unknown')
-!	DO j=1,NY
-!	DO i=1,NX
-!	   WRITE(1,*)XX(i,j)
-!	ENDDO
-!	ENDDO
-!	CLOSE(1)
-	
-
-	DO j=1,NY-1
-!	CALL c06eaf(XX(:,j),NX-1,ifail)
-	ENDDO
-	IFAIL=0
-	DO i=1,NX-1
-!	CALL c06eaf(XX(i,:),NY-1,ifail)
-	ENDDO
-
-	DO j=1,(NY-1)/2
-	DO i=1,(NX-1)/2
-
-	   SPECTRE2D(i,j) = (NX-1)*(NY-1)*(XX(i,j)**2 + XX(NX-1-i,NY-1-j)**2)
-
-	ENDDO
-	ENDDO
-
-	DO i=1,(NX-1)/2
-
-	   SPECTRE1D(i,k) = 0.
-	   DO j=1,(NY-1)/2
-	      SPECTRE1D(i,k) = SPECTRE1D(i,k) + SPECTRE2D(i,j)
-	   ENDDO
-       SPECTRE1D(i,k) = SPECTRE1D(i,k)/((NY-1)/2)
-	  
-	ENDDO
-
-  ENDDO !k
-
-    RETURN
-
-    END
 
 !***********************************************************************
 !
@@ -7118,11 +6741,9 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 !
 !***********************************************************************
 
-
       SUBROUTINE avgx ( a, onvf, nx, ny, nz, ibgn, iend, jbgn, jend,&
 
                      kbgn, kend, aavg)
-
 
 !  -- PURPOSE:
 
@@ -7135,14 +6756,11 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 !  -- otherwise, onvf = 0
 
-
 !  -- AUTHOR: Ming Xue
 
 !  -- 10/10/91
 
-
 !  -- MODIFICATION HISTORY:
-
 
 !  -- INPUT:
 
@@ -7175,32 +6793,23 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 !  --   aavg     Result of average operation on array (a) in the x direction
 
-
 !  -- Variable Declarations.
-
 
       IMPLICIT NONE
 
-
       INTEGER nx, ny, nz	! Number of grid points in 3 directions
-
 
       REAL a( nx, ny, nz)	! Input array
 
       INTEGER onvf
 
-
       INTEGER ibgn, iend, jbgn, jend, kbgn, kend
-
 
       REAL aavg( nx, ny, nz)	! Averaged array
 
-
 !  -- Misc. local variables:
 
-
       INTEGER i, j, k, iright, ileft
-
 
 !@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 !
@@ -7208,25 +6817,19 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 !
 !--------------------------------------- Beginning of executable code...
 
-
       IF ( onvf .EQ. 1 ) THEN
-
 
         iright = 0
 
         ileft = - 1
 
-
       ELSE
-
 
         iright = 1
 
         ileft = 0
 
-
       END IF
-
 
       DO 1000 k = kbgn, kend
 
@@ -7234,19 +6837,15 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
       DO 1000 i = ibgn, iend
 
-
         aavg( i, j, k) = ( a( i + iright, j, k) + a( i + ileft, j, k))&
 
                       * 0.5
 
-
  1000 CONTINUE
-
 
       RETURN
 
       END
-
 
 !***********************************************************************
 !
@@ -7254,11 +6853,9 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 !
 !***********************************************************************
 
-
       SUBROUTINE avgy ( a, onvf, nx, ny, nz, ibgn, iend, jbgn, jend,&
 
                      kbgn, kend, aavg)
-
 
 !  -- PURPOSE:
 
@@ -7272,14 +6869,11 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 !  -- otherwise, onvf = 0
 
-
 !  -- AUTHOR: Ming Xue
 
 !  -- 10/10/91
 
-
 !  -- MODIFICATION HISTORY:
-
 
 !  -- INPUT:
 
@@ -7312,32 +6906,23 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 !  --   aavg     Result of average operation on array (a) in the y direction
 
-
 !  -- Variable Declarations.
-
 
       IMPLICIT NONE
 
-
       INTEGER nx, ny, nz	! Number of grid points in 3 directions
-
 
       REAL a( nx, ny, nz)	! Input array
 
       INTEGER onvf
 
-
       INTEGER ibgn, iend, jbgn, jend, kbgn, kend
-
 
       REAL aavg( nx, ny, nz)	! Average array
 
-
 !  -- Misc. local variables:
 
-
       INTEGER i, j, k, jright, jleft
-
 
 !@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 !
@@ -7345,25 +6930,19 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 !
 !--------------------------------------- Beginning of executable code...
 
-
       IF ( onvf .EQ. 1 ) THEN
-
 
         jright = 0
 
         jleft = - 1
 
-
       ELSE
-
 
         jright = 1
 
         jleft = 0
 
-
       END IF
-
 
       DO 1000 k = kbgn, kend
 
@@ -7371,19 +6950,15 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
       DO 1000 j = jbgn, jend
 
-
         aavg( i, j, k) = ( a( i, j + jright, k) + a( i, j + jleft, k))&
 
                       * 0.5
 
-
  1000 CONTINUE
-
 
       RETURN
 
       END
-
 
 !***********************************************************************
 !
@@ -7391,11 +6966,9 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 !
 !***********************************************************************
 
-
       SUBROUTINE avgz ( a, onvf, nx, ny, nz, ibgn, iend, jbgn, jend,&
 
                      kbgn, kend, aavg)
-
 
 !  -- PURPOSE:
 
@@ -7409,14 +6982,11 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 !  -- otherwise, onvf = 0
 
-
 !  -- AUTHOR: Ming Xue
 
 !  -- 10/10/91
 
-
 !  -- MODIFICATION HISTORY:
-
 
 !  -- INPUT:
 
@@ -7449,32 +7019,23 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 !  --   aavg     Result of average operation on array (a) in the z direction
 
-
 !  -- Variable Declarations.
-
 
       IMPLICIT NONE
 
-
       INTEGER nx, ny, nz	! Number of grid points in 3 directions
-
 
       REAL a( nx, ny, nz)	! Input array
 
       INTEGER onvf
 
-
       INTEGER ibgn, iend, jbgn, jend, kbgn, kend
-
 
       REAL aavg( nx, ny, nz)	! Average array
 
-
 !  -- Misc. local variables:
 
-
       INTEGER i, j, k, kup, kdown
-
 
 !@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 !
@@ -7482,25 +7043,19 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 !
 !--------------------------------------- Beginning of executable code...
 
-
       IF ( onvf .EQ. 1 ) THEN
-
 
         kup = 0
 
         kdown = - 1
 
-
       ELSE
-
 
         kup = 1
 
         kdown = 0
 
-
       END IF
-
 
       DO 1000 k = kbgn, kend
 
@@ -7508,14 +7063,11 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
       DO 1000 i = ibgn, iend
 
-
         aavg( i, j, k) = ( a( i, j, k + kup) + a( i, j, k + kdown))&
 
                       * 0.5
 
-
  1000 CONTINUE
-
 
       RETURN
 
@@ -7921,105 +7473,6 @@ SUBROUTINE difz(a, onvf, nx,ny,nz,                                      &
 
   RETURN
 END SUBROUTINE difz
-
-!***********************************************************************
-!
-!                                                 -- init0
-!
-!***********************************************************************
-
-
-      SUBROUTINE init0 ( nz, up, vp, wp, ptprtp, pprtp)
-
-
-!  -- PURPOSE:
-
-!  -- Initializes variable arrays with zeros (0).
-
-
-!  -- AUTHOR: Thibauld PEnelon
-
-!  -- 12/07/99.
-
-
-!  -- MODIFICATION HISTORY:
-
-
-
-!  -- INPUT:
-
-!  --   nz       Number of grid points in the vertical
-
-!  -- OUTPUT:
-
-!  --   up        x-component of velocity  (m/s).
-
-!  --   vp        y-component of velocity  (m/s).
-
-!  --   wp        z-component of velocity  (m/s).
-
-!  --   ptprtp    Perturbation potential temperature  (K)
-
-!  --   pprtp     Perturbation pressure  (Pascal)
-
-
-
-!  -- Variable Declarations.
-
-
-      IMPLICIT NONE
-
-
-
-      INTEGER nz	! The number of grid points in 3 directions
-
-
-      REAL up(nz)	! Total u-velocity (m/s)
-
-      REAL vp(nz)	! Total v-velocity (m/s)
-
-      REAL wp(nz)	! Total w-velocity (m/s)
-
-      REAL ptprtp(nz)	! Perturbation potential temperature (K)
-
-      REAL pprtp(nz)	! Perturbation pressure (Pascal)
-
-
-
-!  -- Misc. local variables:
-
-
-      INTEGER i, j, k
-
-
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-!
-!                                                 -- init0.1
-!
-!--------------------------------------- Beginning of executable code...
-
-
-      DO 1000 k = 1, nz
-
-        up(k) = 0.0
-
-        vp(k) = 0.0
-
-        wp(k) = 0.0
-
-        ptprtp(k) = 0.0
-
-        pprtp(k) = 0.0
-
-
- 1000 CONTINUE
-
-
-      RETURN
-
-      END
-
-
 
 !
 !##################################################################
@@ -8581,7 +8034,6 @@ SUBROUTINE dtaread(nx,ny,nz,nzsoil,nstyps,                              &
         CALL retunit( nchanl )
 !      END IF
 
-
     ELSE
 
       WRITE(6,'(a,i3,a)')                                               &
@@ -8713,7 +8165,6 @@ SUBROUTINE dtaread(nx,ny,nz,nzsoil,nstyps,                              &
       CLOSE(UNIT=nchanl)
       CALL retunit( nchanl )
 !    END IF
-
 
   ELSE
 
@@ -9086,7 +8537,6 @@ SUBROUTINE dtaread(nx,ny,nz,nzsoil,nstyps,                              &
     IF (myproc == 0)  &
        WRITE(6,'(1x,2(a,e13.4))')                                          &
         'radlwinmin= ', amin,',  radlwinmax=',amax
-
 
   END IF
 
@@ -9499,7 +8949,6 @@ SUBROUTINE bin_getdims(inch, nx,ny,nz,nzsoil,nstyps, ireturn)
 
 END SUBROUTINE bin_getdims
 
-
 !
 !
 !##################################################################
@@ -9870,7 +9319,6 @@ SUBROUTINE getunit( nunit )
 !-----------------------------------------------------------------------
 !
 
-
   INQUIRE( UNIT=nunit, OPENED=used)
   IF( used ) RETURN
 
@@ -10075,7 +9523,6 @@ SUBROUTINE binread(nx,ny,nz,nzsoil,nstyps,grdbas,inch,time,x,y,z,zp,    &
                                ! w-point of the staggered grid(m).
   REAL :: zpsoil(nx,ny,nzsoil) ! Physical height coordinate defined at
                                ! w-point of the soil (m)  
-
 
   INTEGER :: grdbas            ! Data read flag.
   INTEGER :: inch              ! Channel number for binary reading
@@ -11536,7 +10983,6 @@ SUBROUTINE fix_soil_nstyp(nx,ny,nzsoil,nstypin,nstyp,                   &
 
 END SUBROUTINE fix_soil_nstyp
 
-
 !##################################################################
 !##################################################################
 !######                                                      ######
@@ -12385,7 +11831,6 @@ SUBROUTINE stabnsq(nx,ny,nz,                                            &
       END DO
     END DO
 
-
     CALL getqvs(nx,ny,nz, 1,nx-1,1,ny-1,1,nz-1, pbar, tmprtr,qvs)
 
     DO k=1,nz-1
@@ -12640,7 +12085,6 @@ SUBROUTINE cftmix(nx,ny,nz,                                             &
   limit_km = dtbig > 0.
   km_nd_max = 0.
   IF (limit_km) km_nd_max = kmlimit * 0.125/dtbig
-
 
   deltah = SQRT( dx*dy )
   deltah2= dx*dy
@@ -13025,7 +12469,6 @@ SUBROUTINE jacob(nx,ny,nz,x,y,z,zp,j1,j2,j3)
         j1(nx,j,k)=j1( 3 ,j,k)
       END DO
       END DO
-
 
   DO k=1,nz
     DO i=1,nx
@@ -13490,7 +12933,6 @@ FUNCTION f_esi( p, t )
   RETURN
 END FUNCTION f_esi
 
-
 !##################################################################
 !##################################################################
 !######                                                      ######
@@ -13789,488 +13231,6 @@ SUBROUTINE gthinfns_musica(hdmpfheader,hdmpftrailer,hinfmt,                    &
   RETURN
 END SUBROUTINE gthinfns_musica
 
-!
-!##################################################################
-!##################################################################
-!######                                                      ######
-!######                 SUBROUTINE PBLDEPTH                  ######
-!######                                                      ######
-!######                     Developed by                     ######
-!######     Center for Analysis and Prediction of Storms     ######
-!######                University of Oklahoma                ######
-!######                                                      ######
-!##################################################################
-!##################################################################
-!
-
-SUBROUTINE pbldepth(nx,ny,nz, u,v,w,ptprt,qv,ptbar,zp,j3, ptsflx,       &
-           pbldpth,kcanopee)
-!
-!-----------------------------------------------------------------------
-!
-!  PURPOSE:
-!
-!  Calcualte time-dependent PBL depth.
-!
-!-----------------------------------------------------------------------
-!
-!  AUTHORS: V. Wong and X. Song
-!  8/27/1994
-!
-!  Reference for option pbldopt=3 (not included yet):
-!
-!  1)" Simple Model of the Daytime Boundary Layer Height" by S-E.
-!      Gryning and E. Batchvarova in 9th Symposium on Turbulence and
-!      Diffusion, 379-382 (1990).
-!  2) "A Rate Equation for the Nocturnal Boundary-Layer Height" by
-!      F.T.M. Nieuwatadt and H. Tennekes in J. of Atmospheric Sciences
-!      July 1981, pp. 1418-1428.
-!
-!  MODIFICATIONS:
-!
-!  3/6/1996 (M. Xue, V. Wong and Y. Liu)
-!  Added option 2 for diagnostic calculatin of PBL depth.
-!
-!  06/06/96 (Ming Xue and Jinxing Zong)
-!  PBL depth is now determined to be at the level where environmental
-!  virtual potential temperate equals that at the first grid level.
-!  Subroutine PBLDEPTH in sfcphy3d.f was modified.
-!
-!
-!-----------------------------------------------------------------------
-!
-!  INPUT:
-!
-!    nx       Number of grid points in the x-direction (east/west)
-!    ny       Number of grid points in the y-direction (north/south)
-!    nz       Number of grid points in the vertical
-!
-!
-!    u        Total u-velocity (m/s)
-!    v        Total v-velocity (m/s)
-!    w        Total w-velocity (m/s)
-!    ptprt    Perturbation potential temperature (K)
-!    qv       Specific humidity (kg/kg)
-!
-!    ptbar    Base state potential temperature (K)
-!
-!    zp       The physical height coordinate defined at w-point of
-!             staggered grid.
-!    j3       Coordinate transformation Jacobian d(zp)/d(z)
-!
-!  OUTPUT:
-!
-!    pbldpth  Planetary boundary layer depth (m)
-!
-!  TEMPORARY:
-!
-!    ptv0     Work array for virtual pot. temp. at k=2 for scalar
-!    ptv      Work array for virtual pot. temp.
-!    parea    Work array for positive area
-!    narea    Work array for negative area
-!
-!-----------------------------------------------------------------------
-!
-!  Variable Declarations.
-!
-!-----------------------------------------------------------------------
-!
-  IMPLICIT NONE
-
-  INTEGER :: nx,ny,nz          ! The number grid points in 3 directions
-  INTEGER :: kcanopee
-!  INTEGER :: nt                ! Number of time levels
-!  PARAMETER( nt=3 )
-
-  REAL :: u      (nx,ny,nz) ! Total u-velocity (m/s)
-  REAL :: v      (nx,ny,nz) ! Total v-velocity (m/s)
-  REAL :: w      (nx,ny,nz) ! Total w-velocity (m/s)
-  REAL :: ptprt  (nx,ny,nz) ! Perturbation potential temperature (K)
-  REAL :: qv     (nx,ny,nz) ! Specific humidity (kg/kg)
-
-  REAL :: ptbar  (nx,ny,nz) ! Base state potential temperature (K)
-
-  REAL :: zp     (nx,ny,nz) ! The physical height coordinate defined at
-                            ! w-point of staggered grid.
-  REAL :: j3     (nx,ny,nz) ! Coordinate transformation Jacobian  d(zp)/d(z)
-
-  REAL :: ptsflx (nx,ny)    ! Surface heat flux (K*kg/(s*m**2))
-
-!  REAL :: pbldpth(nx,ny,nt) ! Planetary boundary layer depth (m)
-  REAL :: pbldpth(nx,ny) ! Planetary boundary layer depth (m)
-
-  REAL :: ptv0   (nx,ny)    ! Temporary work array
-  REAL :: ptv    (nx,ny)    ! Temporary work array
-  REAL :: parea  (nx,ny)    ! Temporary work array
-  REAL :: narea  (nx,ny)    ! Temporary work array
-!
-!-----------------------------------------------------------------------
-!
-!  Misc. local variables:
-!
-!-----------------------------------------------------------------------
-!
-  INTEGER :: i, j, k
-  REAL :: zptk0,ptvk0,zptk1,ptvk1,eps, amax,amin
-  INTEGER :: pbldepth_set
-!
-!-----------------------------------------------------------------------
-!
-!  Include files:
-!
-!-----------------------------------------------------------------------
-!
-  INCLUDE 'phycst.inc'
-  INCLUDE 'globcst.inc'
-!
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-!
-!  Beginning of executable code...
-!
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-!
-!
-!  IF ( pbldopt == 1 ) THEN
-
-!    DO j=1,ny-1
-!      DO i=1,nx-1
-!        pbldpth(i,j,2)=pbldpth0
-!      END DO
-!    END DO
-
-!  ELSE IF ( pbldopt == 2 ) THEN
-!
-!-----------------------------------------------------------------------
-!
-!  Diagnose the PBL depth based on the virtual potential temperature
-!  profile. The PBL top is assumed to be at the level where the
-!  environmental virtual potential temperature exceeds that at the
-!  surface (first level above ground). If the atmosphere is stable
-!  right above ground, the PBL depth is set to the thickness of the
-!  layer below the first scalar point above ground.
-!
-!-----------------------------------------------------------------------
-!
-    DO j=1,ny-1
-      DO i=1,nx-1
-        ptv0(i,j)=(ptbar(i,j,kcanopee)+ptprt(i,j,kcanopee))*(1.+0.608*qv(i,j,kcanopee))
-        parea(i,j) = 0.0
-        narea(i,j) = 0.0
-        pbldpth(i,j)=0.0  ! Set the initial depth to zero.
-                            ! pbldpth also acts as a flag.
-      END DO
-    END DO
-
-    eps = 1.0E-6
-!
-    DO k=kcanopee,nz-1
-
-      DO j=1,ny-1
-        DO i=1,nx-1
-
-          IF( ABS(pbldpth(i,j)) < eps ) THEN
-                              ! Check if pbldpth has been set.
-
-            ptvk1=(ptbar(i,j,k  ) + ptprt(i,j,k  ))                     &
-                       * (1. + 0.608*qv(i,j,k  ))
-            ptvk0=(ptbar(i,j,k-1) + ptprt(i,j,k-1))                     &
-                       * (1. + 0.608*qv(i,j,k-1))
-
-            zptk0 = 0.5*(zp(i,j,k)+zp(i,j,k-1))
-            zptk1 = 0.5*(zp(i,j,k+1)+zp(i,j,k))
-
-            IF( ptvk1 > ptv0(i,j) ) THEN
-
-              pbldpth(i,j) = zptk0 + (zptk1-zptk0)*                   &
-                  (ptv0(i,j)-ptvk0)/(ptvk1-ptvk0) - zp(i,j,2)
-
-            END IF
-
-          END IF
-
-        END DO
-      END DO
-
-    END DO
-
-!-----------------------------------------------------------------------
-!
-!  When no stable layer is found above, the PBL top is at the model top.
-!  The minimum PBL top height is at the first scalar point above ground.
-!
-!-----------------------------------------------------------------------
-
-    pbldepth_set = 1
-
-    DO j=1,ny-1
-      DO i=1,nx-1
-        IF(pbldpth(i,j) == 0.0) THEN
-          pbldpth(i,j)=zp(i,j,nz-1)-zp(i,j,2)
-
-          WRITE(6,'(/1x,a,a,2i4, 2(/1x,a,a))')                          &
-              'Warning: The PBL is found to extend ',                   &
-              'the entire model domain at i,j=',i,j,                    &
-              'The atmosphere is either neutral or ',                   &
-              'unstable throughout the domain depth.',                  &
-              'In this case, PBL parameterization, if used, will operate', &
-              ' on the entire domain depth.'
-          pbldepth_set = 0
-        END IF
-        pbldpth(i,j) =                                                &
-               MAX(pbldpth(i,j), 0.5*(zp(i,j,3)-zp(i,j,2)))
-      END DO
-    END DO
-
-    IF(pbldepth_set == 0)THEN
-      CALL a3dmax0(ptv0,1,nx,1,nx-1,1,ny,1,ny-1,1,1,1,1,amax,amin)
-      WRITE(6,'(1x,2(a,e13.6))')'Max sfc virtual temperature =',amax
-    END IF
-
-!  ELSE IF ( pbldopt == 3 ) THEN
-
-!    WRITE(6,'(/5x,a,i3,a,2(/5x,a))')                                    &
-!        'PBL depth calculation option=',pbldopt,' not avaiable.',       &
-!        'please reset parameter pbldopt in input file. ',               &
-!        'Program stopped in PBLDEPTH.'
-
-!    CALL arpsstop('arpsstop called from PBLDEPTH pbldopt incorrect ',1)
-
-!  END IF
-
-
-  RETURN
-END SUBROUTINE pbldepth
-
-!
-!##################################################################
-!##################################################################
-!######                                                      ######
-!######                 SUBROUTINE PBLDEPTH                  ######
-!######                                                      ######
-!######                     Developed by                     ######
-!######     Center for Analysis and Prediction of Storms     ######
-!######                University of Oklahoma                ######
-!######                                                      ######
-!##################################################################
-!##################################################################
-!
-
-SUBROUTINE pbldepth_moy(nz,ptprt,qv,ptbar,zp,pbldpth,kcanopee,wpt)
-!
-!-----------------------------------------------------------------------
-!
-!  PURPOSE:
-!
-!  Calcualte time-dependent PBL depth.
-!
-!-----------------------------------------------------------------------
-!
-!  AUTHORS: V. Wong and X. Song
-!  8/27/1994
-!
-!  Reference for option pbldopt=3 (not included yet):
-!
-!  1)" Simple Model of the Daytime Boundary Layer Height" by S-E.
-!      Gryning and E. Batchvarova in 9th Symposium on Turbulence and
-!      Diffusion, 379-382 (1990).
-!  2) "A Rate Equation for the Nocturnal Boundary-Layer Height" by
-!      F.T.M. Nieuwatadt and H. Tennekes in J. of Atmospheric Sciences
-!      July 1981, pp. 1418-1428.
-!
-!  MODIFICATIONS:
-!
-!  3/6/1996 (M. Xue, V. Wong and Y. Liu)
-!  Added option 2 for diagnostic calculatin of PBL depth.
-!
-!  06/06/96 (Ming Xue and Jinxing Zong)
-!  PBL depth is now determined to be at the level where environmental
-!  virtual potential temperate equals that at the first grid level.
-!  Subroutine PBLDEPTH in sfcphy3d.f was modified.
-!
-!
-!-----------------------------------------------------------------------
-!
-!  INPUT:
-!
-!    nx       Number of grid points in the x-direction (east/west)
-!    ny       Number of grid points in the y-direction (north/south)
-!    nz       Number of grid points in the vertical
-!
-!
-!    u        Total u-velocity (m/s)
-!    v        Total v-velocity (m/s)
-!    w        Total w-velocity (m/s)
-!    ptprt    Perturbation potential temperature (K)
-!    qv       Specific humidity (kg/kg)
-!
-!    ptbar    Base state potential temperature (K)
-!
-!    zp       The physical height coordinate defined at w-point of
-!             staggered grid.
-!    j3       Coordinate transformation Jacobian d(zp)/d(z)
-!
-!  OUTPUT:
-!
-!    pbldpth  Planetary boundary layer depth (m)
-!
-!  TEMPORARY:
-!
-!    ptv0     Work array for virtual pot. temp. at k=2 for scalar
-!    ptv      Work array for virtual pot. temp.
-!    parea    Work array for positive area
-!    narea    Work array for negative area
-!
-!-----------------------------------------------------------------------
-!
-!  Variable Declarations.
-!
-!-----------------------------------------------------------------------
-!
-  IMPLICIT NONE
-
-  INTEGER :: nz          ! The number grid points in 3 directions
-  INTEGER :: kcanopee
-
-  REAL :: ptprt  (nz) ! Perturbation potential temperature (K)
-  REAL :: qv     (nz) ! Specific humidity (kg/kg)
-  REAL :: wpt     (nz) ! 
-
-  REAL :: ptbar  (nz) ! Base state potential temperature (K)
-
-  REAL :: zp     (nz) ! The physical height coordinate defined at
-                            ! w-point of staggered grid.
-  REAL :: pbldpth ! Planetary boundary layer depth (m)
-
-  REAL :: ptv0    ! Temporary work array
-  REAL :: ptv    ! Temporary work array
-  REAL :: parea    ! Temporary work array
-  REAL :: narea    ! Temporary work array
-!
-!-----------------------------------------------------------------------
-!
-!  Misc. local variables:
-!
-!-----------------------------------------------------------------------
-!
-  INTEGER :: k,kmax(1)
-  REAL :: zptk0,ptvk0,zptk1,ptvk1,eps, amax,amin
-  INTEGER :: pbldepth_set
-  REAL, ALLOCATABLE :: diffpt(:)
-!
-!-----------------------------------------------------------------------
-!
-!  Include files:
-!
-!-----------------------------------------------------------------------
-!
-  INCLUDE 'phycst.inc'
-  INCLUDE 'globcst.inc'
-!
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-!
-!  Beginning of executable code...
-!
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-!
-!
-!  IF ( pbldopt == 1 ) THEN
-
-!    DO j=1,ny-1
-!      DO i=1,nx-1
-!        pbldpth(i,j,2)=pbldpth0
-!      END DO
-!    END DO
-
-!  ELSE IF ( pbldopt == 2 ) THEN
-!
-!-----------------------------------------------------------------------
-!
-!  Diagnose the PBL depth based on the virtual potential temperature
-!  profile. The PBL top is assumed to be at the level where the
-!  environmental virtual potential temperature exceeds that at the
-!  surface (first level above ground). If the atmosphere is stable
-!  right above ground, the PBL depth is set to the thickness of the
-!  layer below the first scalar point above ground.
-!
-!-----------------------------------------------------------------------
-!
-        ptv0=(ptbar(kcanopee)+ptprt(kcanopee))*(1.+0.608*qv(kcanopee))
-        parea = 0.0
-        narea = 0.0
-        pbldpth=0.0  ! Set the initial depth to zero.
-                            ! pbldpth also acts as a flag.
-
-    eps = 1.0E-6
-    
-    ALLOCATE(diffpt(nz))
-    diffpt=0.
-!
-    DO k=kcanopee,nz-2
-
-            ptvk1=(ptbar(k+1  ) + ptprt(k+1  ))                     &
-                       * (1. + 0.608*qv(k+1  ))
-            ptvk0=(ptbar(k-1) + ptprt(k-1))                     &
-                       * (1. + 0.608*qv(k-1))
-            
-            zptk0 = 0.5*(zp(k)+zp(k-1))
-            zptk1 = 0.5*(zp(k+2)+zp(k+1))
-
-            diffpt(k)= (ptvk1-ptvk0)/(zptk1-zptk0)
-
-    END DO
-    
-    !kmax=MAXLOC(diffpt)
-    !pbldpth = zp(kmax(1)) + 0.5*(zp(kmax(1)+1)-zp(kmax(1)))
-
-    kmax=MINLOC(wpt(kcanopee+1:nz-2))+kcanopee
-    pbldpth = zp(kmax(1)) + 0.5*(zp(kmax(1)+1)-zp(kmax(1)))
-
-    DEALLOCATE(diffpt)
-
-!-----------------------------------------------------------------------
-!
-!  When no stable layer is found above, the PBL top is at the model top.
-!  The minimum PBL top height is at the first scalar point above ground.
-!
-!-----------------------------------------------------------------------
-
-    pbldepth_set = 1
-
-        IF(pbldpth == 0.0) THEN
-          pbldpth=zp(nz-1)-zp(2)
-
-          WRITE(6,'(/1x,a,a,2i4, 2(/1x,a,a))')                          &
-              'Warning: The PBL is found to extend ',                   &
-              'the entire model domain',                    &
-              'The atmosphere is either neutral or ',                   &
-              'unstable throughout the domain depth.',                  &
-              'In this case, PBL parameterization, if used, will operate', &
-              ' on the entire domain depth.'
-          pbldepth_set = 0
-        END IF
-        pbldpth =                                                &
-               MAX(pbldpth, 0.5*(zp(3)-zp(2)))
-
-!    IF(pbldepth_set == 0)THEN
-!      CALL a3dmax0(ptv0,1,nx,1,nx-1,1,ny,1,ny-1,1,1,1,1,amax,amin)
-!      WRITE(6,'(1x,2(a,e13.6))')'Max sfc virtual temperature =',amax
-!    END IF
-
-!  ELSE IF ( pbldopt == 3 ) THEN
-
-!    WRITE(6,'(/5x,a,i3,a,2(/5x,a))')                                    &
-!        'PBL depth calculation option=',pbldopt,' not avaiable.',       &
-!        'please reset parameter pbldopt in input file. ',               &
-!        'Program stopped in PBLDEPTH.'
-
-!    CALL arpsstop('arpsstop called from PBLDEPTH pbldopt incorrect ',1)
-
-!  END IF
-
-
-  RETURN
-    END SUBROUTINE pbldepth_moy
-
     !
 !##################################################################
 !##################################################################
@@ -14494,7 +13454,6 @@ SUBROUTINE pbldepth_moy_old(nz,ptprt,qv,ptbar,zp,pbldpth,kcanopee)
 
 !  END IF
 
-
   RETURN
     END SUBROUTINE pbldepth_moy_old
     
@@ -14710,309 +13669,3 @@ SUBROUTINE julday( year, month, day, jday )
 
   RETURN
 END SUBROUTINE julday
-!
-!
-!##################################################################
-!##################################################################
-!######                                                      ######
-!######                 SUBROUTINE INTERP                    ######
-!######                                                      ######
-!######                     Developed by                     ######
-!######                    Sylvain Dupont                    ######
-!######                         INRAE                        ######
-!######                                                      ######
-!##################################################################
-!##################################################################
-
-
-subroutine INTERP(nx,nq,dx,dy,x,y,xs,ys,table,table_s)
-
-implicit none
-
-! local variables
-integer, parameter               :: iprec=4
-integer                          :: nx,nq
-real(kind=iprec), dimension(nx)    :: x,y
-real(kind=iprec)               :: dx,dy
-real(kind=iprec), dimension(nq)   :: xs,ys
-real(kind=iprec), dimension(nx*nx)   :: table
-real(kind=iprec), dimension(nq)       :: table_s
-integer :: ii,jj,k
-
-DO k=1,nq
-ii = int((xs(k)-x(1))/dx) + 1  
-jj = int((ys(k)-y(1))/dy) + 1
-
-CALL PONDER_2D(dx,dy,xs(k),ys(k),table((jj-1)*nx+ii),table((jj-1)*nx+ii+1),table((jj+1-1)*nx+ii+1), &
-                           table((jj+1-1)*nx+ii),x(ii),y(jj),ii,jj,table_s(k))
-!CALL PONDER_2D(xs,ys,table(ii,jj),table(ii+1,jj),table(ii+1,jj+1), &
-!                     table(ii,jj+1),x(ii)+0.5*dx,y(jj)+0.5*dy,ii,jj,table_s)
-
-!print *,'table_s=',table_s
-ENDDO
-
-return
-end subroutine INTERP
-
-!
-!##################################################################
-!##################################################################
-!######                                                      ######
-!######                 SUBROUTINE PONDER                    ######
-!######                                                      ######
-!######                     Developed by                     ######
-!######                    Sylvain Dupont                    ######
-!######                         INRAE                        ######
-!######                                                      ######
-!##################################################################
-!##################################################################
-
-SUBROUTINE PONDER_2D(dx,dy,xx,yy,a,b,c,d,ax,ay,ii,jj,apond)
-
-!
-!#######################################################################
-!
-!     PURPOSE:
-!
-!     Ponderation of a variable of the grid in function
-!     of the fluid particles positions by root distance of the nodes.
-!
-!#######################################################################
-!
-!     AUTHOR: C. A. Aguirre
-!     9/2002 
-!
-!#######################################################################
-!
-!     INPUT:
-!
-! a    value of the array at ponderer first positions (ii,jj,kk)
-! b       .  .   .    .    .     .    second    .     (ii+1,jj,kk)
-! c       .  .   .    .    .     .    three     .     (ii+1,jj+1,kk)
-! d       .  .   .    .    .     .    four      .     (ii,jj+1,kk)
-! e       .  .   .    .    .     .    fove      .     (ii,jj,kk+1)
-! f       .  .   .    .    .     .    six       .     (ii+1,jj,kk+1)
-! g       .  .   .    .    .     .    seven     .     (ii+1,jj+1,kk+1)
-! h       .  .   .    .    .     .    eigth     .     (ii,jj+1,kk+1)
-!
-!       xx   x position of the fluid particles in physical space (m)
-!       yx   y position of the fluid particles in physical space (m)
-!       zx   z position of the fluid particles in physical space (m)
-!
-!       x    x coordinate of grid points in physical/comp. space (m)
-!       y    y coordinate of grid points in physical/comp. space (m)
-!       zp   Vertical coordinate of grid points in physical space (m)
-!       
-!       ii   x position of the fluid particle into the grid
-!       jj   y position of the fluid particle into the grid
-!       kk   z position of the fluid particle into the grid
-!
-!     OUTPUT:
-!
-!       apond  array pondere by root of distance at the eight nodes grid
-!
-!
-!#######################################################################
-!
-!     Variable Declarations:
-!
-!#######################################################################
-!
-  IMPLICIT NONE
-  
-  REAL :: a,b,c,d     ! eigth positions array  
-  INTEGER :: ii,jj,kk          ! position of the solid particles
-  
-!#######################################################################
-!
-!     Include files:
-!
-!#######################################################################
-!
-
-  REAL :: apond      
-  REAL :: xx,yy,zz
-  REAL :: ax,ay
-  REAL :: dx,dy
-
-!
-!-----------------------------------------------------------------------
-!
-!  Misc. local variables:
-!
-!-----------------------------------------------------------------------
-!
-  REAL :: C1,C2,C3,C4,DT
-  REAL :: C1a,C2a,C3a,C4a
-      
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-!
-!     Beginning of executable code...
-!
-!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-!
-
-  C1=(xx-ax)**2.+(yy-ay)**2.
-  C2=(xx-(ax+dx))**2.+(yy-ay)**2.
-  C3=(xx-(ax+dx))**2.+(yy-(ay+dy))**2.
-  C4=(xx-ax)**2.+(yy-(ay+dy))**2.
-
-  IF (C1.eq.0.0) THEN
-     apond=a
-  ELSEIF (C2.eq.0.0) THEN
-     apond=b
-  ELSEIF (C3.eq.0.0) THEN
-     apond=c
-  ELSEIF (C4.eq.0.0) THEN
-     apond=d
-  ELSE
-     
-     C1a=a/C1
-     
-     C2a=b/C2
-     
-     C3a=c/C3
-     
-     C4a=d/C4
-     
-     DT=1./C1+1./C2+1./C3+1./C4
-     
-     apond =(C1a+C2a+C3a+C4a)/DT
-
-  ENDIF
-       
-  RETURN
-    END SUBROUTINE PONDER_2D
-
-    !
-!
-!##################################################################
-!##################################################################
-!######                                                      ######
-!######             SUBROUTINE AUTOCORRELATION               ######
-!######                                                      ######
-!######                     Developed by                     ######
-!######                    Sylvain Dupont                    ######
-!######                         INRAE                        ######
-!######                                                      ######
-!##################################################################
-!##################################################################
-
-
-subroutine AUTOCORRELATION(nxx,nz,Nline,nq,dx,zpscal,u_interp,w_interp,curtim)
-
-implicit none
-
-integer                          :: nxx,nz,Nline
-integer, dimension(Nline)     :: nq
-real, dimension(nz)              :: zpscal
-real, dimension(nxx,nz,Nline)   :: u_interp,w_interp
-real                             :: dx,curtim
-
-integer :: i,k,line,ip,nx,nx_tot,np
-integer :: icorrel,kcorrel
-real, allocatable, dimension(:,:,:) :: u,w
-real, allocatable, dimension(:,:) :: Ruu2d,u2d,uu2d,Ruu2d_tot
-real, allocatable, dimension(:,:,:) :: Ruu2d_line
-real, allocatable, dimension(:,:) :: Rww2d,w2d,ww2d,Rww2d_tot
-real, allocatable, dimension(:,:,:) :: Rww2d_line
-
-CHARACTER *6 timsnd	! string contain time in second format.
-
-!--------------------------------------------------------
-
-nx=201
-icorrel=100
-kcorrel=10
-
-nx_tot=minval(nq)
-np=int(nx_tot/nx)
-print *,'np, nx_tot=',np,nx_tot
-
-allocate(u(nx,nz,np),w(nx,nz,np))
-
-allocate(Ruu2d(nx,nz),u2d(nx,nz),uu2d(nx,nz))
-allocate(Ruu2d_line(nx,nz,Nline),Ruu2d_tot(nx,nz))
-allocate(Rww2d(nx,nz),w2d(nx,nz),ww2d(nx,nz))
-allocate(Rww2d_line(nx,nz,Nline),Rww2d_tot(nx,nz))
-Ruu2d_line=0.
-Ruu2d_tot=0.
-Rww2d_line=0.
-Rww2d_tot=0.
-
-DO line=1,Nline
-    
-  Ruu2d=0.
-  u2d=0.
-  uu2d=0.
-  Rww2d=0.
-  w2d=0.
-  ww2d=0.
-
-  DO k=2,nz-1
-    DO ip=1,np
-    u(1:nx,k,ip)=u_interp(nx*(ip-1)+1:nx*ip,k,line)
-    w(1:nx,k,ip)=w_interp(nx*(ip-1)+1:nx*ip,k,line)
-    ENDDO
-  ENDDO
-  
-
-  DO ip=1,np
-  DO k=2,nz-1
-  DO i=1,nx
-     Ruu2d(i,k)=Ruu2d(i,k)+u(icorrel,kcorrel,ip)*u(i,k,ip)
-     u2d(i,k)=u2d(i,k)+u(i,k,ip)
-     uu2d(i,k)=uu2d(i,k)+u(i,k,ip)*u(i,k,ip)
-     Rww2d(i,k)=Rww2d(i,k)+w(icorrel,kcorrel,ip)*w(i,k,ip)
-     w2d(i,k)=w2d(i,k)+w(i,k,ip)
-     ww2d(i,k)=ww2d(i,k)+w(i,k,ip)*w(i,k,ip)
-  ENDDO
-  ENDDO      
-  ENDDO
-  Ruu2d=Ruu2d/np
-  u2d=u2d/np
-  uu2d=uu2d/np
-  Rww2d=Rww2d/np
-  w2d=w2d/np
-  ww2d=ww2d/np
-            
-  DO k=2,nz-1
-  DO i=1,nx
-     Ruu2d(i,k)=Ruu2d(i,k) - u2d(icorrel,kcorrel)*u2d(i,k)
-     uu2d(i,k)=uu2d(i,k) - u2d(i,k)*u2d(i,k)
-     Ruu2d(i,k)=Ruu2d(i,k)/sqrt(abs(uu2d(icorrel,kcorrel)*uu2d(i,k)))
-     Rww2d(i,k)=Rww2d(i,k) - w2d(icorrel,kcorrel)*w2d(i,k)
-     ww2d(i,k)=ww2d(i,k) - w2d(i,k)*w2d(i,k)
-     Rww2d(i,k)=Rww2d(i,k)/sqrt(abs(ww2d(icorrel,kcorrel)*ww2d(i,k)))
-  ENDDO
-  ENDDO
-  Ruu2d_line(:,:,line)=Ruu2d(:,:)
-  Ruu2d_tot=Ruu2d_tot+Ruu2d_line(:,:,line)/Nline
-  Rww2d_line(:,:,line)=Rww2d(:,:)
-  Rww2d_tot=Rww2d_tot+Rww2d_line(:,:,line)/Nline
-
-ENDDO !line
-
-deallocate(u,w)
-deallocate(Ruu2d,u2d,uu2d,Rww2d,w2d,ww2d)
-deallocate(Ruu2d_line,Rww2d_line)
-
-WRITE ( UNIT = timsnd, FMT = '(i6.6)') Nint( curtim)
-
-OPEN ( 11, FILE = trim('Autocorrelation_'//timsnd//'.plt'),FORM = 'formatted', STATUS = 'unknown')
-WRITE (11,*)'TITLE = "ARPS"'
-WRITE (11,'(a)')'VARIABLES="x","z","Ruu","Rww"&
-	   '
-WRITE (11,*)'ZONE T="ARPS", I=', nx,'J=',nz-2
-DO k=2,nz-1
-DO i=1,nx
-   WRITE(11,*) (i-icorrel)*dx,zpscal(k),Ruu2d_tot(i,k),Rww2d_tot(i,k)
-ENDDO
-ENDDO
-CLOSE(11)
-
-deallocate(Ruu2d_tot,Rww2d_tot)
-
-
-return
-end subroutine AUTOCORRELATION

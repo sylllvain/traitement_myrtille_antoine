@@ -1,0 +1,88 @@
+! =====================================================================
+!  stat_arps.nml : parametres de Statistic_ARPS_full_SD.f90
+!
+!  Fichier lu au demarrage (variable d'environnement namelist_file ;
+!  run.sh et run_irene.sh pointent par defaut sur ce fichier).
+!  Un groupe absent garde les valeurs par defaut du programme.
+!  Les variables d'environnement directory_input, prefix_string,
+!  tbgn_dmpin_string, tend_dmpin_string, tintv_dmpin_string,
+!  nb_fil_string, moy_temps_string et duree_moy_string, si elles sont
+!  definies et non vides, remplacent les valeurs de ce fichier.
+!  Les valeurs effectivement utilisees sont ecrites dans
+!  parametres_utilises.nml (repertoire des sorties).
+!  Indices i, k : indices de la grille ARPS (points scalaires).
+! =====================================================================
+
+! --- Fichiers d'entree -------------------------------------------------
+&fichiers
+  directory_input = 'data/'  ! repertoire des fichiers ARPS/MuSICA ; chemin
+                             ! relatif = relatif au repertoire de ce fichier
+  prefix      = 'BRfoc'      ! <prefix>.bingrdbas, <prefix>.binNNNNNN, <prefix>.musNNNNNN
+  tbgn_dmpin  = 0.           ! temps du premier fichier (s)
+  tend_dmpin  = 300.         ! temps du dernier fichier (s)
+  tintv_dmpin = 300.         ! intervalle entre deux fichiers (s)
+  nb_fil      = 0            ! nombre de fichiers ; 0 = (tend-tbgn)/tintv+1
+/
+
+! --- Moyenne temporelle des sorties HETEROGENY --------------------------
+!     (Champs_y.plt, Champs_y_soil.plt, Profil_moy_y.plt)
+&moyenne
+  moy_temps = 1              ! 0 = aucune (une zone par fichier)
+                             ! 1 = moyenne sur tous les fichiers
+                             ! 2 = moyenne par periodes de duree_moy
+  duree_moy = 1800.          ! duree d'une periode pour moy_temps = 2 (s) ;
+                             ! une periode incomplete en fin de serie est ignoree
+/
+
+! --- Site et grille -------------------------------------------------------
+&site
+  Hcanopee      = 30.        ! hauteur de la canopee (m)
+  dz            = 14.3       ! pas vertical utilise pour la sous-maille (m)
+  kcanopee      = 12         ! indice k du sommet de la canopee (hauteur de CLA)
+  kref          = 13         ! indice k de reference (flux, echelles u*, w*...)
+  n_veg_layer   = 10         ! nombre de couches de vegetation MuSICA
+  n_species_max = 3          ! nombre maximal d'especes MuSICA
+/
+
+! --- Sous-maille (cftmix) ---------------------------------------------------
+&sous_maille
+  dtbig    = 0.3             ! pas de temps du modele ARPS (s)
+  prantl   = 1.              ! nombre de Prandtl turbulent
+  trbisotp = 0               ! 1 = turbulence sous-maille isotrope
+/
+
+! --- Calculs et sorties (1 = oui, 0 = non) -------------------------------
+&options
+  spectre    = 0             ! spectres et cospectres 2D
+  wavelet    = 0             ! spectres en ondelettes
+  autocorrel = 0             ! autocorrelations (Autocorrelation.plt)
+  heterogeny = 1             ! champs moyennes en y, coupes x-z/x-y, Flux_time_y
+  animation  = 0             ! fichiers pour animation
+  rotation   = 1             ! rotation du vent dans la direction moyenne
+  coupe      = 0             ! type de coupe dans FOURIERTEC (-1, 0 ou 1)
+  musica     = 1             ! lecture des fichiers MuSICA (vegetation, sol)
+/
+
+! --- Ondelettes (wavelet = 1) et spectres --------------------------------
+&ondelettes
+  MMM     = 800              ! resolution des spectres (100 = basse, 800 = haute)
+  wavname = 'MORLET'         ! ondelette : 'MORLET' ou 'DOG'
+  nv      = 10               ! nombre de voix par octave
+/
+
+! --- Autocorrelations (autocorrel = 1) -----------------------------------
+&autocorrelation
+  kkcorrel = 12              ! indices k des points de reference (12 = 30 m)
+  txcorrel = 0               ! decalages en x (mailles) par rapport a chaque centre
+  centers  = 310, 350, 390, 550, 842, 1035, 1135, 1235, 1295, 1335, 1375
+                             ! indices i des centres des zones (lisieres...)
+  demi_largeur_zone = 110    ! demi-largeur en x des zones autour des centres (mailles)
+  height_max        = 36     ! indice k maximal pour les autocorrelations
+/
+
+! --- Positions des profils HETEROGENY ---------------------------------------
+&heterogeny_par
+  txtraces = 76, 108, 159    ! indices i des profils (Profil_moy_y.plt) :
+                             ! milieu clairiere, premiere maille foret, milieu bois ;
+                             ! le premier et le dernier servent aussi a Flux_time_y
+/

@@ -13,6 +13,7 @@ data/
 sorties*/
 *.log
 .debut_calcul.*
+parametres_utilises.nml
 
 # Divers
 *:Zone.Identifier

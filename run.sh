@@ -3,19 +3,19 @@
 #  Lancement du traitement statistique ARPS-MuSICA sous Linux
 #  Programme : Statistic_ARPS_full_SD.f90  ->  ./statistic_arps_full
 #
-#  Variables lues dans l'environnement par le programme :
-#    directory_input    : repertoire des fichiers ARPS/MuSICA, termine par '/'
+#  Parametres : fichier namelist stat_arps.nml (a cote de ce script ; un
+#  autre fichier : namelist_file=/chemin/fichier.nml ./run.sh). Les variables
+#  d'environnement suivantes, si elles sont definies, remplacent les valeurs
+#  de la namelist :
+#    directory_input    : repertoire des fichiers ARPS/MuSICA
 #    prefix_string      : prefixe des fichiers (<prefix>.bingrdbas, <prefix>.bin<temps>)
 #    tintv_dmpin_string : intervalle entre fichiers (s)
 #    tbgn_dmpin_string  : temps du premier fichier (s)
 #    tend_dmpin_string  : temps du dernier fichier (s)
-#    nb_fil_string      : nombre de fichiers ; vide = calcule par le programme,
-#                         sinon doit valoir (tend-tbgn)/tintv+1 (arret sinon)
-#    moy_temps_string   : moyenne temporelle des sorties HETEROGENY (0 aucune,
-#                         1 tous les fichiers [defaut], 2 par periodes de duree_moy)
-#    duree_moy_string   : duree des periodes pour moy_temps_string=2 (s, 1800)
-#  Les autres options (spectre/wavelet/...) restent codees en dur dans le
-#  programme principal : les modifier impose de recompiler.
+#    nb_fil_string      : nombre de fichiers (doit valoir (tend-tbgn)/tintv+1)
+#    moy_temps_string   : moyenne temporelle des sorties HETEROGENY (0, 1, 2)
+#    duree_moy_string   : duree des periodes pour moy_temps_string=2 (s)
+#  Les valeurs utilisees sont ecrites dans OUTDIR/parametres_utilises.nml.
 #
 #  Les fichiers de sortie (.plt, .dat, arps.txt...) sont ecrits dans le
 #  repertoire courant du programme, ici OUTDIR (par defaut : celui du script).
@@ -23,27 +23,20 @@
 #  les fichiers texte, TECDAT_M999 dans le programme pour les .plt binaires).
 #
 #  Exemple :
-#    directory_input=$PWD/data/BRfoc/ tbgn_dmpin_string=3600 tend_dmpin_string=5400 \
-#      OUTDIR=$PWD/sorties ./run.sh
+#    tbgn_dmpin_string=3600 tend_dmpin_string=5400 OUTDIR=$PWD/sorties ./run.sh
 #=======================================================================
 
 # Repertoire du script (les chemins relatifs fonctionnent d'ou qu'on le lance)
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)" || exit 1
 cd "$SCRIPT_DIR" || exit 1
 
-# 1. Parametres du programme (directory_input doit se terminer par '/')
-export directory_input="${directory_input:-$SCRIPT_DIR/data/}"
-case "$directory_input" in */) ;; *) directory_input="$directory_input/" ;; esac
-export prefix_string=${prefix_string:-BRfoc}
-export tintv_dmpin_string=${tintv_dmpin_string:-300}
-export tbgn_dmpin_string=${tbgn_dmpin_string:-0}
-export tend_dmpin_string=${tend_dmpin_string:-300}
-export nb_fil_string=${nb_fil_string:-}
-# Moyenne temporelle des sorties HETEROGENY (Champs_y, Champs_y_soil, Profil_moy_y) :
-#   0 = pas de moyenne (une zone par fichier), 1 = moyenne sur tous les fichiers,
-#   2 = moyenne par periodes de duree_moy_string secondes (periode incomplete ignoree)
-export moy_temps_string=${moy_temps_string:-1}
-export duree_moy_string=${duree_moy_string:-1800}
+# 1. Fichier de parametres (namelist)
+export namelist_file="${namelist_file:-$SCRIPT_DIR/stat_arps.nml}"
+case "$namelist_file" in /*) ;; *) namelist_file="$PWD/$namelist_file" ;; esac
+if [ ! -f "$namelist_file" ]; then
+    echo "Fichier namelist $namelist_file introuvable." >&2
+    exit 1
+fi
 
 OUTDIR="${OUTDIR:-$SCRIPT_DIR}"
 mkdir -p "$OUTDIR" || exit 1
@@ -62,16 +55,15 @@ if [ ! -x "$EXE" ]; then
     echo "Executable $EXE introuvable : lancer 'make' d'abord." >&2
     exit 1
 fi
-if [ ! -d "$directory_input" ]; then
+if [ -n "${directory_input:-}" ] && [ ! -d "$directory_input" ]; then
     echo "Repertoire de donnees $directory_input introuvable." >&2
     exit 1
 fi
 
 # 2. Lancement du programme executable (dans OUTDIR)
 echo "Lancement du programme Fortran..."
-echo "  donnees : $directory_input"
-echo "  sorties : $OUTDIR"
-echo "  prefixe : $prefix_string   temps : $tbgn_dmpin_string -> $tend_dmpin_string s, pas $tintv_dmpin_string s"
+echo "  namelist : $namelist_file"
+echo "  sorties  : $OUTDIR"
 cd "$OUTDIR" || exit 1
 stamp=$(mktemp "$OUTDIR/.debut_calcul.XXXXXX")
 "$EXE" < /dev/null
