@@ -4,8 +4,8 @@
 !  Fichier lu au demarrage (variable d'environnement namelist_file ;
 !  run.sh et run_irene.sh pointent par defaut sur ce fichier).
 !  Un groupe absent garde les valeurs par defaut du programme.
-!  Les variables d'environnement directory_input, prefix_string,
-!  tbgn_dmpin_string, tend_dmpin_string, tintv_dmpin_string,
+!  Les variables d'environnement directory_input, directory_output,
+!  prefix_string, tbgn_dmpin_string, tend_dmpin_string, tintv_dmpin_string,
 !  nb_fil_string, moy_temps_string et duree_moy_string, si elles sont
 !  definies et non vides, remplacent les valeurs de ce fichier.
 !  Les valeurs effectivement utilisees sont ecrites dans
@@ -13,10 +13,13 @@
 !  Indices i, k : indices de la grille ARPS (points scalaires).
 ! =====================================================================
 
-! --- Fichiers d'entree -------------------------------------------------
+! --- Fichiers d'entree et de sortie ------------------------------------
 &fichiers
   directory_input = 'data/'  ! repertoire des fichiers ARPS/MuSICA ; chemin
                              ! relatif = relatif au repertoire de ce fichier
+  directory_output = 'sorties/' ! repertoire de TOUS les fichiers produits
+                             ! (cree s'il n'existe pas) ; chemin relatif =
+                             ! relatif au repertoire de ce fichier
   prefix      = 'BRfoc'      ! <prefix>.bingrdbas, <prefix>.binNNNNNN, <prefix>.musNNNNNN
   tbgn_dmpin  = 0.           ! temps du premier fichier (s)
   tend_dmpin  = 300.         ! temps du dernier fichier (s)

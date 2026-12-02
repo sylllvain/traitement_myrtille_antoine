@@ -19,7 +19,9 @@
 #  scratch. Les variables d'environnement directory_input, prefix_string,
 #  tintv/tbgn/tend_dmpin_string, nb_fil_string, moy_temps_string et
 #  duree_moy_string, si elles sont definies, remplacent la namelist.
-#  Les sorties sont ecrites dans OUTDIR (par defaut le repertoire de soumission) ;
+#  Les sorties sont ecrites dans directory_output (namelist, de preference en
+#  chemin absolu sur le scratch), ou dans directory_output / OUTDIR si l'une de
+#  ces variables d'environnement est definie ;
 #  NaN/Inf y sont ecrits -999. (nan2m999.sh et TECDAT_M999).
 #=======================================================================
 #MSUB -r stat_arps_full
@@ -48,8 +50,24 @@ if [ ! -f "$namelist_file" ]; then
     exit 1
 fi
 
-OUTDIR="${OUTDIR:-$SUBMIT_DIR}"
+# Repertoire des sorties : directory_output de la namelist (chemin relatif =
+# relatif au repertoire de la namelist), sauf si la variable d'environnement
+# directory_output ou OUTDIR est definie (chemin relatif = relatif a SUBMIT_DIR).
+# Le programme y ecrit TOUS ses fichiers ; il est lance depuis ce repertoire.
+if [ -n "${directory_output:-}" ]; then
+    OUTDIR="$directory_output"
+elif [ -z "${OUTDIR:-}" ]; then
+    OUTDIR=$(sed -n "s/^[[:space:]]*directory_output[[:space:]]*=[[:space:]]*['\"]\([^'\"]*\)['\"].*/\1/Ip" "$namelist_file" | tail -n 1)
+    if [ -z "$OUTDIR" ]; then
+        echo "directory_output absent de $namelist_file (groupe &fichiers)." >&2
+        exit 1
+    fi
+    case "$OUTDIR" in /*) ;; *) OUTDIR="$(dirname "$namelist_file")/$OUTDIR" ;; esac
+fi
+case "$OUTDIR" in /*) ;; *) OUTDIR="$SUBMIT_DIR/$OUTDIR" ;; esac
 mkdir -p "$OUTDIR" || exit 1
+OUTDIR="$(cd "$OUTDIR" && pwd)" || exit 1
+export directory_output="$OUTDIR"
 
 # 2. OpenMP (sans effet tant que le code n'a pas de region parallele) ;
 #    MKL en version sequentielle

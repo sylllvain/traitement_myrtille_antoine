@@ -22,7 +22,7 @@ Les sorties sont au format Tecplot (`.plt`, texte ou binaire via TecIO) et texte
 | `run.sh` | lancement sous Linux |
 | `run_irene.sh` | soumission sur Irene-Rome (`ccc_msub`) |
 | `nan2m999.sh` | remplace NaN/Inf par `-999.` dans les sorties texte (appelé par les scripts) |
-| `lib/` | sources auxiliaires : FFT (FFTPACK), ondelettes, interface TecIO (`tecio.f90`, `tecio_x86_64.a`), `tecio_m999.f90` |
+| `lib/` | sources auxiliaires : FFT (FFTPACK), ondelettes, interface TecIO (`tecio.f90`, `tecio_x86_64.a`), `tecio_m999.f90`, `repertoire_sortie.f90` |
 | `include/` | blocs COMMON d'ARPS (`globcst.inc`, `grid.inc`...) |
 | `data/` | données d'exemple (non versionnées) |
 | `CLAUDE.md` | notes techniques détaillées (conventions, corrections, vérification) |
@@ -57,7 +57,7 @@ Chaque paramètre y est décrit. Groupes :
 
 | Groupe | Contenu |
 |---|---|
-| `&fichiers` | répertoire des données, préfixe (`BRfoc`), temps du premier et du dernier fichier, intervalle, nombre de fichiers |
+| `&fichiers` | répertoire des données, **répertoire des sorties** (`directory_output`), préfixe (`BRfoc`), temps du premier et du dernier fichier, intervalle, nombre de fichiers |
 | `&moyenne` | moyenne temporelle des sorties HETEROGENY : `moy_temps` = 0 (aucune), 1 (tous les fichiers), 2 (périodes de `duree_moy` s) |
 | `&site` | hauteur de canopée, pas vertical, niveaux `kcanopee` / `kref`, couches et espèces MuSICA |
 | `&sous_maille` | `dtbig`, `prantl`, `trbisotp` (coefficients sous-maille) |
@@ -68,16 +68,18 @@ Chaque paramètre y est décrit. Groupes :
 
 Fichiers d'entrée attendus dans `directory_input` : `<prefix>.bingrdbas` (grille
 et état de base), `<prefix>.binNNNNNN` (ARPS) et `<prefix>.musNNNNNN` (MuSICA),
-`NNNNNN` étant le temps en secondes. Un chemin relatif est pris par rapport au
-répertoire de la namelist.
+`NNNNNN` étant le temps en secondes. Tous les fichiers produits par le programme
+sont écrits dans `directory_output` (obligatoire, créé s'il n'existe pas), quel
+que soit le répertoire courant. Pour ces deux répertoires, un chemin relatif est
+pris par rapport au répertoire de la namelist.
 
 Certaines **variables d'environnement**, si elles sont définies, remplacent les
-valeurs de la namelist : `directory_input`, `prefix_string`, `tbgn_dmpin_string`,
+valeurs de la namelist : `directory_input`, `directory_output`, `prefix_string`, `tbgn_dmpin_string`,
 `tend_dmpin_string`, `tintv_dmpin_string`, `nb_fil_string`, `moy_temps_string`,
 `duree_moy_string`. Une autre namelist peut être choisie avec `namelist_file`.
 
 Les valeurs réellement utilisées sont recopiées dans `parametres_utilises.nml`
-(répertoire des sorties) ; ce fichier peut être relu comme namelist pour refaire
+(dans `directory_output`) ; ce fichier peut être relu comme namelist pour refaire
 exactement le même calcul.
 
 ## Exécution
@@ -85,14 +87,17 @@ exactement le même calcul.
 En local :
 
 ```bash
-./run.sh                                                     # paramètres de stat_arps.nml, sorties ici
-OUTDIR=$PWD/sorties ./run.sh                                 # sorties dans un autre répertoire
-tend_dmpin_string=1500 moy_temps_string=2 OUTDIR=$PWD/sorties ./run.sh
+./run.sh                                                     # paramètres et directory_output de stat_arps.nml
+OUTDIR=$PWD/sorties2 ./run.sh                                # sorties dans un autre répertoire
+tend_dmpin_string=1500 moy_temps_string=2 OUTDIR=$PWD/sorties2 ./run.sh
 namelist_file=$PWD/autre.nml ./run.sh
 ```
 
-Sur Irene-Rome : dans `stat_arps.nml`, mettre `directory_input` en chemin absolu
-(données sur le scratch), renseigner `#MSUB -A <projet>` dans `run_irene.sh`, puis :
+`OUTDIR` (ou la variable `directory_output`) remplace `directory_output` de la
+namelist ; un chemin relatif est alors pris par rapport au répertoire du script.
+
+Sur Irene-Rome : dans `stat_arps.nml`, mettre `directory_input` et
+`directory_output` en chemins absolus (sur le scratch), renseigner `#MSUB -A <projet>` dans `run_irene.sh`, puis :
 
 ```bash
 ccc_msub run_irene.sh
@@ -104,7 +109,7 @@ tué faute de mémoire ; le pic mémoire est indiqué dans le fichier `.e`.
 
 ## Sorties
 
-Écrites dans `OUTDIR` (par défaut le répertoire du script) :
+Toutes écrites dans `directory_output` (namelist, ou `OUTDIR`) :
 
 | Fichier | Contenu |
 |---|---|

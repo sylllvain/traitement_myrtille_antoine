@@ -112,9 +112,10 @@ LIBS = $(LIBTECIO) $(LIBLAPACK) -lpthread -lstdc++
 #-----------------------------------------------------------------------
 
 # Ordre impose par les modules :
-#   tecio_m999 (TECDAT_M999, NaN -> -999) ; fourier_transform_v2 (precision) -> Wavelet_analysis (fitting)
+#   repertoire_sortie (fsortie : chemin des sorties) ; tecio_m999 (TECDAT_M999, NaN -> -999) ; fourier_transform_v2 (precision) -> Wavelet_analysis (fitting)
 #   -> Wavelet_subroutine (precision_wavelet) -> programme principal
-MOD_SRC = tecio_m999.f90 \
+MOD_SRC = repertoire_sortie.f90 \
+          tecio_m999.f90 \
           fourier_transform_v2.f90 \
           Wavelet_analysis_function4_sonic_short7.f90 \
           Wavelet_subroutine_v1.f90

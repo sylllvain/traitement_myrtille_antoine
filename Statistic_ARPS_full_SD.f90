@@ -28,6 +28,7 @@
 
       USE I_TECIO
       USE tecio_m999        ! NaN/Inf -> -999 dans les .plt binaires
+      USE repertoire_sortie ! fsortie(nom) : fichiers ecrits dans directory_output
       USE precision_wavelet
 
       IMPLICIT none
@@ -464,7 +465,7 @@
 !
       INTEGER :: hinfmt, nchin, istatus
       INTEGER :: lengbf, lenfil, ireturn
-      CHARACTER (LEN=80) :: filename
+      CHARACTER (LEN=666) :: filename
       REAL :: time
 
       REAL dx,dy,dz
@@ -568,7 +569,7 @@
       ENDDO
       print *,'### periodes de moyenne : Nper=',Nper,'  fichiers par periode=',nfper
 
-      OPEN(63, FILE='arps.txt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+      OPEN(63, FILE=fsortie('arps.txt'), FORM='formatted', STATUS='unknown', IOSTAT=istat)
       WRITE(63,*)'moy_temps, duree_moy, Nper, fichiers par periode :',moy_temps,duree_moy,Nper,nfper
       WRITE(63,*)'premier fichier de chaque periode :',per_deb
       WRITE(63,*)'dernier fichier de chaque periode :',per_fin
@@ -864,7 +865,7 @@
 
       IF (ANIMATION.EQ.1) THEN
 
-        OPEN ( 77, FILE = 'animation_u.plt',&
+        OPEN ( 77, FILE = fsortie('animation_u.plt'),&
 
               FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
@@ -872,7 +873,7 @@
 
         WRITE (77,'(a)')'VARIABLES="X/H","Z/H","U", "V", "W"'
 
-        OPEN ( 82, FILE = 'animation_plan.plt',&
+        OPEN ( 82, FILE = fsortie('animation_plan.plt'),&
 
               FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
@@ -880,7 +881,7 @@
 
         WRITE (82,'(a)')'VARIABLES="X/H","Y/H","U" "V" "W" "Ts"'
 
-        OPEN ( 83, FILE = 'animation_plan_y.plt',&
+        OPEN ( 83, FILE = fsortie('animation_plan_y.plt'),&
 
               FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
@@ -888,7 +889,7 @@
 
         WRITE (83,'(a)')'VARIABLES="X/H","Z/H","u" "v" "w"'
 
-        OPEN ( 84, FILE = 'animation_plan_yz.plt',&
+        OPEN ( 84, FILE = fsortie('animation_plan_yz.plt'),&
 
               FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
@@ -1185,12 +1186,12 @@
 
       IF (MUSICA.EQ.1) THEN
 
-        OPEN ( 33, FILE = 'input_musica.dat',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN ( 33, FILE = fsortie('input_musica.dat'),FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
         ![CARO] ajout de variables pour musica
         WRITE (33,'(a)')'YEAR,JDAY,TIME,WIND,WIND-DIR,PRECIP,TAIR,QAIR,PRESS,SWDOWN,LWDOWN,CO2AIR,DELTA_13CO2_AIR,DELTA_CO18_AIR, DELTA_O18_AIR_VAP,DELTA_O18_RAINFALL,DELTA_DEUT_AIR_VAP, DELTA_DEUT_RAINFALL, WTDEPTH, USTAR, HSENS, ELAT, RNET, GSOIL, FCO2, SWC'
         WRITE (33,'(a)')',1-366,0-24,m/s,deg,mm/dt,C,g/kg,hPa,W/m2,W/m2,ppmv,W/m2,umol/m2/s,kg/m2,W/m2,umol/m2/s,kg/m2,m,m/s,W/m2,W/m2,W/m2,W/m2,umol/m2/s,kg/m2'
 
-        OPEN ( 34, FILE = 'input_musica_sol.dat',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN ( 34, FILE = fsortie('input_musica_sol.dat'),FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
         WRITE (34,*)'YEAR,JDAY,TIME,Tsoil,Qsoil'
         WRITE (34,*)',1-366,0-24,K,m3/m3'
@@ -1292,26 +1293,26 @@
 
       IF (HETEROGENY.EQ.1) THEN
 
-        OPEN(96, FILE = "coupes_xz.plt", FORM = "formatted", STATUS = "unknown", IOSTAT = istat)
+        OPEN(96, FILE = fsortie("coupes_xz.plt"), FORM = "formatted", STATUS = "unknown", IOSTAT = istat)
         WRITE(96,*)' TITLE="Coupes x-z à y = 80"'
         WRITE(96,'(a)')'VARIABLES= "x" "z" "u" "v" "uvect" "vvect" &
                   "w" "p" "pt" "qv" "pol" &
                   "TKE" "winddir" &
                   "uw" "wpt" "wqv" "wpol"'
 
-        OPEN(97, FILE = 'coupes_xy_0.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN(97, FILE = fsortie('coupes_xy_0.plt'),FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
         WRITE(97,*)' TITLE="Coupes x-y à 392m au-dessus du sol"'
         WRITE(97,'(a)')'VARIABLES= "x" "y" "u" "v" "uvect" "vvect" &
                   "w" "p" "pt" "qv" "pol" &
                   "TKE" "winddir" &
                   "uw" "wpt" "wqv" "wpol"'
 
-        OPEN(95, FILE = 'coupes_xy_1_fluxes.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN(95, FILE = fsortie('coupes_xy_1_fluxes.plt'),FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
         WRITE(95,*)' TITLE="Coupes x-y à 31.5m au-dessus du sol"'
         WRITE(95,'(a)')'VARIABLES= "x" "y"&
                   "Hflxmus" "LEflxmus" "Rnflxmus"'
 
-        OPEN(94, FILE = 'coupes_xy_1.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN(94, FILE = fsortie('coupes_xy_1.plt'),FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
         WRITE(94,*)' TITLE="Coupes x-y à 34.5m au-dessus du sol"'
         WRITE(94,'(a)')'VARIABLES= "x" "y"&
                   "u" "v" "uvect" "vvect"&
@@ -1319,7 +1320,7 @@
                   "TKE" "winddir" &
                   "uw" "wpt" "wqv" "wpol"'
 
-        OPEN(98, FILE = 'coupes_xy_3.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN(98, FILE = fsortie('coupes_xy_3.plt'),FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
         WRITE(98,*)' TITLE="Coupes x-y à 10.5m au-dessus du sol"'
         WRITE(98,'(a)')'VARIABLES= "x" "y"&
                   "u" "v" "uvect" "vvect"&
@@ -1327,7 +1328,7 @@
                   "TKE" "winddir" &
                   "uw" "wpt" "wqv" "wpol"'
 
-        OPEN(99, FILE = 'coupes_xy_2.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN(99, FILE = fsortie('coupes_xy_2.plt'),FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
         WRITE(99,*)' TITLE="Coupes x-y à 122m au-dessus du sol"'
         WRITE(99,'(a)')'VARIABLES= "x" "y" "u" "v" "uvect" "vvect"&
                   "w" "p" "pt" "qv" "pol" &
@@ -1596,7 +1597,7 @@
 !  4.4 Hauteurs, jacobien, rotation, stabilite, flux sous-maille
 !-----------------------------------------------------------------------
 
-        OPEN(80,file='hauteur.dat',form='formatted')
+        OPEN(80,file=fsortie('hauteur.dat'),form='formatted')
 
         DO k=1,nz
           WRITE(80,*)zpscal(1,1,k)
@@ -1824,12 +1825,12 @@
           temm7=0.
 
           write(zone_nb,'(I1)')int(l)
-          filename = 'Champs2D_'//trim(zone_nb)//'.plt'//NULCHAR
+          filename = fsortie('Champs2D_'//trim(zone_nb)//'.plt')//NULCHAR
 
           I = TECINI112('Champs2D'//NULCHAR, &
                         'x y tair ts u v w'//NULCHAR, &
                         filename, &
-                        '.'//NULCHAR, &
+                        dsortie()//NULCHAR, &
                          0, &
                          Debug, &
                          VIsDouble)
@@ -1900,7 +1901,7 @@
           enddo
 
           write(zone_nb,'(I1)')int(l)
-          filename = 'Champs2D_'//trim(zone_nb)//'.dat'//NULCHAR
+          filename = fsortie('Champs2D_'//trim(zone_nb)//'.dat')   ! fichier Fortran : sans NULCHAR
           write(zone_nb,'(I4)')(ny-1)*5
 
           OPEN(11,file=filename,form='formatted')
@@ -2259,7 +2260,7 @@
 ![\CARO]
 
           IF (l.eq.1) THEN
-            OPEN ( 12, FILE = 'as_veg.plt', FORM = 'formatted')
+            OPEN ( 12, FILE = fsortie('as_veg.plt'), FORM = 'formatted')
 
             WRITE (12,*)' TITLE = "As_veg"'
             WRITE (12,'(a)')'VARIABLES="x" "z" "as_veg"'
@@ -2596,7 +2597,7 @@
 !-----------------------------------------------------------------------
 
       IF (SPECTRE.EQ.1) THEN
-        OPEN ( 12, FILE = 'cospectra.plt', FORM = 'formatted')
+        OPEN ( 12, FILE = fsortie('cospectra.plt'), FORM = 'formatted')
 
         WRITE (12,*)'TITLE = "Cospectra"'
 
@@ -2641,12 +2642,12 @@
         ficdyn='cospec'
         WRITE ( UNIT = timsnd, FMT = '(i6.6)') Nint( curtim)
 
-        filename = trim(ficdyn) // trim(timsnd) // '.plt'//NULCHAR
+        filename = fsortie(trim(ficdyn) // trim(timsnd) // '.plt')//NULCHAR
 
         I = TECINI112('Spectrum'//NULCHAR, &
                       '2pi*Freq Z time Suu Svv Sww Stt Sqq Scc Suw Swt Swq Swc'//NULCHAR, &
                       filename, &
-                      '.'//NULCHAR, &
+                      dsortie()//NULCHAR, &
                        0, &
                        Debug, &
                        VIsDouble)
@@ -2806,7 +2807,7 @@
 
       IF (WAVELET.EQ.1) THEN
 
-        OPEN ( 12, FILE = 'cospectra_wavelet.plt', FORM = 'formatted')
+        OPEN ( 12, FILE = fsortie('cospectra_wavelet.plt'), FORM = 'formatted')
 
         WRITE (12,*)'TITLE = "Cospectra"'
 
@@ -3307,7 +3308,7 @@
 
       IF (MUSICA.EQ.1) THEN
 
-        OPEN(95,file='Flux_time.plt',form='formatted')
+        OPEN(95,file=fsortie('Flux_time.plt'),form='formatted')
 
         WRITE(95,*)' TITLE="TITLE"'
         WRITE(95,'(a)')'VARIABLES= "time" "z/L" "zi" "ustar" "Rn_soil" "Hens_soil" "LE_soil" "CO2_soil"&
@@ -3332,7 +3333,7 @@
         IF (HETEROGENY.EQ.1) THEN
 
           WRITE(*,*)"Beginning of writing"
-          OPEN(95,file='Flux_time_y.plt',form='formatted')
+          OPEN(95,file=fsortie('Flux_time_y.plt'),form='formatted')
 
           WRITE(95,*)' TITLE="TITLE"'
           WRITE(95,'(a)')'VARIABLES= "time"&
@@ -3393,7 +3394,7 @@
       ENDIF !MUSICA
 
       !-------------------------------------------------
-      OPEN(95,file='Profil_correlation.plt',form='formatted')
+      OPEN(95,file=fsortie('Profil_correlation.plt'),form='formatted')
 
       WRITE(95,*)' TITLE="TITLE"'
       WRITE(95,'(a)')'VARIABLES= "z" "flux_vent_moytp" "flux_w_moytp" "flux_pt_moytp" "flux_qv_moytp" "flux_pol_moytp"&
@@ -3670,7 +3671,7 @@
 
         WRITE(*,*)"Beginning of writing Champs"
 
-        OPEN(95, FILE='Champs_y.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+        OPEN(95, FILE=fsortie('Champs_y.plt'), FORM='formatted', STATUS='unknown', IOSTAT=istat)
         WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les champs 2D"'
         WRITE(95,'(a)')'VARIABLES= "x" "z" "u" "v" "w" &
                     "unorm" "vnorm" "wnorm" &
@@ -3775,7 +3776,7 @@
 
         write(*,*) 'Écriture du fichier champs_y.plt réussie'
 
-        OPEN(95, FILE='Champs_y_soil.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+        OPEN(95, FILE=fsortie('Champs_y_soil.plt'), FORM='formatted', STATUS='unknown', IOSTAT=istat)
         WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
         WRITE(95,'(a)')'VARIABLES= "x" "z" "tsoil" "qsoil"'
 
@@ -3790,7 +3791,7 @@
         ENDDO
         CLOSE(95)
 
-        OPEN(95, FILE='Profil_moy_y.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+        OPEN(95, FILE=fsortie('Profil_moy_y.plt'), FORM='formatted', STATUS='unknown', IOSTAT=istat)
         WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
         WRITE(95,'(a)')'VARIABLES= "z" "time" "u" "w" "pt" "qv" "pol" &
                     "ubar" "wbar" "ptbar" "qvbar" "polbar" &
@@ -3832,7 +3833,7 @@
 
       IF (AUTOCORREL.EQ.1) THEN
         nyinv = 1./(ny-2)
-        OPEN(95, FILE='Autocorrelation.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+        OPEN(95, FILE=fsortie('Autocorrelation.plt'), FORM='formatted', STATUS='unknown', IOSTAT=istat)
         WRITE(95,*)' TITLE="Autocorrel moy sur y et t attention recentrage"'
         WRITE(95,'(a)')'VARIABLES= "x" "z" "center" "itcorrel" "ktcorrel" "Ruu" "Rww"'! "Rpp" "Rwu" "Rtt" "Rwt"'! "Ruul" "Rwwl" "Rttl"'
         DO center=1,Ncenters
@@ -4089,18 +4090,19 @@
 !     le repertoire courant) : les groupes absents gardent les valeurs
 !     par defaut ;
 !  3. variables d'environnement (prioritaires si definies et non vides) :
-!     directory_input, prefix_string, tbgn_dmpin_string, tend_dmpin_string,
-!     tintv_dmpin_string, nb_fil_string, moy_temps_string, duree_moy_string.
+!     directory_input, directory_output, prefix_string, tbgn_dmpin_string,
+!     tend_dmpin_string, tintv_dmpin_string, nb_fil_string, moy_temps_string,
+!     duree_moy_string.
 !  Les valeurs retenues sont ecrites dans parametres_utilises.nml.
 !-----------------------------------------------------------------------
       SUBROUTINE lire_parametres()
         IMPLICIT NONE
         INTEGER, PARAMETER :: nmax = 500, absent = -999999
-        CHARACTER(LEN=666) :: namelist_file, prefix, env
-        INTEGER :: u, ios, n, lnf
-        LOGICAL :: existe, dir_env
+        CHARACTER(LEN=666) :: namelist_file, prefix, env, directory_output
+        INTEGER :: u, ios, n, lnf, istat_mk
+        LOGICAL :: existe, dir_env, dirout_env
 
-        NAMELIST /fichiers/ directory_input, prefix, tbgn_dmpin, tend_dmpin, tintv_dmpin, nb_fil
+        NAMELIST /fichiers/ directory_input, directory_output, prefix, tbgn_dmpin, tend_dmpin, tintv_dmpin, nb_fil
         NAMELIST /moyenne/ moy_temps, duree_moy
         NAMELIST /site/ Hcanopee, dz, kcanopee, kref, n_veg_layer, n_species_max
         NAMELIST /sous_maille/ dtbig, prantl, trbisotp
@@ -4111,6 +4113,7 @@
 
         ! 1. Valeurs par defaut
         directory_input = ''
+        directory_output = ''
         prefix      = 'BRfoc'
         tbgn_dmpin  = 0.
         tend_dmpin  = 300.
@@ -4184,6 +4187,9 @@
         CALL GET_ENVIRONMENT_VARIABLE('directory_input',env)
         dir_env = len_trim(env) > 0
         IF (dir_env) directory_input = adjustl(env)
+        CALL GET_ENVIRONMENT_VARIABLE('directory_output',env)
+        dirout_env = len_trim(env) > 0
+        IF (dirout_env) directory_output = adjustl(env)
         CALL GET_ENVIRONMENT_VARIABLE('prefix_string',env)
         IF (len_trim(env) > 0) prefix = adjustl(env)
         CALL env_reel  ('tintv_dmpin_string', tintv_dmpin)
@@ -4204,6 +4210,25 @@
           IF (directory_input(n:n) /= '/') directory_input = trim(directory_input)//'/'
         ENDIF
 
+        ! Repertoire des sorties (obligatoire) : meme regle ; cree s'il n'existe pas.
+        ! Tous les fichiers produits y sont ecrits (fsortie, module repertoire_sortie).
+        IF (len_trim(directory_output) == 0) THEN
+          print *,'ERREUR : directory_output non defini (namelist &fichiers ou environnement)'
+          STOP 'directory_output absent'
+        ENDIF
+        IF (.NOT. dirout_env .AND. directory_output(1:1) /= '/') THEN
+          lnf = INDEX(namelist_file, '/', BACK=.TRUE.)
+          IF (lnf > 0) directory_output = namelist_file(1:lnf)//trim(directory_output)
+        ENDIF
+        n = len_trim(directory_output)
+        IF (directory_output(n:n) /= '/') directory_output = trim(directory_output)//'/'
+        CALL EXECUTE_COMMAND_LINE("mkdir -p '"//trim(directory_output)//"'", EXITSTAT=istat_mk)
+        IF (istat_mk /= 0) THEN
+          print *,'ERREUR : impossible de creer directory_output = ',trim(directory_output)
+          STOP 'directory_output non cree'
+        ENDIF
+        dir_sortie = directory_output
+
         ! Fichiers ARPS : <prefix>.bingrdbas, <prefix>.binNNNNNN (temps constants)
         hdmpfheader  = trim(prefix)
         grdbasfn     = trim(prefix)//'.bingrdbas'
@@ -4222,16 +4247,18 @@
         nt = nb_fil
 
         print *,'###directory_input=',trim(directory_input)
+        print *,'###directory_output=',trim(directory_output)
         print *,'### prefix=',trim(hdmpfheader),'  nb_fil=',nb_fil,'  tbgn_dmpin=',tbgn_dmpin, &
                 '  tend_dmpin=',tend_dmpin,'  tintv_dmpin=',tintv_dmpin
         print *,'### moy_temps=',moy_temps,'  duree_moy=',duree_moy
 
-        ! Trace des parametres utilises (repertoire courant = repertoire des sorties)
+        ! Trace des parametres utilises (dans directory_output)
         ! (format namelist relisible : namelist_file=parametres_utilises.nml)
-        OPEN(NEWUNIT=u, FILE='parametres_utilises.nml', STATUS='replace', ACTION='write')
+        OPEN(NEWUNIT=u, FILE=fsortie('parametres_utilises.nml'), STATUS='replace', ACTION='write')
         WRITE(u,'(a)') '! Parametres utilises par statistic_arps_full (namelist : '//trim(namelist_file)//')'
         WRITE(u,'(a)') '&fichiers'
-        WRITE(u,'(a)')    "  directory_input = '"//trim(directory_input)//"'"
+        WRITE(u,'(a)')    "  directory_input  = '"//trim(directory_input)//"'"
+        WRITE(u,'(a)')    "  directory_output = '"//trim(directory_output)//"'"
         WRITE(u,'(a)')    "  prefix          = '"//trim(prefix)//"'"
         WRITE(u,'(a,g0)') '  tbgn_dmpin      = ',tbgn_dmpin
         WRITE(u,'(a,g0)') '  tend_dmpin      = ',tend_dmpin
@@ -4370,6 +4397,7 @@
 
       USE I_TECIO
       USE tecio_m999        ! NaN/Inf -> -999 dans les .plt binaires
+      USE repertoire_sortie ! fsortie(nom) : fichiers ecrits dans directory_output
 
       IMPLICIT none
 
@@ -4434,7 +4462,8 @@
       INTEGER*4   SharingZone(3)
       REAL*8      SolTime
       INTEGER*4,allocatable,dimension(:,:) :: NM  
-      CHARACTER*80 title_zone,zone_nb,filename
+      CHARACTER*80 title_zone,zone_nb
+      CHARACTER (LEN=666) :: filename
       INTEGER ii,jj,kk
       
       real, allocatable,dimension(:,:)::temm1,temm2,temm3,temm4,temm5,temm6,temm7,temm8
@@ -4499,7 +4528,7 @@
 
       WRITE ( UNIT = tecout, FMT = '(a,a)') ficdyn // timsnd, '.plt'
 
-      OPEN ( 12, FILE = tecout( 1 : ldyn),&
+      OPEN ( 12, FILE = fsortie(tecout( 1 : ldyn)),&
 
           FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
@@ -4593,12 +4622,12 @@
       
       Debug=0
       
-      filename = ficdyn // timsnd // '_xy.plt'//NULCHAR
+      filename = fsortie(ficdyn // timsnd // '_xy.plt')//NULCHAR
 
       I = TECINI112('Champs2D'//NULCHAR, &
                     'x/h y/h u/wstarm v/wstarm w/wstarm t qv co2'//NULCHAR, &
                     filename, &
-                    '.'//NULCHAR, &
+                    dsortie()//NULCHAR, &
                      0, &
                      Debug, &
                      VIsDouble)
@@ -4702,12 +4731,12 @@
       temm7=0.
       temm8=0.
       
-      filename = ficdyn // timsnd // '_flux_xy.plt'//NULCHAR
+      filename = fsortie(ficdyn // timsnd // '_flux_xy.plt')//NULCHAR
 
       I = TECINI112('Champs2D'//NULCHAR, &
                     'x/h y/h uw wt wq wc'//NULCHAR, &
                     filename, &
-                    '.'//NULCHAR, &
+                    dsortie()//NULCHAR, &
                      0, &
                      Debug, &
                      VIsDouble)
@@ -4810,12 +4839,12 @@
       temm7=0.
       temm8=0.
       
-      filename = ficdyn // timsnd // '_source_xy.plt'//NULCHAR
+      filename = fsortie(ficdyn // timsnd // '_source_xy.plt')//NULCHAR
 
       I = TECINI112('Champs2D'//NULCHAR, &
                     'x/h y/h rn hsens le co2 Tsc'//NULCHAR, &
                     filename, &
-                    '.'//NULCHAR, &
+                    dsortie()//NULCHAR, &
                      0, &
                      Debug, &
                      VIsDouble)
@@ -4920,12 +4949,12 @@
       temm7=0.
       temm8=0.
       
-      filename = ficdyn // timsnd // '_soil_xy.plt'//NULCHAR
+      filename = fsortie(ficdyn // timsnd // '_soil_xy.plt')//NULCHAR
 
       I = TECINI112('Champs2D'//NULCHAR, &
                     'x/h y/h tsoil qsoil'//NULCHAR, &
                     filename, &
-                    '.'//NULCHAR, &
+                    dsortie()//NULCHAR, &
                      0, &
                      Debug, &
                      VIsDouble)
@@ -5013,7 +5042,7 @@
 
         WRITE ( UNIT = tecout2, FMT = '(a,a)') ficdyn // timsnd, '_xz.plt'
 
-        OPEN ( 12, FILE = tecout2( 1 : ldyn2), FORM = 'formatted')
+        OPEN ( 12, FILE = fsortie(tecout2( 1 : ldyn2)), FORM = 'formatted')
 
 	    WRITE (12,*)'TITLE = "',tecout2( 1 : ldyn2),'"'
 
@@ -5115,6 +5144,7 @@
 ! DYNTECnnnnnn.plt pour la dynamique (3D) au temps nnnnnn
 
       use ieee_arithmetic
+      USE repertoire_sortie ! fsortie(nom) : fichiers ecrits dans directory_output
       
       IMPLICIT none
 
@@ -5228,7 +5258,7 @@
       WRITE ( UNIT = tecout, FMT = '(a,a)') ficdyn // timsnd, '.plt'
 
       !OPEN ( 11, FILE = tecout( 1 : ldyn),&
-      OPEN ( 11, FILE = 'Profile_time.plt',&
+      OPEN ( 11, FILE = fsortie('Profile_time.plt'),&
 
           FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
@@ -5699,7 +5729,7 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
      !print *,'rhobar=',rhobar(5,5,10)
       
-    OPEN ( 11, FILE = 'Quadrant_time.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+    OPEN ( 11, FILE = fsortie('Quadrant_time.plt'),FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 	WRITE (11,*)'TITLE = "',tecout( 1 : ldyn),'"'
 	WRITE (11,'(a)')'VARIABLES="x" "z" "z/h","log10(z/h)","z/zi","z",&
                "uwI","uwII","uwIII","uwIV","uwInb","uwIInb","uwIIInb","uwIVnb",&
@@ -5740,7 +5770,7 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
     WRITE ( UNIT = tecout2, FMT = '(a,a)') 'STAT_BRAY_ARPS_'//timsnd//'.plt'
 
-    OPEN (55, FILE = tecout2,FORM = 'formatted', STATUS = 'unknown')
+    OPEN (55, FILE = fsortie(tecout2),FORM = 'formatted', STATUS = 'unknown')
 
 	WRITE (55,*)'TITLE = "',tecout2,'"'
 
@@ -5817,7 +5847,7 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 	   
 	CLOSE(55)
     
-    OPEN (55, FILE = 'PBL_height.dat',FORM = 'formatted', STATUS = 'unknown')
+    OPEN (55, FILE = fsortie('PBL_height.dat'),FORM = 'formatted', STATUS = 'unknown')
 
     DO l=1,nb_fil
       WRITE (55,*)time_arps2(l),time_arps(l),pbldpth_moytp(l)

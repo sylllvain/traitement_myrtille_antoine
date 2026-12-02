@@ -15,10 +15,12 @@
 #    nb_fil_string      : nombre de fichiers (doit valoir (tend-tbgn)/tintv+1)
 #    moy_temps_string   : moyenne temporelle des sorties HETEROGENY (0, 1, 2)
 #    duree_moy_string   : duree des periodes pour moy_temps_string=2 (s)
-#  Les valeurs utilisees sont ecrites dans OUTDIR/parametres_utilises.nml.
+#    directory_output   : repertoire des sorties (ou OUTDIR)
+#  Les valeurs utilisees sont ecrites dans <sorties>/parametres_utilises.nml.
 #
-#  Les fichiers de sortie (.plt, .dat, arps.txt...) sont ecrits dans le
-#  repertoire courant du programme, ici OUTDIR (par defaut : celui du script).
+#  Tous les fichiers produits (.plt, .dat, arps.txt...) sont ecrits dans le
+#  repertoire des sorties : directory_output de la namelist, ou la variable
+#  d'environnement directory_output ou OUTDIR si elle est definie.
 #  Les valeurs non definies (NaN, Inf) y sont ecrites -999. (nan2m999.sh pour
 #  les fichiers texte, TECDAT_M999 dans le programme pour les .plt binaires).
 #
@@ -38,8 +40,24 @@ if [ ! -f "$namelist_file" ]; then
     exit 1
 fi
 
-OUTDIR="${OUTDIR:-$SCRIPT_DIR}"
+# Repertoire des sorties : directory_output de la namelist (chemin relatif =
+# relatif au repertoire de la namelist), sauf si la variable d'environnement
+# directory_output ou OUTDIR est definie (chemin relatif = relatif a SCRIPT_DIR).
+# Le programme y ecrit TOUS ses fichiers ; il est lance depuis ce repertoire.
+if [ -n "${directory_output:-}" ]; then
+    OUTDIR="$directory_output"
+elif [ -z "${OUTDIR:-}" ]; then
+    OUTDIR=$(sed -n "s/^[[:space:]]*directory_output[[:space:]]*=[[:space:]]*['\"]\([^'\"]*\)['\"].*/\1/Ip" "$namelist_file" | tail -n 1)
+    if [ -z "$OUTDIR" ]; then
+        echo "directory_output absent de $namelist_file (groupe &fichiers)." >&2
+        exit 1
+    fi
+    case "$OUTDIR" in /*) ;; *) OUTDIR="$(dirname "$namelist_file")/$OUTDIR" ;; esac
+fi
+case "$OUTDIR" in /*) ;; *) OUTDIR="$SCRIPT_DIR/$OUTDIR" ;; esac
 mkdir -p "$OUTDIR" || exit 1
+OUTDIR="$(cd "$OUTDIR" && pwd)" || exit 1
+export directory_output="$OUTDIR"
 
 # OpenMP : nombre de threads (par defaut tous les coeurs) et pile par thread
 # (le programme n'a pas encore de region parallele : sans effet pour l'instant)
