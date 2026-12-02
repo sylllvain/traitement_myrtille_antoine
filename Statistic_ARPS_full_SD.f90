@@ -1,6 +1,6 @@
 !*****************************************************************************
 
-       Program moyenne
+      Program moyenne
 
 !*****************************************************************************
 
@@ -36,7 +36,7 @@
 
       REAL Cpair,Lvapr,Md
 
-	  PARAMETER(Cpair=1010., Lvapr=2.50078E6, Md=0.028966) !Md=mol_weight_air
+      PARAMETER(Cpair=1010., Lvapr=2.50078E6, Md=0.028966) !Md=mol_weight_air
 
       REAL omega,lattitude,pi,Ugeo,Vgeo,phi
 
@@ -47,13 +47,13 @@
 
       INTEGER :: nstyps
 
-      INTEGER :: nzsoil            ! Number of grid points in the soil  
+      INTEGER :: nzsoil            ! Number of grid points in the soil
 
       INTEGER nb_fil,hdmpinopt
 
-	  REAL Hcanopee
+      REAL Hcanopee
 
-	  REAL nb_filinv
+      REAL nb_filinv
 
       CHARACTER (LEN=666) :: hdmpftrailer
 
@@ -69,117 +69,117 @@
 
       CHARACTER (LEN=666) :: hisfile_musica(nhisfile_max)
 
-      REAL, allocatable ::  u( :, :, :)	! Total u-velocity (m/s)
+      REAL, allocatable ::  u( :, :, :) ! Total u-velocity (m/s)
 
-      REAL, allocatable ::  v( :, :, :)	! Total v-velocity (m/s)
+      REAL, allocatable ::  v( :, :, :) ! Total v-velocity (m/s)
 
-      REAL, allocatable ::  w( :, :, :)	! Total w-velocity (m/s)
+      REAL, allocatable ::  w( :, :, :) ! Total w-velocity (m/s)
 
-      REAL, allocatable ::  uscal( :, :, :)	! Total u-velocity (m/s)
+      REAL, allocatable ::  uscal( :, :, :)     ! Total u-velocity (m/s)
 
-      REAL, allocatable ::  vscal( :, :, :)	! Total v-velocity (m/s)
+      REAL, allocatable ::  vscal( :, :, :)     ! Total v-velocity (m/s)
 
-      REAL, allocatable ::  wscal( :, :, :)	! Total w-velocity (m/s)
+      REAL, allocatable ::  wscal( :, :, :)     ! Total w-velocity (m/s)
 
-      REAL, allocatable ::  uscalcart( :, :, :)	! Total u-velocity (m/s)
+      REAL, allocatable ::  uscalcart( :, :, :) ! Total u-velocity (m/s)
 
-      REAL, allocatable ::  vscalcart( :, :, :)	! Total u-velocity (m/s)
+      REAL, allocatable ::  vscalcart( :, :, :) ! Total u-velocity (m/s)
 
-      REAL, allocatable ::  V_total( :, :, :)	! Total u-velocity (m/s)
+      REAL, allocatable ::  V_total( :, :, :)   ! Total u-velocity (m/s)
 
-      REAL, allocatable ::  pt( :, :, :)	! Total w-velocity (m/s)
+      REAL, allocatable ::  pt( :, :, :)        ! Total w-velocity (m/s)
 
-      REAL, allocatable ::  p( :, :, :)	! Total w-velocity (m/s)
+      REAL, allocatable ::  p( :, :, :) ! Total w-velocity (m/s)
 
-      REAL, allocatable ::  ventmoytp(:,:)		!
+      REAL, allocatable ::  ventmoytp(:,:)              !
 
-      REAL, allocatable ::  vent2moytp(:,:)		!
+      REAL, allocatable ::  vent2moytp(:,:)             !
 
-      REAL, allocatable ::  umoytp(:,:)		!
+      REAL, allocatable ::  umoytp(:,:)         !
 
-      REAL, allocatable ::  vmoytp(:,:)		!
+      REAL, allocatable ::  vmoytp(:,:)         !
 
-      REAL, allocatable ::  wmoytp(:,:)		!
+      REAL, allocatable ::  wmoytp(:,:)         !
 
-      REAL, allocatable ::  u2moytp(:,:)		!
+      REAL, allocatable ::  u2moytp(:,:)                !
 
-      REAL, allocatable ::  v2moytp(:,:)		!
+      REAL, allocatable ::  v2moytp(:,:)                !
 
-      REAL, allocatable ::  w2moytp(:,:)		!
+      REAL, allocatable ::  w2moytp(:,:)                !
 
-      REAL, allocatable ::  p2moytp(:,:)		!
+      REAL, allocatable ::  p2moytp(:,:)                !
 
-      REAL, allocatable ::  pt2moytp(:,:)		!
+      REAL, allocatable ::  pt2moytp(:,:)               !
 
-      REAL, allocatable ::  qv2moytp(:,:)		!
+      REAL, allocatable ::  qv2moytp(:,:)               !
 
-      REAL, allocatable ::  pol2moytp(:,:)		!
+      REAL, allocatable ::  pol2moytp(:,:)              !
 
-      REAL, allocatable ::  wpmoytp(:,:)		!
+      REAL, allocatable ::  wpmoytp(:,:)                !
 
-      REAL, allocatable ::  u3moytp(:,:)		!
+      REAL, allocatable ::  u3moytp(:,:)                !
 
-      REAL, allocatable ::  v3moytp(:,:)		!
+      REAL, allocatable ::  v3moytp(:,:)                !
 
-      REAL, allocatable ::  w3moytp(:,:)		!
+      REAL, allocatable ::  w3moytp(:,:)                !
 
-      REAL, allocatable ::  pt3moytp(:,:)		!
+      REAL, allocatable ::  pt3moytp(:,:)               !
 
-      REAL, allocatable ::  qv3moytp(:,:)		!
+      REAL, allocatable ::  qv3moytp(:,:)               !
 
-      REAL, allocatable ::  pol3moytp(:,:)		!
+      REAL, allocatable ::  pol3moytp(:,:)              !
 
-      REAL, allocatable ::  u4moytp(:,:)		!
+      REAL, allocatable ::  u4moytp(:,:)                !
 
-      REAL, allocatable ::  v4moytp(:,:)		!
+      REAL, allocatable ::  v4moytp(:,:)                !
 
-      REAL, allocatable ::  w4moytp(:,:)		!
+      REAL, allocatable ::  w4moytp(:,:)                !
 
-      REAL, allocatable ::  pt4moytp(:,:)		!
+      REAL, allocatable ::  pt4moytp(:,:)               !
 
-      REAL, allocatable ::  qv4moytp(:,:)		!
+      REAL, allocatable ::  qv4moytp(:,:)               !
 
-      REAL, allocatable ::  pol4moytp(:,:)		!
+      REAL, allocatable ::  pol4moytp(:,:)              !
 
-      REAL, allocatable ::  uvmoytp(:,:)		!
+      REAL, allocatable ::  uvmoytp(:,:)                !
 
-      REAL, allocatable ::  uwmoytp(:,:)		!
+      REAL, allocatable ::  uwmoytp(:,:)                !
 
-      REAL, allocatable ::  vwmoytp(:,:)		!
+      REAL, allocatable ::  vwmoytp(:,:)                !
 
-      REAL, allocatable ::  wptmoytp(:,:)		!
+      REAL, allocatable ::  wptmoytp(:,:)               !
 
-      REAL, allocatable ::  wqvmoytp(:,:)		!
+      REAL, allocatable ::  wqvmoytp(:,:)               !
 
-      REAL, allocatable ::  wpolmoytp(:,:)		!
+      REAL, allocatable ::  wpolmoytp(:,:)              !
 
       REAL, allocatable ::  qvmoytp(:,:)
-      REAL, allocatable ::  polmoytp(:,:)		!
+      REAL, allocatable ::  polmoytp(:,:)               !
 
-      REAL, allocatable ::  tkemoytp(:,:)	!
- 
-      REAL, allocatable ::  ptmoytp(:,:)	!
- 
-      REAL, allocatable ::  pmoytp(:,:)	!
- 
-      REAL, allocatable ::  uwsousmoytp(:,:)	!
- 
-      REAL, allocatable ::  vwsousmoytp(:,:)	!
- 
-      REAL, allocatable ::  wptsousmoytp(:,:)	!
- 
-      REAL, allocatable ::  wqvsousmoytp(:,:)	!
- 
-      REAL, allocatable ::  wpolsousmoytp(:,:)	!
- 
+      REAL, allocatable ::  tkemoytp(:,:)       !
+
+      REAL, allocatable ::  ptmoytp(:,:)        !
+
+      REAL, allocatable ::  pmoytp(:,:) !
+
+      REAL, allocatable ::  uwsousmoytp(:,:)    !
+
+      REAL, allocatable ::  vwsousmoytp(:,:)    !
+
+      REAL, allocatable ::  wptsousmoytp(:,:)   !
+
+      REAL, allocatable ::  wqvsousmoytp(:,:)   !
+
+      REAL, allocatable ::  wpolsousmoytp(:,:)  !
+
       REAL, allocatable ::  rnflxmoytp(:,:,:),rnflx2moytp(:,:)
- 
+
       REAL, allocatable ::  shflxmoytp(:,:,:),shflx2moytp(:,:)
- 
+
       REAL, allocatable ::  latflxmoytp(:,:,:),latflx2moytp(:,:)
- 
+
       REAL, allocatable ::  co2flxmoytp(:,:,:),co2flx2moytp(:,:)
- 
+
       REAL, allocatable ::  TsCmoytp(:,:,:),TsC2moytp(:,:)
       REAL, allocatable ::  TsCsunmoytp(:,:),TsCsun2moytp(:,:)
       REAL, allocatable ::  TsCshademoytp(:,:),TsCshade2moytp(:,:)
@@ -189,17 +189,17 @@
       REAL, allocatable ::  tsoil2moytp(:,:),qsoil2moytp(:,:)
 
       REAL, allocatable ::  shflx_vent_moytp(:,:),shflx_w_moytp(:,:),shflx_pt_moytp(:,:),shflx_qv_moytp(:,:),shflx_pol_moytp(:,:),&
-	                                shflx_TsC_moytp(:,:),shflx_tsoil_moytp(:,:),shflx_qsoil_moytp(:,:)
- 
+                                        shflx_TsC_moytp(:,:),shflx_tsoil_moytp(:,:),shflx_qsoil_moytp(:,:)
+
       REAL, allocatable ::  latflx_vent_moytp(:,:),latflx_w_moytp(:,:),latflx_pt_moytp(:,:),latflx_qv_moytp(:,:),latflx_pol_moytp(:,:),&
-	                                latflx_TsC_moytp(:,:),latflx_tsoil_moytp(:,:),latflx_qsoil_moytp(:,:)
- 
+                                        latflx_TsC_moytp(:,:),latflx_tsoil_moytp(:,:),latflx_qsoil_moytp(:,:)
+
       REAL, allocatable ::  co2flx_vent_moytp(:,:),co2flx_w_moytp(:,:),co2flx_pt_moytp(:,:),co2flx_qv_moytp(:,:),co2flx_pol_moytp(:,:),&
-	                                co2flx_TsC_moytp(:,:),co2flx_tsoil_moytp(:,:),co2flx_qsoil_moytp(:,:)
- 
+                                        co2flx_TsC_moytp(:,:),co2flx_tsoil_moytp(:,:),co2flx_qsoil_moytp(:,:)
+
       REAL, allocatable ::  TsC_vent_moytp(:,:),TsC_w_moytp(:,:),TsC_pt_moytp(:,:),TsC_qv_moytp(:,:),TsC_pol_moytp(:,:),&
-	                                TsC_TsC_moytp(:,:),TsC_tsoil_moytp(:,:),TsC_qsoil_moytp(:,:)
- 
+                                        TsC_TsC_moytp(:,:),TsC_tsoil_moytp(:,:),TsC_qsoil_moytp(:,:)
+
       REAL, allocatable ::                uwI(:,:,:),uwII(:,:,:),uwIII(:,:,:),uwIV(:,:,:),uwInb(:,:,:),uwIInb(:,:,:),uwIIInb(:,:,:),uwIVnb(:,:,:),&
                uwIm(:,:,:),uwIIm(:,:,:),uwIIIm(:,:,:),uwIVm(:,:,:),uwInbm(:,:,:),uwIInbm(:,:,:),uwIIInbm(:,:,:),uwIVnbm(:,:,:),&
                wtI(:,:,:),wtII(:,:,:),wtIII(:,:,:),wtIV(:,:,:),wtInb(:,:,:),wtIInb(:,:,:),wtIIInb(:,:,:),wtIVnb(:,:,:),&
@@ -210,13 +210,13 @@
                wcIm(:,:,:),wcIIm(:,:,:),wcIIIm(:,:,:),wcIVm(:,:,:),wcInbm(:,:,:),wcIInbm(:,:,:),wcIIInbm(:,:,:),wcIVnbm(:,:,:)
 
       REAL, allocatable :: x( :),y( :),z( :),zp( :, :, :)
-      REAL, allocatable ::  zpsoil( :, :, :)	! Physical height coordinate defined at
-                               ! w-point of the soil (m).
+      REAL, allocatable ::  zpsoil( :, :, :)    ! Physical height coordinate defined at
+      ! w-point of the soil (m).
       REAL, allocatable :: uprt   (:,:,:) ! Perturbation u-velocity (m/s)
       REAL, allocatable :: vprt   (:,:,:) ! Perturbation v-velocity (m/s)
       REAL, allocatable :: wprt   (:,:,:) ! Perturbation w-velocity (m/s)
-      REAL, allocatable ::  ptprt( :, :, :)	! Perturbation potential temperature (K)
-      REAL, allocatable ::  pprt( :, :, :)	! Perturbation pressure (Pascal)
+      REAL, allocatable ::  ptprt( :, :, :)     ! Perturbation potential temperature (K)
+      REAL, allocatable ::  pprt( :, :, :)      ! Perturbation pressure (Pascal)
       REAL, allocatable :: qvprt  (:,:,:) ! Perturbation water vapor specific
       REAL, allocatable :: polprt  (:,:,:) ! Perturbation pollen cocnentration
       REAL, allocatable :: qc     (:,:,:) ! Cloud water mixing ratio (kg/kg)
@@ -224,53 +224,53 @@
       REAL, allocatable :: qi     (:,:,:) ! Cloud ice mixing ratio (kg/kg)
       REAL, allocatable :: qs     (:,:,:) ! Snow mixing ratio (kg/kg)
       REAL, allocatable :: qh     (:,:,:) ! Hail mixing ratio (kg/kg)
-      REAL, allocatable ::  pol( :, :, :)	! Pollen concentration (grain/m**3)
-      REAL, allocatable ::  tke( :, :, :)	! Turbulent Kinetic Energy ((m/s)**2)
+      REAL, allocatable ::  pol( :, :, :)       ! Pollen concentration (grain/m**3)
+      REAL, allocatable ::  tke( :, :, :)       ! Turbulent Kinetic Energy ((m/s)**2)
       REAL, allocatable ::  kmh( :, :, :)
       REAL, allocatable ::  kmv( :, :, :)
 
-      REAL, allocatable ::  ubar( :, :, :)	! Base state u-velocity (m/s)
-      REAL, allocatable ::  vbar( :, :, :)	! Base state v-velocity (m/s)
+      REAL, allocatable ::  ubar( :, :, :)      ! Base state u-velocity (m/s)
+      REAL, allocatable ::  vbar( :, :, :)      ! Base state v-velocity (m/s)
       REAL, allocatable :: wbar   (:,:,:) ! Base state w-velocity (m/s)
-      REAL, allocatable ::  ptbar( :, :, :)	! Base state potential temperature (K)
-      REAL, allocatable ::  pbar( :, :, :)	! Base state pressure (Pascal)
+      REAL, allocatable ::  ptbar( :, :, :)     ! Base state potential temperature (K)
+      REAL, allocatable ::  pbar( :, :, :)      ! Base state pressure (Pascal)
       REAL, allocatable :: rhobar (:,:,:) ! Base state air density (kg/m**3)
-      REAL, allocatable ::  qvbar( :, :, :)	! Base state water vapor specific humidity
-        			      ! (kg/kg)
-      REAL, allocatable ::  polbar( :, :, :)	! Base state pollen concentration
+      REAL, allocatable ::  qvbar( :, :, :)     ! Base state water vapor specific humidity
+      ! (kg/kg)
+      REAL, allocatable ::  polbar( :, :, :)    ! Base state pollen concentration
       INTEGER, allocatable ::  soiltyp( :, : , : )  ! Soil type
       REAL, allocatable ::  stypfrct(:,:,:)   ! Fraction of soil types
-      INTEGER, allocatable ::  vegtyp( :, :)	! Vegetation type
+      INTEGER, allocatable ::  vegtyp( :, :)    ! Vegetation type
       REAL, allocatable ::   lai    (:,:)     ! Leaf Area Index
-      REAL, allocatable ::  roufns( :, :)	! Surface roughness
-      REAL, allocatable ::  veg( :, :)	        ! vegetation fraction
-      REAL, allocatable ::  tsoil_arps( :, : , : , :)	! Deep soil temperature (K) (in deep 1 m layer)
-      REAL, allocatable ::  qsoil_arps( :, :, : , : )	!Soil moisture (m**3/m**3) 
-      REAL, allocatable ::  wetcanp( :, : , : )	! Canopy water amount
+      REAL, allocatable ::  roufns( :, :)       ! Surface roughness
+      REAL, allocatable ::  veg( :, :)          ! vegetation fraction
+      REAL, allocatable ::  tsoil_arps( :, : , : , :)   ! Deep soil temperature (K) (in deep 1 m layer)
+      REAL, allocatable ::  qsoil_arps( :, :, : , : )   !Soil moisture (m**3/m**3)
+      REAL, allocatable ::  wetcanp( :, : , : ) ! Canopy water amount
       REAL, allocatable ::   snowdpth(:,:)    ! Snow depth (m)
       REAL, allocatable ::raing(:,:)          ! Grid supersaturation rain
       REAL, allocatable ::rainc(:,:)          ! Cumulus convective rain
       REAL, allocatable ::prcrate(:,:,:)      ! precipitation rate (kg/(m**2*s))
-                                          ! prcrate(1,1,1) = total precip. rate
-                                          ! prcrate(1,1,2) = grid scale precip. rate
-                                          ! prcrate(1,1,3) = cumulus precip. rate
-                                          ! prcrate(1,1,4) = microphysics precip. rate
+      ! prcrate(1,1,1) = total precip. rate
+      ! prcrate(1,1,2) = grid scale precip. rate
+      ! prcrate(1,1,3) = cumulus precip. rate
+      ! prcrate(1,1,4) = microphysics precip. rate
       REAL, allocatable ::radfrc(:,:,:)      ! Radiation forcing (K/s)
       REAL, allocatable ::radsw (:,:)        ! Solar radiation reaching the surface
       REAL, allocatable ::rnflx (:,:)        ! Net radiation flux absorbed by surface
-      REAL, allocatable ::  radswnet( :, : )	!Net shortwave radiation
-      REAL, allocatable ::  radlwin( :, : )	!Incoming longwave radiation
-      REAL, allocatable ::  usflx( :, :)	! Flux de momentum a la surface
-      REAL, allocatable ::  vsflx( :, :)	! Flux de momentum a la surface
-      REAL, allocatable ::  ptsflx( :, :)	! Flux de chaleur sensible a la surface
-      REAL, allocatable ::  qvsflx( :, :)	! Flux d'humidite a la surface
-      REAL, allocatable ::  polsflx( :, :)	! Pollen cocnentration a la surface
-      REAL, allocatable ::  pol_source( :, :, :)	
-      REAL, allocatable ::  pol_sed( :, :, :)	
-      REAL, allocatable ::  pol_imp( :, :, :)	
-      REAL, allocatable ::  pol_surf( :, :)	
-      REAL, allocatable ::  polsflx_3d( :, :,:)	! Pollen cocnentration a la surface
-	  REAL, allocatable :: dudt( :, :, :),dvdt( :, :, :),dwdt( :, :, :),dpdt( :, :, :),dtdt( :, :, :),dqdt( :, :, :),dcdt( :, :, :)
+      REAL, allocatable ::  radswnet( :, : )    !Net shortwave radiation
+      REAL, allocatable ::  radlwin( :, : )     !Incoming longwave radiation
+      REAL, allocatable ::  usflx( :, :)        ! Flux de momentum a la surface
+      REAL, allocatable ::  vsflx( :, :)        ! Flux de momentum a la surface
+      REAL, allocatable ::  ptsflx( :, :)       ! Flux de chaleur sensible a la surface
+      REAL, allocatable ::  qvsflx( :, :)        ! Flux d'humidite a la surface
+      REAL, allocatable ::  polsflx( :, :)      ! Pollen cocnentration a la surface
+      REAL, allocatable ::  pol_source( :, :, :)
+      REAL, allocatable ::  pol_sed( :, :, :)
+      REAL, allocatable ::  pol_imp( :, :, :)
+      REAL, allocatable ::  pol_surf( :, :)
+      REAL, allocatable ::  polsflx_3d( :, :,:) ! Pollen cocnentration a la surface
+      REAL, allocatable :: dudt( :, :, :),dvdt( :, :, :),dwdt( :, :, :),dpdt( :, :, :),dtdt( :, :, :),dqdt( :, :, :),dcdt( :, :, :)
       REAL, allocatable ::tem1(:,:,:)        ! Work arrays
       REAL, allocatable ::tem2(:,:,:)        ! Work arrays
       REAL, allocatable ::tem3(:,:,:)        ! Work arrays
@@ -287,45 +287,45 @@
       REAL, allocatable ::tsoil(:,:,:)
       REAL, allocatable ::qsoil(:,:,:)
 
-      REAL, allocatable ::  qv( :, :, :)	! Water vapor specific humidity (kg/kg)
+      REAL, allocatable ::  qv( :, :, :)        ! Water vapor specific humidity (kg/kg)
 
-      REAL, allocatable ::  qvsfc( :, :)	! Effective S. H. at the surface (kg/kg)
+      REAL, allocatable ::  qvsfc( :, :)        ! Effective S. H. at the surface (kg/kg)
 
       REAL, allocatable ::umoycts(:,:)        ! Work arrays
       REAL, allocatable ::vmoycts(:,:)        ! Work arrays
       REAL, allocatable ::thetamoycts(:,:)        ! Work arrays
 
-	  REAL, ALLOCATABLE ::	xscal(:),yscal(:),zpscal(:,:,:)
-	  REAL, allocatable :: j1( :, :, :),j2( :, :, :),j3( :, :, :),j3inv( :, :, :)
-	  REAL, allocatable :: nsqed( :, :, :),rprntl( :, :, :)
+      REAL, ALLOCATABLE ::      xscal(:),yscal(:),zpscal(:,:,:)
+      REAL, allocatable :: j1( :, :, :),j2( :, :, :),j3( :, :, :),j3inv( :, :, :)
+      REAL, allocatable :: nsqed( :, :, :),rprntl( :, :, :)
 
-	  REAL, ALLOCATABLE :: uwsous( :, :, :),vwsous( :, :, :)
-	  REAL, ALLOCATABLE :: wptsous( :, :, :),wqvsous( :, :, :),wpolsous( :, :, :)
-								      
-	  REAL, ALLOCATABLE :: rnflxmoytp_can(:,:),shflxmoytp_can(:,:),latflxmoytp_can(:,:),co2flxmoytp_can(:,:)
-          REAL, ALLOCATABLE :: tsurf(:,:)
-	  REAL, ALLOCATABLE :: pbldpth_moytp(:)
+      REAL, ALLOCATABLE :: uwsous( :, :, :),vwsous( :, :, :)
+      REAL, ALLOCATABLE :: wptsous( :, :, :),wqvsous( :, :, :),wpolsous( :, :, :)
 
-	  REAL :: JtAir,JqAir
+      REAL, ALLOCATABLE :: rnflxmoytp_can(:,:),shflxmoytp_can(:,:),latflxmoytp_can(:,:),co2flxmoytp_can(:,:)
+      REAL, ALLOCATABLE :: tsurf(:,:)
+      REAL, ALLOCATABLE :: pbldpth_moytp(:)
+
+      REAL :: JtAir,JqAir
 
 !-----------------------------------------------------------------------
 
-	  REAL nxnyinv,nxnyinv2,truc,nyinv
+      REAL nxnyinv,nxnyinv2,truc,nyinv
 
-      INTEGER	i,j,k,l, istat,kref
+      INTEGER   i,j,k,l, istat,kref
 
-	  CHARACTER (LEN=80) :: timsnd
+      CHARACTER (LEN=80) :: timsnd
 
-	  REAL :: rho00,theta0
+      REAL :: rho00,theta0
       REAL, ALLOCATABLE :: ustar(:),wstar(:),wstarm(:),thetastar(:),thetavstar(:),zLobuk(:,:),qvstar(:),polstar(:),max_ptgrad(:),max_qvgrad(:),max_polgrad(:),ptgrad(:,:)
 
-	  REAL, ALLOCATABLE :: vent_musica(:),pression_musica(:),temp_musica(:),qv_musica(:),co2_musica(:),radsw_musica(:),radlwin_musica(:),dirvent_musica(:)
-	  REAL, ALLOCATABLE :: tsoil_musica(:,:),qsoil_musica(:,:)
+      REAL, ALLOCATABLE :: vent_musica(:),pression_musica(:),temp_musica(:),qv_musica(:),co2_musica(:),radsw_musica(:),radlwin_musica(:),dirvent_musica(:)
+      REAL, ALLOCATABLE :: tsoil_musica(:,:),qsoil_musica(:,:)
 
-     INTEGER :: Nkcorrel
-     INTEGER, allocatable :: kkcorrel(:)
+      INTEGER :: Nkcorrel
+      INTEGER, allocatable :: kkcorrel(:)
 
-     !AJOUTS MYRTILLE
+      !AJOUTS MYRTILLE
 
       INTEGER :: Nxtraces,Nxcorrel
       INTEGER, allocatable :: txtraces(:),txcorrel(:)
@@ -385,7 +385,7 @@
       REAL, ALLOCATABLE :: TsCxkl(:,:,:)
       REAL, ALLOCATABLE :: TsCsunxkl(:,:,:)
       REAL, ALLOCATABLE :: TsCshadexkl(:,:,:)
-        
+
       !Pour la normalisation
       REAL, ALLOCATABLE :: ptmoymy(:),qvmoymy(:)
 
@@ -400,20 +400,20 @@
 
       !Fin ajouts Myrtille
 
-	    REAL :: HH,mm
-  
-	    REAL :: point_mesure
-  
-	    INTEGER :: HHmm
-      
+      REAL :: HH,mm
+
+      REAL :: point_mesure
+
+      INTEGER :: HHmm
+
       REAL, ALLOCATABLE :: time_arps(:),time_arps2(:)
 
       INTEGER :: MMM
       INTEGER :: nx2,ny2,f,it,kt
       REAL, ALLOCATABLE, DIMENSION(:,:,:) :: krad,spectre_rad_uu,spectre_rad_vv,spectre_rad_ww,&
-		spectre_rad_tt,spectre_rad_qq,spectre_rad_cc,spectre_rad_uw,spectre_rad_wt,spectre_rad_wq,spectre_rad_wc
+                spectre_rad_tt,spectre_rad_qq,spectre_rad_cc,spectre_rad_uw,spectre_rad_wt,spectre_rad_wq,spectre_rad_wc
       REAL, ALLOCATABLE, DIMENSION(:,:,:) :: kmoy,spectre_moy_uu,spectre_moy_vv,spectre_moy_ww,&
-		spectre_moy_tt,spectre_moy_qq,spectre_moy_cc,spectre_moy_uw,spectre_moy_wt,spectre_moy_wq,spectre_moy_wc
+                spectre_moy_tt,spectre_moy_qq,spectre_moy_cc,spectre_moy_uw,spectre_moy_wt,spectre_moy_wq,spectre_moy_wc
       REAL, ALLOCATABLE, DIMENSION(:,:,:) :: temmm1,temmm2,temmm3,temmm4,temmm5,temmm6,temmm7,temmm8,temmm9,temmm10,temmm11,temmm12,temmm13
 
       REAL, ALLOCATABLE, DIMENSION(:,:,:,:) :: spectre_wavelet_0h_uu,spectre_wavelet_1h_uu
@@ -441,19 +441,19 @@
       REAL, ALLOCATABLE, DIMENSION(:,:,:) :: log2_periode,log2_scale,COI_0h,COI_1h
       INTEGER :: nx_tree,Pow2_sonic,Nscale,N0h_new,N1h_new,block_0h,block_1h
 
-	CHARACTER (LEN=666) :: wavname
-	INTEGER :: nv
+      CHARACTER (LEN=666) :: wavname
+      INTEGER :: nv
 
       INTEGER :: itcorrel,ktcorrel,demi_largeur_zone,center,height_max
-      REAL, allocatable ::  Ruu2d( :, :, :, :, :, :)	!
-      REAL, allocatable ::  Rww2d( :, :, :, :, :, :)	!
+      REAL, allocatable ::  Ruu2d( :, :, :, :, :, :)    !
+      REAL, allocatable ::  Rww2d( :, :, :, :, :, :)    !
       REAL, allocatable ::  ufull (:,:,:,:)
       REAL, allocatable ::  wfull (:,:,:,:)
       REAL, allocatable ::  umoyt(:,:,:)
       REAL, allocatable ::  wmoyt(:,:,:)
       REAL, allocatable ::  uprime2(:,:,:)
       REAL, allocatable ::  wprime2(:,:,:)
-      
+
       REAL wuratio
 
 !-----------------------------------------------------------------------
@@ -462,17 +462,17 @@
 !
 !-----------------------------------------------------------------------
 !
-  INTEGER :: hinfmt, nchin, istatus
-  INTEGER :: lengbf, lenfil, ireturn
-  CHARACTER (LEN=80) :: filename
-  REAL :: time
+      INTEGER :: hinfmt, nchin, istatus
+      INTEGER :: lengbf, lenfil, ireturn
+      CHARACTER (LEN=80) :: filename
+      REAL :: time
 
-  REAL dx,dy,dz
+      REAL dx,dy,dz
 
-  INTEGER spectre, animation, wavelet, autocorrel, heterogeny
-  INTEGER n_veg_layer,n_species_max
+      INTEGER spectre, animation, wavelet, autocorrel, heterogeny
+      INTEGER n_veg_layer,n_species_max
 
-  CHARACTER ficdyn*6
+      CHARACTER ficdyn*6
 
 !-----------------------------------------------------------------------
 !
@@ -492,8 +492,8 @@
       real,allocatable,dimension(:,:)::temm1,temm2,temm3,temm4,temm5,temm6,temm7
       LOGICAL res
 
-    CHARACTER*666 directory_input
-    INTEGER nb_fil_temps
+      CHARACTER*666 directory_input
+      INTEGER nb_fil_temps
 
 !-----------------------------------------------------------------------
 !
@@ -501,9 +501,9 @@
 !
 !-----------------------------------------------------------------------
 !
-  INCLUDE 'globcst.inc'
+      INCLUDE 'globcst.inc'
 
-  hinfmt = 1  ! Data format set to 1 for unformatted binary
+      hinfmt = 1  ! Data format set to 1 for unformatted binary
 
 !. -- formats
 
@@ -539,18 +539,18 @@
       !   moy_temps = 2 : periodes de nint(duree_moy/tintv_dmpin) fichiers ;
       !                   une periode incomplete en fin de serie est ignoree
       SELECT CASE (moy_temps)
-      CASE (0)
-        nfper = 1
-      CASE (1)
-        nfper = nb_fil
-      CASE (2)
-        nfper = NINT(duree_moy/tintv_dmpin)
-        IF (nfper < 1) STOP 'duree_moy doit etre >= tintv_dmpin'
-        IF (ABS(nfper*tintv_dmpin - duree_moy) > 0.01*tintv_dmpin) &
-          print *,'ATTENTION : duree_moy n''est pas un multiple de tintv_dmpin : periodes de', &
-                  nfper,' fichiers (',nfper*tintv_dmpin,' s)'
-      CASE DEFAULT
-        STOP 'moy_temps doit valoir 0, 1 ou 2'
+        CASE (0)
+          nfper = 1
+        CASE (1)
+          nfper = nb_fil
+        CASE (2)
+          nfper = NINT(duree_moy/tintv_dmpin)
+          IF (nfper < 1) STOP 'duree_moy doit etre >= tintv_dmpin'
+          IF (ABS(nfper*tintv_dmpin - duree_moy) > 0.01*tintv_dmpin) &
+              print *,'ATTENTION : duree_moy n''est pas un multiple de tintv_dmpin : periodes de', &
+                    nfper,' fichiers (',nfper*tintv_dmpin,' s)'
+        CASE DEFAULT
+          STOP 'moy_temps doit valoir 0, 1 ou 2'
       END SELECT
       Nper = nb_fil / nfper
       IF (Nper < 1) THEN
@@ -582,85 +582,85 @@
 !  3.1 Dimensions de la grille
 !-----------------------------------------------------------------------
 
-    grdbasfn = trim(directory_input) // trim(grdbasfn)
-    hdmpfheader = trim(directory_input) // trim(hdmpfheader)
+      grdbasfn = trim(directory_input) // trim(grdbasfn)
+      hdmpfheader = trim(directory_input) // trim(hdmpfheader)
 
-    lengbf = len_trim(grdbasfn)
+      lengbf = len_trim(grdbasfn)
 
-    CALL get_dims_from_data(hinfmt,grdbasfn(1:lengbf),                    &
-       nx,ny,nz,nzsoil,nstyps, ireturn)
+      CALL get_dims_from_data(hinfmt,grdbasfn(1:lengbf),                    &
+          nx,ny,nz,nzsoil,nstyps, ireturn)
 
-  IF( ireturn /= 0 ) THEN
-    PRINT*,'Problem occured when trying to get dimensions from data.'
-    PRINT*,'Program stopped.'
-    STOP
-  END IF
+      IF( ireturn /= 0 ) THEN
+        PRINT*,'Problem occured when trying to get dimensions from data.'
+        PRINT*,'Program stopped.'
+        STOP
+      END IF
 
-  ! nstyp (COMMON de globcst.inc) n'etait jamais initialise (= 0) : binread
-  ! et fix_stypfrct_nstyp depassaient alors les bornes de stypfrct.
-  nstyp = nstyps
+      ! nstyp (COMMON de globcst.inc) n'etait jamais initialise (= 0) : binread
+      ! et fix_stypfrct_nstyp depassaient alors les bornes de stypfrct.
+      nstyp = nstyps
 
-  WRITE(6,'(3(a,i5))') 'nx =',nx,', ny=',ny,', nz=',nz
+      WRITE(6,'(3(a,i5))') 'nx =',nx,', ny=',ny,', nz=',nz
 
 !-----------------------------------------------------------------------
 !  3.2 Allocation des tableaux
 !-----------------------------------------------------------------------
 
-      allocate ( zpsoil( nx, ny, nzsoil),stat=istatus)	!Physical height coordinate defined at
-                               ! w-point of the soil (m). 
-      allocate ( qsoil_arps(nx,ny,nzsoil,0:nstyps),stat=istatus)	!Soil moisture (m**3/m**3) 
-      allocate ( radswnet(nx,ny),stat=istatus)	!Net shortwave radiation 
-      allocate ( radlwin(nx,ny),stat=istatus)	!Incoming longwave radiation 
+      allocate ( zpsoil( nx, ny, nzsoil),stat=istatus)  !Physical height coordinate defined at
+      ! w-point of the soil (m).
+      allocate ( qsoil_arps(nx,ny,nzsoil,0:nstyps),stat=istatus)        !Soil moisture (m**3/m**3)
+      allocate ( radswnet(nx,ny),stat=istatus)  !Net shortwave radiation
+      allocate ( radlwin(nx,ny),stat=istatus)   !Incoming longwave radiation
       allocate ( x( nx),stat=istatus)
       allocate ( y( ny),stat=istatus)
       allocate ( zp( nx, ny, nz),stat=istatus)
       allocate ( z( nz),stat=istatus)
-      allocate ( ubar( nx, ny, nz),stat=istatus)	! Base state u-velocity (m/s))
-      allocate ( vbar( nx, ny, nz),stat=istatus)	! Base state v-velocity (m/s))
-      allocate ( ptbar( nx, ny, nz),stat=istatus)	! Base state potential temperature (K))
-      allocate ( pbar( nx, ny, nz),stat=istatus)	! Base state pressure (Pascal))
-      allocate ( qvbar( nx, ny, nz),stat=istatus)	! Base state water vapor specific humidity (kg/kg))
-      allocate ( polbar( nx, ny, nz),stat=istatus)	! Base state pollen concentration
-      allocate ( u( nx, ny, nz),stat=istatus)	! Total u-velocity (m/s))
-      allocate ( v( nx, ny, nz),stat=istatus)	! Total v-velocity (m/s))
-      allocate ( w( nx, ny, nz),stat=istatus)	! Total w-velocity (m/s))
-      allocate ( ptprt( nx, ny, nz),stat=istatus)	! Perturbation potential temperature (K))
-      allocate ( pprt( nx, ny, nz),stat=istatus)	! Perturbation pressure (Pascal))
-      allocate ( dudt( nx, ny, nz),stat=istatus)	! Perturbation pressure (Pascal))
-      allocate ( dvdt( nx, ny, nz),stat=istatus)	! Perturbation pressure (Pascal))
-      allocate ( dwdt( nx, ny, nz),stat=istatus)	! Perturbation pressure (Pascal))
-      allocate ( dpdt( nx, ny, nz),stat=istatus)	! Perturbation pressure (Pascal))
-      allocate ( dtdt( nx, ny, nz),stat=istatus)	! Perturbation pressure (Pascal))
-      allocate ( dqdt( nx, ny, nz),stat=istatus)	! Perturbation pressure (Pascal))
-      allocate ( dcdt( nx, ny, nz),stat=istatus)	! Perturbation pressure (Pascal))
-      allocate ( uscal( nx, ny, nz),stat=istatus)	! Total u-velocity (m/s))
-      allocate ( vscal( nx, ny, nz),stat=istatus)	! Total v-velocity (m/s))
-      allocate ( wscal( nx, ny, nz),stat=istatus)	! Total w-velocity (m/s))
-      allocate ( uscalcart( nx, ny, nz),stat=istatus)	! Total u-velocity (m/s))
-      allocate ( vscalcart( nx, ny, nz),stat=istatus)	! Total u-velocity (m/s))
-      allocate ( V_total( nx, ny, nz),stat=istatus)	! Total horizontal-velocity (m/s))
-      allocate ( qv( nx, ny, nz),stat=istatus)	! Water vapor specific humidity (kg/kg))
-      allocate ( pol( nx, ny, nz),stat=istatus)	! Pollen concentration
-      allocate ( pol_source( nx, ny, nz),stat=istatus)	
-      allocate ( pol_sed( nx, ny, nz),stat=istatus)	
-      allocate ( pol_imp( nx, ny, nz),stat=istatus)	
-      allocate ( pol_surf( nx, ny),stat=istatus)	
-      allocate ( tke( nx, ny, nz),stat=istatus)	! Turbulent Kinetic Energy ((m/s))**2))
+      allocate ( ubar( nx, ny, nz),stat=istatus)        ! Base state u-velocity (m/s))
+      allocate ( vbar( nx, ny, nz),stat=istatus)        ! Base state v-velocity (m/s))
+      allocate ( ptbar( nx, ny, nz),stat=istatus)       ! Base state potential temperature (K))
+      allocate ( pbar( nx, ny, nz),stat=istatus)        ! Base state pressure (Pascal))
+      allocate ( qvbar( nx, ny, nz),stat=istatus)       ! Base state water vapor specific humidity (kg/kg))
+      allocate ( polbar( nx, ny, nz),stat=istatus)      ! Base state pollen concentration
+      allocate ( u( nx, ny, nz),stat=istatus)   ! Total u-velocity (m/s))
+      allocate ( v( nx, ny, nz),stat=istatus)   ! Total v-velocity (m/s))
+      allocate ( w( nx, ny, nz),stat=istatus)   ! Total w-velocity (m/s))
+      allocate ( ptprt( nx, ny, nz),stat=istatus)       ! Perturbation potential temperature (K))
+      allocate ( pprt( nx, ny, nz),stat=istatus)        ! Perturbation pressure (Pascal))
+      allocate ( dudt( nx, ny, nz),stat=istatus)        ! Perturbation pressure (Pascal))
+      allocate ( dvdt( nx, ny, nz),stat=istatus)        ! Perturbation pressure (Pascal))
+      allocate ( dwdt( nx, ny, nz),stat=istatus)        ! Perturbation pressure (Pascal))
+      allocate ( dpdt( nx, ny, nz),stat=istatus)        ! Perturbation pressure (Pascal))
+      allocate ( dtdt( nx, ny, nz),stat=istatus)        ! Perturbation pressure (Pascal))
+      allocate ( dqdt( nx, ny, nz),stat=istatus)        ! Perturbation pressure (Pascal))
+      allocate ( dcdt( nx, ny, nz),stat=istatus)        ! Perturbation pressure (Pascal))
+      allocate ( uscal( nx, ny, nz),stat=istatus)       ! Total u-velocity (m/s))
+      allocate ( vscal( nx, ny, nz),stat=istatus)       ! Total v-velocity (m/s))
+      allocate ( wscal( nx, ny, nz),stat=istatus)       ! Total w-velocity (m/s))
+      allocate ( uscalcart( nx, ny, nz),stat=istatus)   ! Total u-velocity (m/s))
+      allocate ( vscalcart( nx, ny, nz),stat=istatus)   ! Total u-velocity (m/s))
+      allocate ( V_total( nx, ny, nz),stat=istatus)     ! Total horizontal-velocity (m/s))
+      allocate ( qv( nx, ny, nz),stat=istatus)  ! Water vapor specific humidity (kg/kg))
+      allocate ( pol( nx, ny, nz),stat=istatus) ! Pollen concentration
+      allocate ( pol_source( nx, ny, nz),stat=istatus)
+      allocate ( pol_sed( nx, ny, nz),stat=istatus)
+      allocate ( pol_imp( nx, ny, nz),stat=istatus)
+      allocate ( pol_surf( nx, ny),stat=istatus)
+      allocate ( tke( nx, ny, nz),stat=istatus) ! Turbulent Kinetic Energy ((m/s))**2))
       allocate ( kmv( nx,ny,nz),stat=istatus)
       allocate ( kmh( nx,ny,nz),stat=istatus)
       allocate ( soiltyp( nx, ny, nstyps),stat=istatus)  ! Soil type
-      allocate ( vegtyp( nx, ny),stat=istatus)	! Vegetation type
-      allocate ( roufns( nx, ny),stat=istatus)	! Surface roughness
-      allocate ( veg( nx, ny),stat=istatus)	        ! vegetation fraction
-      allocate ( qvsfc( nx, ny),stat=istatus)	! Effective S. H. at the surface (kg/kg))
-      allocate ( tsoil_arps( nx, ny,nzsoil,0:nstyps),stat=istatus)	! Deep soil temperature (K)) (in deep 1 m layer))
-      allocate ( wetcanp( nx, ny,0:nstyps),stat=istatus)	! Canopy water amount
-      allocate ( usflx( nx, ny),stat=istatus)	! Flux  a la surface
-      allocate ( vsflx( nx, ny),stat=istatus)	! Flux  a la surface
-      allocate ( ptsflx( nx, ny),stat=istatus)	! Flux de chaleur sensible a la surface
-      allocate ( qvsflx( nx, ny),stat=istatus)	! Flux d'humidite a la surface
-      allocate ( polsflx( nx, ny),stat=istatus)	! Pollen cocnentration a la surface
-      allocate ( polsflx_3d( nx, ny,nz),stat=istatus)	! Pollen cocnentration a la surface
+      allocate ( vegtyp( nx, ny),stat=istatus)  ! Vegetation type
+      allocate ( roufns( nx, ny),stat=istatus)  ! Surface roughness
+      allocate ( veg( nx, ny),stat=istatus)             ! vegetation fraction
+      allocate ( qvsfc( nx, ny),stat=istatus)   ! Effective S. H. at the surface (kg/kg))
+      allocate ( tsoil_arps( nx, ny,nzsoil,0:nstyps),stat=istatus)      ! Deep soil temperature (K)) (in deep 1 m layer))
+      allocate ( wetcanp( nx, ny,0:nstyps),stat=istatus)        ! Canopy water amount
+      allocate ( usflx( nx, ny),stat=istatus)   ! Flux  a la surface
+      allocate ( vsflx( nx, ny),stat=istatus)   ! Flux  a la surface
+      allocate ( ptsflx( nx, ny),stat=istatus)  ! Flux de chaleur sensible a la surface
+      allocate ( qvsflx( nx, ny),stat=istatus)        ! Flux d'humidite a la surface
+      allocate ( polsflx( nx, ny),stat=istatus) ! Pollen cocnentration a la surface
+      allocate ( polsflx_3d( nx, ny,nz),stat=istatus)   ! Pollen cocnentration a la surface
 !-----------------------------------------------------------------------
       allocate(uprt   (nx,ny,nz),stat=istatus)
       allocate(vprt   (nx,ny,nz),stat=istatus)
@@ -723,259 +723,259 @@
 
       allocate ( thetaxkl(nx,nz,nb_fil), stat=istatus )
 
-IF (HETEROGENY.EQ.1) THEN
-      allocate ( uxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( ucartxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( vcartxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( vxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( wxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( pxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( txkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( rhxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( t_3dmyr(nx,ny,nz), stat=istatus )
-      allocate ( rh_3dmyr(nx,ny,nz), stat=istatus )
-      allocate ( vpdxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( t2xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( rh2xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( ptxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( qvxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( polxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( u2xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( v2xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( w2xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( pt2xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( qv2xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( pol2xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( u3xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( v3xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( w3xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( pt3xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( qv3xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( pol3xkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( uwsousxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( vwsousxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( wptsousxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( wqvsousxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( wpolsousxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( uwxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( vwxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( wptxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( wqvxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( wpolxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( ruwxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( rwptxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( rwqvxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( rwpolxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( shflxmoyxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( latflxmoyxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( co2flxmoyxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( rnflxmoyxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( dragflxmoyxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( tkemoyxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( zsurlxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( TsCxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( TsCsunxkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( TsCshadexkl(nx,nz,nb_fil), stat=istatus )
-      allocate ( tsoilxkl(nx,nzsoil,nb_fil), stat=istatus )
-      allocate ( qsoilxkl(nx,nzsoil,nb_fil), stat=istatus )
-      thetaxkl=0.
-      allocate ( ptmoymy(nz), stat=istatus )
-      allocate ( qvmoymy(nz), stat=istatus )
-ENDIF
+      IF (HETEROGENY.EQ.1) THEN
+        allocate ( uxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( ucartxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( vcartxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( vxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( wxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( pxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( txkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( rhxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( t_3dmyr(nx,ny,nz), stat=istatus )
+        allocate ( rh_3dmyr(nx,ny,nz), stat=istatus )
+        allocate ( vpdxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( t2xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( rh2xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( ptxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( qvxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( polxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( u2xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( v2xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( w2xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( pt2xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( qv2xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( pol2xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( u3xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( v3xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( w3xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( pt3xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( qv3xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( pol3xkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( uwsousxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( vwsousxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( wptsousxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( wqvsousxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( wpolsousxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( uwxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( vwxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( wptxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( wqvxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( wpolxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( ruwxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( rwptxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( rwqvxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( rwpolxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( shflxmoyxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( latflxmoyxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( co2flxmoyxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( rnflxmoyxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( dragflxmoyxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( tkemoyxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( zsurlxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( TsCxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( TsCsunxkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( TsCshadexkl(nx,nz,nb_fil), stat=istatus )
+        allocate ( tsoilxkl(nx,nzsoil,nb_fil), stat=istatus )
+        allocate ( qsoilxkl(nx,nzsoil,nb_fil), stat=istatus )
+        thetaxkl=0.
+        allocate ( ptmoymy(nz), stat=istatus )
+        allocate ( qvmoymy(nz), stat=istatus )
+      ENDIF
 
-IF(AUTOCORREL.EQ.1) THEN
-      allocate(Ruu2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      allocate(Rww2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
-      WRITE(*,*)"allocation of Rxx done"
-      allocate(ufull(nx,ny,height_max,nb_fil),stat=istatus)
-      allocate(wfull(nx,ny,height_max,nb_fil),stat=istatus)
-      WRITE(*,*)"allocation of xfull done"
-      allocate(umoyt(nx,ny,height_max),stat=istatus)
-      allocate(wmoyt(nx,ny,height_max),stat=istatus)
-      allocate(uprime2(nx,ny,height_max),stat=istatus)
-      allocate(wprime2(nx,ny,height_max),stat=istatus)
-      WRITE(*,*)"full allocation done"
-ENDIF
-    ALLOCATE(ustar(nb_fil),wstar(nb_fil),wstarm(nb_fil),thetastar(nb_fil),thetavstar(nb_fil),zLobuk(nz,nb_fil),qvstar(nb_fil),polstar(nb_fil),max_ptgrad(nb_fil),max_qvgrad(nb_fil),max_polgrad(nb_fil),ptgrad(nz,nb_fil))
+      IF(AUTOCORREL.EQ.1) THEN
+        allocate(Ruu2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
+        allocate(Rww2d(2*demi_largeur_zone+1,ny,height_max,Ncenters,Nxcorrel,Nkcorrel),stat=istatus)
+        WRITE(*,*)"allocation of Rxx done"
+        allocate(ufull(nx,ny,height_max,nb_fil),stat=istatus)
+        allocate(wfull(nx,ny,height_max,nb_fil),stat=istatus)
+        WRITE(*,*)"allocation of xfull done"
+        allocate(umoyt(nx,ny,height_max),stat=istatus)
+        allocate(wmoyt(nx,ny,height_max),stat=istatus)
+        allocate(uprime2(nx,ny,height_max),stat=istatus)
+        allocate(wprime2(nx,ny,height_max),stat=istatus)
+        WRITE(*,*)"full allocation done"
+      ENDIF
+      ALLOCATE(ustar(nb_fil),wstar(nb_fil),wstarm(nb_fil),thetastar(nb_fil),thetavstar(nb_fil),zLobuk(nz,nb_fil),qvstar(nb_fil),polstar(nb_fil),max_ptgrad(nb_fil),max_qvgrad(nb_fil),max_polgrad(nb_fil),ptgrad(nz,nb_fil))
 
       umoycts=0.
       vmoycts=0.
       thetamoycts=0.
-	rnflxmoytp_can = 0.
-	shflxmoytp_can = 0.
-	latflxmoytp_can = 0.
-	co2flxmoytp_can = 0.
-	tsurf=0
-    ustar=0.
-    wstar=0.
-    wstarm=0.
-    thetastar=0.
-    thetavstar=0.
-    zLobuk=0.
-    qvstar=0.
-    polstar=0.
-    max_ptgrad=0.
-    max_qvgrad=0.
-    max_polgrad=0.
-    ptgrad=0.
-	  j1=0.
-	  j2=0.
-	  j3=0.
+      rnflxmoytp_can = 0.
+      shflxmoytp_can = 0.
+      latflxmoytp_can = 0.
+      co2flxmoytp_can = 0.
+      tsurf=0
+      ustar=0.
+      wstar=0.
+      wstarm=0.
+      thetastar=0.
+      thetavstar=0.
+      zLobuk=0.
+      qvstar=0.
+      polstar=0.
+      max_ptgrad=0.
+      max_qvgrad=0.
+      max_polgrad=0.
+      ptgrad=0.
+      j1=0.
+      j2=0.
+      j3=0.
 
 !-----------------------------------------------------------------------
 !  3.3 Noms des fichiers ARPS
 !-----------------------------------------------------------------------
 
-  CALL get_input_file_names(hinfmt,grdbasfn,hisfile,nb_fil,&
-                            hdmpinopt,hdmpfheader,hdmpftrailer,&
-                            tintv_dmpin,tbgn_dmpin,tend_dmpin,&
-							nhisfile_max)
+      CALL get_input_file_names(hinfmt,grdbasfn,hisfile,nb_fil,&
+                                hdmpinopt,hdmpfheader,hdmpftrailer,&
+                                tintv_dmpin,tbgn_dmpin,tend_dmpin,&
+                                                            nhisfile_max)
 
 !-----------------------------------------------------------------------
 !  3.4 Mise a zero des sommes
 !-----------------------------------------------------------------------
 
-	uscal = 0.0
-	vscal = 0.0
-	wscal = 0.0
-	V_total = 0.0
-	usflx = 0.0
-	vsflx = 0.0
-	ptsflx = 0.0
-	polsflx  = 0.0
-	qvsflx  = 0.0
-	pol  = 0.0
-	pol_source  = 0.0
-	pol_sed  = 0.0
-	pol_imp  = 0.0
-	pol_surf  = 0.0
+      uscal = 0.0
+      vscal = 0.0
+      wscal = 0.0
+      V_total = 0.0
+      usflx = 0.0
+      vsflx = 0.0
+      ptsflx = 0.0
+      polsflx  = 0.0
+      qvsflx  = 0.0
+      pol  = 0.0
+      pol_source  = 0.0
+      pol_sed  = 0.0
+      pol_imp  = 0.0
+      pol_surf  = 0.0
 
-IF (AUTOCORREL.EQ.1) THEN
-    Ruu2d		= 0.0
-    Rww2d		= 0.0
-    ufull       = 0.0
-    wfull       = 0.0
-    umoyt       = 0.0
-    wmoyt       = 0.0
-    uprime2       = 0.0
-    wprime2       = 0.0
+      IF (AUTOCORREL.EQ.1) THEN
+        Ruu2d           = 0.0
+        Rww2d           = 0.0
+        ufull       = 0.0
+        wfull       = 0.0
+        umoyt       = 0.0
+        wmoyt       = 0.0
+        uprime2       = 0.0
+        wprime2       = 0.0
 
-ENDIF
+      ENDIF
 
- IF (ANIMATION.EQ.1) THEN
+      IF (ANIMATION.EQ.1) THEN
 
-    OPEN ( 77, FILE = 'animation_u.plt',&
+        OPEN ( 77, FILE = 'animation_u.plt',&
 
-          FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
-    
-    WRITE (77,*)'TITLE = "Animation"'
+              FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
-    WRITE (77,'(a)')'VARIABLES="X/H","Z/H","U", "V", "W"'
+        WRITE (77,*)'TITLE = "Animation"'
 
-    OPEN ( 82, FILE = 'animation_plan.plt',&
+        WRITE (77,'(a)')'VARIABLES="X/H","Z/H","U", "V", "W"'
 
-          FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN ( 82, FILE = 'animation_plan.plt',&
 
-    WRITE (82,*)'TITLE = "Animation"'
+              FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
-    WRITE (82,'(a)')'VARIABLES="X/H","Y/H","U" "V" "W" "Ts"'
+        WRITE (82,*)'TITLE = "Animation"'
 
-    OPEN ( 83, FILE = 'animation_plan_y.plt',&
+        WRITE (82,'(a)')'VARIABLES="X/H","Y/H","U" "V" "W" "Ts"'
 
-          FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN ( 83, FILE = 'animation_plan_y.plt',&
 
-    WRITE (83,*)'TITLE = "Animation"'
+              FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
-    WRITE (83,'(a)')'VARIABLES="X/H","Z/H","u" "v" "w"'
+        WRITE (83,*)'TITLE = "Animation"'
 
-    OPEN ( 84, FILE = 'animation_plan_yz.plt',&
+        WRITE (83,'(a)')'VARIABLES="X/H","Z/H","u" "v" "w"'
 
-          FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        OPEN ( 84, FILE = 'animation_plan_yz.plt',&
 
-    WRITE (84,*)'TITLE = "Animation"'
+              FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
 
-    WRITE (84,'(a)')'VARIABLES="Y/H","Z/H","u" "v" "w"'
+        WRITE (84,*)'TITLE = "Animation"'
 
- ENDIF
-! 	Pour chaque fichier lu, on somme point par point (pour moyenne
+        WRITE (84,'(a)')'VARIABLES="Y/H","Z/H","u" "v" "w"'
 
-!	temporelle)
+      ENDIF
+!       Pour chaque fichier lu, on somme point par point (pour moyenne
 
-      allocate ( ventmoytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( vent2moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( umoytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( vmoytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( wmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( u2moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( v2moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( w2moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( p2moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( pt2moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( qv2moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( pol2moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( wpmoytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( u3moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( v3moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( w3moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( pt3moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( qv3moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( pol3moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( u4moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( v4moytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( w4moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( pt4moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( qv4moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( pol4moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( uvmoytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( uwmoytp(nz,nb_fil),stat=istatus)		! 
-      allocate ( vwmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( wptmoytp(nz,nb_fil),stat=istatus)		!       
-      allocate ( wqvmoytp(nz,nb_fil),stat=istatus)		!       
-      allocate ( wpolmoytp(nz,nb_fil),stat=istatus)		!       
-      allocate ( tkemoytp(nz,nb_fil),stat=istatus)		!      
+!       temporelle)
+
+      allocate ( ventmoytp(nz,nb_fil),stat=istatus)             !
+      allocate ( vent2moytp(nz,nb_fil),stat=istatus)            !
+      allocate ( umoytp(nz,nb_fil),stat=istatus)                !
+      allocate ( vmoytp(nz,nb_fil),stat=istatus)                !
+      allocate ( wmoytp(nz,nb_fil),stat=istatus)                !
+      allocate ( u2moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( v2moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( w2moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( p2moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( pt2moytp(nz,nb_fil),stat=istatus)              !
+      allocate ( qv2moytp(nz,nb_fil),stat=istatus)              !
+      allocate ( pol2moytp(nz,nb_fil),stat=istatus)             !
+      allocate ( wpmoytp(nz,nb_fil),stat=istatus)               !
+      allocate ( u3moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( v3moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( w3moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( pt3moytp(nz,nb_fil),stat=istatus)              !
+      allocate ( qv3moytp(nz,nb_fil),stat=istatus)              !
+      allocate ( pol3moytp(nz,nb_fil),stat=istatus)             !
+      allocate ( u4moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( v4moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( w4moytp(nz,nb_fil),stat=istatus)               !
+      allocate ( pt4moytp(nz,nb_fil),stat=istatus)              !
+      allocate ( qv4moytp(nz,nb_fil),stat=istatus)              !
+      allocate ( pol4moytp(nz,nb_fil),stat=istatus)             !
+      allocate ( uvmoytp(nz,nb_fil),stat=istatus)               !
+      allocate ( uwmoytp(nz,nb_fil),stat=istatus)               !
+      allocate ( vwmoytp(nz,nb_fil),stat=istatus)               !
+      allocate ( wptmoytp(nz,nb_fil),stat=istatus)              !
+      allocate ( wqvmoytp(nz,nb_fil),stat=istatus)              !
+      allocate ( wpolmoytp(nz,nb_fil),stat=istatus)             !
+      allocate ( tkemoytp(nz,nb_fil),stat=istatus)              !
       allocate ( ptmoytp(nz,nb_fil),stat=istatus)
       allocate ( pmoytp(nz,nb_fil),stat=istatus)
-      allocate ( qvmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( polmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( uwsousmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( vwsousmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( wptsousmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( wqvsousmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( wpolsousmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( rnflxmoytp(nz,nb_fil,5),stat=istatus)		! Ajout d’une troisième dimension, avec trois indices : 
-      allocate ( shflxmoytp(nz,nb_fil,5),stat=istatus)		! 1 c’est la moyenne inchangée sur tout le domaine 
-      allocate ( latflxmoytp(nz,nb_fil,5),stat=istatus)		! 2 c’est la moyenne uniquement à x = txtraces(Nxtraces) (forêt)
-      allocate ( co2flxmoytp(nz,nb_fil,5),stat=istatus)		! 3 c’est la moyenne uniquement à x = txtraces(1) (maïs)
-      allocate ( TsCmoytp(nz,nb_fil,5),stat=istatus)		! 4 et 5 c’est pour les mêmes points en x, mais non moyennés sur y  
-      allocate ( TsCsunmoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( TsCshademoytp(nz,nb_fil),stat=istatus)		!
-      allocate ( tsoilmoytp(nzsoil,nb_fil),stat=istatus)		!
-      allocate ( qsoilmoytp(nzsoil,nb_fil),stat=istatus)		!
-      allocate ( rnflx2moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( shflx2moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( latflx2moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( co2flx2moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( TsC2moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( TsCsun2moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( TsCshade2moytp(nz,nb_fil),stat=istatus)		!
-      allocate ( tsoil2moytp(nzsoil,nb_fil),stat=istatus)		!
-      allocate ( qsoil2moytp(nzsoil,nb_fil),stat=istatus)		!
+      allocate ( qvmoytp(nz,nb_fil),stat=istatus)               !
+      allocate ( polmoytp(nz,nb_fil),stat=istatus)              !
+      allocate ( uwsousmoytp(nz,nb_fil),stat=istatus)           !
+      allocate ( vwsousmoytp(nz,nb_fil),stat=istatus)           !
+      allocate ( wptsousmoytp(nz,nb_fil),stat=istatus)          !
+      allocate ( wqvsousmoytp(nz,nb_fil),stat=istatus)          !
+      allocate ( wpolsousmoytp(nz,nb_fil),stat=istatus)         !
+      allocate ( rnflxmoytp(nz,nb_fil,5),stat=istatus)          ! Ajout d’une troisième dimension, avec trois indices :
+      allocate ( shflxmoytp(nz,nb_fil,5),stat=istatus)          ! 1 c’est la moyenne inchangée sur tout le domaine
+      allocate ( latflxmoytp(nz,nb_fil,5),stat=istatus)         ! 2 c’est la moyenne uniquement à x = txtraces(Nxtraces) (forêt)
+      allocate ( co2flxmoytp(nz,nb_fil,5),stat=istatus)         ! 3 c’est la moyenne uniquement à x = txtraces(1) (maïs)
+      allocate ( TsCmoytp(nz,nb_fil,5),stat=istatus)            ! 4 et 5 c’est pour les mêmes points en x, mais non moyennés sur y
+      allocate ( TsCsunmoytp(nz,nb_fil),stat=istatus)           !
+      allocate ( TsCshademoytp(nz,nb_fil),stat=istatus)         !
+      allocate ( tsoilmoytp(nzsoil,nb_fil),stat=istatus)                !
+      allocate ( qsoilmoytp(nzsoil,nb_fil),stat=istatus)                !
+      allocate ( rnflx2moytp(nz,nb_fil),stat=istatus)           !
+      allocate ( shflx2moytp(nz,nb_fil),stat=istatus)           !
+      allocate ( latflx2moytp(nz,nb_fil),stat=istatus)          !
+      allocate ( co2flx2moytp(nz,nb_fil),stat=istatus)          !
+      allocate ( TsC2moytp(nz,nb_fil),stat=istatus)             !
+      allocate ( TsCsun2moytp(nz,nb_fil),stat=istatus)          !
+      allocate ( TsCshade2moytp(nz,nb_fil),stat=istatus)                !
+      allocate ( tsoil2moytp(nzsoil,nb_fil),stat=istatus)               !
+      allocate ( qsoil2moytp(nzsoil,nb_fil),stat=istatus)               !
 
       allocate (shflx_vent_moytp(nz,nb_fil),shflx_w_moytp(nz,nb_fil),shflx_pt_moytp(nz,nb_fil),shflx_qv_moytp(nz,nb_fil),shflx_pol_moytp(nz,nb_fil),&
-	            shflx_TsC_moytp(nz,nb_fil),shflx_tsoil_moytp(nz,nb_fil),shflx_qsoil_moytp(nz,nb_fil))
+                    shflx_TsC_moytp(nz,nb_fil),shflx_tsoil_moytp(nz,nb_fil),shflx_qsoil_moytp(nz,nb_fil))
 
       allocate (latflx_vent_moytp(nz,nb_fil),latflx_w_moytp(nz,nb_fil),latflx_pt_moytp(nz,nb_fil),latflx_qv_moytp(nz,nb_fil),latflx_pol_moytp(nz,nb_fil),&
-	            latflx_TsC_moytp(nz,nb_fil),latflx_tsoil_moytp(nz,nb_fil),latflx_qsoil_moytp(nz,nb_fil))
+                    latflx_TsC_moytp(nz,nb_fil),latflx_tsoil_moytp(nz,nb_fil),latflx_qsoil_moytp(nz,nb_fil))
 
       allocate (co2flx_vent_moytp(nz,nb_fil),co2flx_w_moytp(nz,nb_fil),co2flx_pt_moytp(nz,nb_fil),co2flx_qv_moytp(nz,nb_fil),co2flx_pol_moytp(nz,nb_fil),&
-	            co2flx_TsC_moytp(nz,nb_fil),co2flx_tsoil_moytp(nz,nb_fil),co2flx_qsoil_moytp(nz,nb_fil))
+                    co2flx_TsC_moytp(nz,nb_fil),co2flx_tsoil_moytp(nz,nb_fil),co2flx_qsoil_moytp(nz,nb_fil))
 
       allocate (TsC_vent_moytp(nz,nb_fil),TsC_w_moytp(nz,nb_fil),TsC_pt_moytp(nz,nb_fil),TsC_qv_moytp(nz,nb_fil),TsC_pol_moytp(nz,nb_fil),&
-	            TsC_TsC_moytp(nz,nb_fil),TsC_tsoil_moytp(nz,nb_fil),TsC_qsoil_moytp(nz,nb_fil))
-      
+                    TsC_TsC_moytp(nz,nb_fil),TsC_tsoil_moytp(nz,nb_fil),TsC_qsoil_moytp(nz,nb_fil))
+
       allocate(rnflxmoytp_can(nb_fil,5),shflxmoytp_can(nb_fil,5),latflxmoytp_can(nb_fil,5),co2flxmoytp_can(nb_fil,5),tsurf(nb_fil,5),pbldpth_moytp(nb_fil))
       !cf definition de rnflxmoytp plus haut
-      
+
       allocate (uwI(nx,nz,nb_fil),uwII(nx,nz,nb_fil),uwIII(nx,nz,nb_fil),uwIV(nx,nz,nb_fil),uwInb(nx,nz,nb_fil),uwIInb(nx,nz,nb_fil),uwIIInb(nx,nz,nb_fil),uwIVnb(nx,nz,nb_fil),&
                uwIm(nx,nz,nb_fil),uwIIm(nx,nz,nb_fil),uwIIIm(nx,nz,nb_fil),uwIVm(nx,nz,nb_fil),uwInbm(nx,nz,nb_fil),uwIInbm(nx,nz,nb_fil),uwIIInbm(nx,nz,nb_fil),uwIVnbm(nx,nz,nb_fil),&
                wtI(nx,nz,nb_fil),wtII(nx,nz,nb_fil),wtIII(nx,nz,nb_fil),wtIV(nx,nz,nb_fil),wtInb(nx,nz,nb_fil),wtIInb(nx,nz,nb_fil),wtIIInb(nx,nz,nb_fil),wtIVnb(nx,nz,nb_fil),&
@@ -985,112 +985,112 @@ ENDIF
                wcI(nx,nz,nb_fil),wcII(nx,nz,nb_fil),wcIII(nx,nz,nb_fil),wcIV(nx,nz,nb_fil),wcInb(nx,nz,nb_fil),wcIInb(nx,nz,nb_fil),wcIIInb(nx,nz,nb_fil),wcIVnb(nx,nz,nb_fil),&
                wcIm(nx,nz,nb_fil),wcIIm(nx,nz,nb_fil),wcIIIm(nx,nz,nb_fil),wcIVm(nx,nz,nb_fil),wcInbm(nx,nz,nb_fil),wcIInbm(nx,nz,nb_fil),wcIIInbm(nx,nz,nb_fil),wcIVnbm(nx,nz,nb_fil))
 
-      ventmoytp = 0.		! 
-      vent2moytp = 0.		! 
-      umoytp = 0.		! 
-      vmoytp = 0.		! 
-      wmoytp = 0.		!
-      u2moytp = 0.		! 
-      v2moytp = 0.		! 
-      w2moytp = 0.		!
-      p2moytp = 0.		! 
-      pt2moytp = 0.		! 
-      qv2moytp = 0.		! 
-      pol2moytp = 0.		! 
-      wpmoytp = 0.		! 
-      u3moytp = 0.		! 
-      v3moytp = 0.		! 
-      w3moytp = 0.		!
-      pt3moytp = 0.		!
-      qv3moytp = 0.		!
-      pol3moytp = 0.		!
-      u4moytp = 0.		! 
-      v4moytp = 0.		! 
-      w4moytp = 0.		!
-      pt4moytp = 0.		!
-      qv4moytp = 0.		!
-      pol4moytp = 0.		!
-      uvmoytp = 0.		! 
-      uwmoytp = 0.		! 
-      vwmoytp = 0.		!
-      wptmoytp = 0.		!       
-      wqvmoytp = 0.		!       
-      wpolmoytp = 0.		!       
-      tkemoytp = 0.		!      
+      ventmoytp = 0.            !
+      vent2moytp = 0.           !
+      umoytp = 0.               !
+      vmoytp = 0.               !
+      wmoytp = 0.               !
+      u2moytp = 0.              !
+      v2moytp = 0.              !
+      w2moytp = 0.              !
+      p2moytp = 0.              !
+      pt2moytp = 0.             !
+      qv2moytp = 0.             !
+      pol2moytp = 0.            !
+      wpmoytp = 0.              !
+      u3moytp = 0.              !
+      v3moytp = 0.              !
+      w3moytp = 0.              !
+      pt3moytp = 0.             !
+      qv3moytp = 0.             !
+      pol3moytp = 0.            !
+      u4moytp = 0.              !
+      v4moytp = 0.              !
+      w4moytp = 0.              !
+      pt4moytp = 0.             !
+      qv4moytp = 0.             !
+      pol4moytp = 0.            !
+      uvmoytp = 0.              !
+      uwmoytp = 0.              !
+      vwmoytp = 0.              !
+      wptmoytp = 0.             !
+      wqvmoytp = 0.             !
+      wpolmoytp = 0.            !
+      tkemoytp = 0.             !
       ptmoytp = 0.
       pmoytp = 0.
-      qvmoytp = 0.		!
-      polmoytp = 0.		!
-      uwsousmoytp = 0.		!
-      vwsousmoytp = 0.		!
-      wptsousmoytp = 0.		!
-      wqvsousmoytp = 0.		!
-      wpolsousmoytp = 0.		!
-      rnflxmoytp = 0.		!
-      shflxmoytp = 0.		!
-      latflxmoytp = 0.		!
-      co2flxmoytp = 0.		!
-      TsCmoytp = 0.		!
-      TsCsunmoytp = 0.		!
-      TsCshademoytp = 0.		!
-      tsoilmoytp = 0.		!
-      qsoilmoytp = 0.		!
-      shflx2moytp = 0.		!
-      latflx2moytp = 0.		!
-      co2flx2moytp = 0.		!
-      TsC2moytp = 0.		!
-      TsCsun2moytp = 0.		!
-      TsCshade2moytp = 0.		!
-      tsoil2moytp = 0.		!
-      qsoil2moytp = 0.		!
+      qvmoytp = 0.              !
+      polmoytp = 0.             !
+      uwsousmoytp = 0.          !
+      vwsousmoytp = 0.          !
+      wptsousmoytp = 0.         !
+      wqvsousmoytp = 0.         !
+      wpolsousmoytp = 0.                !
+      rnflxmoytp = 0.           !
+      shflxmoytp = 0.           !
+      latflxmoytp = 0.          !
+      co2flxmoytp = 0.          !
+      TsCmoytp = 0.             !
+      TsCsunmoytp = 0.          !
+      TsCshademoytp = 0.                !
+      tsoilmoytp = 0.           !
+      qsoilmoytp = 0.           !
+      shflx2moytp = 0.          !
+      latflx2moytp = 0.         !
+      co2flx2moytp = 0.         !
+      TsC2moytp = 0.            !
+      TsCsun2moytp = 0.         !
+      TsCshade2moytp = 0.               !
+      tsoil2moytp = 0.          !
+      qsoil2moytp = 0.          !
 
-	  shflx_vent_moytp=0.
-	  shflx_w_moytp=0.
-	  shflx_pt_moytp=0.
-	  shflx_qv_moytp=0.
-	  shflx_pol_moytp=0.
-	  shflx_TsC_moytp=0.
-	  shflx_tsoil_moytp=0.
-	  shflx_qsoil_moytp=0.
-	  
-	  latflx_vent_moytp=0.
-	  latflx_w_moytp=0.
-	  latflx_pt_moytp=0.
-	  latflx_qv_moytp=0.
-	  latflx_pol_moytp=0.
-	  latflx_TsC_moytp=0.
-	  latflx_tsoil_moytp=0.
-	  latflx_qsoil_moytp=0.
-	  
-	  co2flx_vent_moytp=0.
-	  co2flx_w_moytp=0.
-	  co2flx_pt_moytp=0.
-	  co2flx_qv_moytp=0.
-	  co2flx_pol_moytp=0.
-	  co2flx_TsC_moytp=0.
-	  co2flx_tsoil_moytp=0.
-	  co2flx_qsoil_moytp=0.
-	  
-	  TsC_vent_moytp=0.
-	  TsC_w_moytp=0.
-	  TsC_pt_moytp=0.
-	  TsC_qv_moytp=0.
-	  TsC_pol_moytp=0.
-	  TsC_TsC_moytp=0.
-	  TsC_tsoil_moytp=0.
-	  TsC_qsoil_moytp=0.
+      shflx_vent_moytp=0.
+      shflx_w_moytp=0.
+      shflx_pt_moytp=0.
+      shflx_qv_moytp=0.
+      shflx_pol_moytp=0.
+      shflx_TsC_moytp=0.
+      shflx_tsoil_moytp=0.
+      shflx_qsoil_moytp=0.
 
-     rnflxmoytp_can=0.
-     shflxmoytp_can=0.
-     latflxmoytp_can=0.
-     co2flxmoytp_can=0.
-     tsurf=0
-     pbldpth_moytp=0.
+      latflx_vent_moytp=0.
+      latflx_w_moytp=0.
+      latflx_pt_moytp=0.
+      latflx_qv_moytp=0.
+      latflx_pol_moytp=0.
+      latflx_TsC_moytp=0.
+      latflx_tsoil_moytp=0.
+      latflx_qsoil_moytp=0.
+
+      co2flx_vent_moytp=0.
+      co2flx_w_moytp=0.
+      co2flx_pt_moytp=0.
+      co2flx_qv_moytp=0.
+      co2flx_pol_moytp=0.
+      co2flx_TsC_moytp=0.
+      co2flx_tsoil_moytp=0.
+      co2flx_qsoil_moytp=0.
+
+      TsC_vent_moytp=0.
+      TsC_w_moytp=0.
+      TsC_pt_moytp=0.
+      TsC_qv_moytp=0.
+      TsC_pol_moytp=0.
+      TsC_TsC_moytp=0.
+      TsC_tsoil_moytp=0.
+      TsC_qsoil_moytp=0.
+
+      rnflxmoytp_can=0.
+      shflxmoytp_can=0.
+      latflxmoytp_can=0.
+      co2flxmoytp_can=0.
+      tsurf=0
+      pbldpth_moytp=0.
 
       x=0.
-	  y=0.
-	  z=0.
-	  zp=0.
+      y=0.
+      z=0.
+      zp=0.
       zpsoil=0.
       ubar=0.
       vbar=0.
@@ -1101,9 +1101,9 @@ ENDIF
       qvbar=0.
       polbar=0.
 
-	  JtAir=0.
-	  JqAir=0.
-      
+      JtAir=0.
+      JqAir=0.
+
       uwI=0.
       uwII=0.
       uwIII=0.
@@ -1176,29 +1176,29 @@ ENDIF
 !  3.5 Fichiers MuSICA : noms, ouverture de input_musica*.dat
 !-----------------------------------------------------------------------
 
-  CALL get_input_file_names_musica(hinfmt,grdbasfn,hisfile_musica,nb_fil,&
-                            hdmpinopt,hdmpfheader,hdmpftrailer,&
-                            tintv_dmpin,tbgn_dmpin,tend_dmpin,&
-							nhisfile_max)
+      CALL get_input_file_names_musica(hinfmt,grdbasfn,hisfile_musica,nb_fil,&
+                                hdmpinopt,hdmpfheader,hdmpftrailer,&
+                                tintv_dmpin,tbgn_dmpin,tend_dmpin,&
+                                                            nhisfile_max)
 
-	ALLOCATE ( zpscal( nx,ny,nz))
+      ALLOCATE ( zpscal( nx,ny,nz))
 
-	IF (MUSICA.EQ.1) THEN
+      IF (MUSICA.EQ.1) THEN
 
-       OPEN ( 33, FILE = 'input_musica.dat',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
-    ![CARO] ajout de variables pour musica
-       WRITE (33,'(a)')'YEAR,JDAY,TIME,WIND,WIND-DIR,PRECIP,TAIR,QAIR,PRESS,SWDOWN,LWDOWN,CO2AIR,DELTA_13CO2_AIR,DELTA_CO18_AIR, DELTA_O18_AIR_VAP,DELTA_O18_RAINFALL,DELTA_DEUT_AIR_VAP, DELTA_DEUT_RAINFALL, WTDEPTH, USTAR, HSENS, ELAT, RNET, GSOIL, FCO2, SWC'
-       WRITE (33,'(a)')',1-366,0-24,m/s,deg,mm/dt,C,g/kg,hPa,W/m2,W/m2,ppmv,W/m2,umol/m2/s,kg/m2,W/m2,umol/m2/s,kg/m2,m,m/s,W/m2,W/m2,W/m2,W/m2,umol/m2/s,kg/m2'
+        OPEN ( 33, FILE = 'input_musica.dat',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        ![CARO] ajout de variables pour musica
+        WRITE (33,'(a)')'YEAR,JDAY,TIME,WIND,WIND-DIR,PRECIP,TAIR,QAIR,PRESS,SWDOWN,LWDOWN,CO2AIR,DELTA_13CO2_AIR,DELTA_CO18_AIR, DELTA_O18_AIR_VAP,DELTA_O18_RAINFALL,DELTA_DEUT_AIR_VAP, DELTA_DEUT_RAINFALL, WTDEPTH, USTAR, HSENS, ELAT, RNET, GSOIL, FCO2, SWC'
+        WRITE (33,'(a)')',1-366,0-24,m/s,deg,mm/dt,C,g/kg,hPa,W/m2,W/m2,ppmv,W/m2,umol/m2/s,kg/m2,W/m2,umol/m2/s,kg/m2,m,m/s,W/m2,W/m2,W/m2,W/m2,umol/m2/s,kg/m2'
 
-       OPEN ( 34, FILE = 'input_musica_sol.dat',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
-    
-       WRITE (34,*)'YEAR,JDAY,TIME,Tsoil,Qsoil'
-       WRITE (34,*)',1-366,0-24,K,m3/m3'
-       
-       ALLOCATE(vent_musica(nb_fil),dirvent_musica(nb_fil),pression_musica(nb_fil),temp_musica(nb_fil),qv_musica(nb_fil),&
-                 co2_musica(nb_fil),radsw_musica(nb_fil),radlwin_musica(nb_fil))
-       ALLOCATE(tsoil_musica(nzsoil,nb_fil),qsoil_musica(nzsoil,nb_fil))
-       vent_musica=0.
+        OPEN ( 34, FILE = 'input_musica_sol.dat',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+
+        WRITE (34,*)'YEAR,JDAY,TIME,Tsoil,Qsoil'
+        WRITE (34,*)',1-366,0-24,K,m3/m3'
+
+        ALLOCATE(vent_musica(nb_fil),dirvent_musica(nb_fil),pression_musica(nb_fil),temp_musica(nb_fil),qv_musica(nb_fil),&
+                  co2_musica(nb_fil),radsw_musica(nb_fil),radlwin_musica(nb_fil))
+        ALLOCATE(tsoil_musica(nzsoil,nb_fil),qsoil_musica(nzsoil,nb_fil))
+        vent_musica=0.
         dirvent_musica=0.
         pression_musica=0.
         temp_musica=0.
@@ -1209,299 +1209,299 @@ ENDIF
         tsoil_musica=0.
         qsoil_musica=0.
 
-    ENDIF
+      ENDIF
 
 !-----------------------------------------------------------------------
 !  3.6 Spectres et ondelettes : allocations
 !-----------------------------------------------------------------------
 
-    IF (SPECTRE.EQ.1) THEN
-	nx2=(nx)/2;
-	ny2=(ny)/2;
-	ALLOCATE(krad(MMM,nz,nb_fil),spectre_rad_uu(MMM,nz,nb_fil),spectre_rad_vv(MMM,nz,nb_fil),spectre_rad_ww(MMM,nz,nb_fil),&
-		spectre_rad_tt(MMM,nz,nb_fil),spectre_rad_qq(MMM,nz,nb_fil),spectre_rad_cc(MMM,nz,nb_fil),&
-		spectre_rad_uw(MMM,nz,nb_fil),spectre_rad_wt(MMM,nz,nb_fil),spectre_rad_wq(MMM,nz,nb_fil),spectre_rad_wc(MMM,nz,nb_fil))
-	ALLOCATE(kmoy(nx2,nz,nb_fil),spectre_moy_uu(nx2,nz,nb_fil),spectre_moy_vv(nx2,nz,nb_fil),spectre_moy_ww(nx2,nz,nb_fil),&
-		spectre_moy_tt(nx2,nz,nb_fil),spectre_moy_qq(nx2,nz,nb_fil),spectre_moy_cc(nx2,nz,nb_fil),&
-		spectre_moy_uw(nx2,nz,nb_fil),spectre_moy_wt(nx2,nz,nb_fil),spectre_moy_wq(nx2,nz,nb_fil),spectre_moy_wc(nx2,nz,nb_fil))
-    ENDIF
+      IF (SPECTRE.EQ.1) THEN
+        nx2=(nx)/2;
+        ny2=(ny)/2;
+        ALLOCATE(krad(MMM,nz,nb_fil),spectre_rad_uu(MMM,nz,nb_fil),spectre_rad_vv(MMM,nz,nb_fil),spectre_rad_ww(MMM,nz,nb_fil),&
+                spectre_rad_tt(MMM,nz,nb_fil),spectre_rad_qq(MMM,nz,nb_fil),spectre_rad_cc(MMM,nz,nb_fil),&
+                spectre_rad_uw(MMM,nz,nb_fil),spectre_rad_wt(MMM,nz,nb_fil),spectre_rad_wq(MMM,nz,nb_fil),spectre_rad_wc(MMM,nz,nb_fil))
+        ALLOCATE(kmoy(nx2,nz,nb_fil),spectre_moy_uu(nx2,nz,nb_fil),spectre_moy_vv(nx2,nz,nb_fil),spectre_moy_ww(nx2,nz,nb_fil),&
+                spectre_moy_tt(nx2,nz,nb_fil),spectre_moy_qq(nx2,nz,nb_fil),spectre_moy_cc(nx2,nz,nb_fil),&
+                spectre_moy_uw(nx2,nz,nb_fil),spectre_moy_wt(nx2,nz,nb_fil),spectre_moy_wq(nx2,nz,nb_fil),spectre_moy_wc(nx2,nz,nb_fil))
+      ENDIF
 
-    IF (WAVELET.EQ.1) THEN
+      IF (WAVELET.EQ.1) THEN
         dx = x(2)-x(1)
-	nx_tree=max(1,int(Hcanopee/dx))
+        nx_tree=max(1,int(Hcanopee/dx))
 
         Pow2_sonic=int(log(nx*1.)/log(2.))
-            
+
         Nscale=Pow2_sonic*nv
-            
+
         N0h_new=int(2**Pow2_sonic/1.)
         N1h_new=int(2**Pow2_sonic/(nx_tree))
 
-	block_0h=1
-	block_1h=nx_tree
-        
+        block_0h=1
+        block_1h=nx_tree
+
         ALLOCATE(log2_scale(Nscale,nz,nb_fil))
         ALLOCATE(log2_periode(Nscale,nz,nb_fil))
         ALLOCATE(COI_0h(N0h_new,nz,nb_fil),COI_1h(N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_uu(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_uu(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_uu(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_uu(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_vv(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_vv(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_vv(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_vv(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_ww(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_ww(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_ww(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_ww(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_tt(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_tt(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_tt(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_tt(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_qq(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_qq(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_qq(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_qq(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_cc(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_cc(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_cc(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_cc(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_uw(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_uw(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_uw(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_uw(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_wt(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_wt(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_wt(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_wt(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_wq(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_wq(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_wq(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_wq(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_0h_wc(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(spectre_wavelet_1h_wc(Nscale,N1h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_0h_wc(Nscale,N0h_new,nz,nb_fil))
-	ALLOCATE(fspectre_wavelet_1h_wc(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_uu(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_uu(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_uu(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_uu(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_vv(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_vv(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_vv(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_vv(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_ww(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_ww(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_ww(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_ww(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_tt(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_tt(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_tt(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_tt(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_qq(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_qq(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_qq(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_qq(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_cc(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_cc(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_cc(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_cc(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_uw(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_uw(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_uw(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_uw(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_wt(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_wt(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_wt(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_wt(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_wq(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_wq(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_wq(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_wq(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_0h_wc(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(spectre_wavelet_1h_wc(Nscale,N1h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_0h_wc(Nscale,N0h_new,nz,nb_fil))
+        ALLOCATE(fspectre_wavelet_1h_wc(Nscale,N1h_new,nz,nb_fil))
 
-    ENDIF
+      ENDIF
 
 !-----------------------------------------------------------------------
 !  3.7 HETEROGENY : ouverture des fichiers de coupes (coupes_xz, coupes_xy_*)
 !-----------------------------------------------------------------------
 
-  IF (HETEROGENY.EQ.1) THEN
-  
-  OPEN(96, FILE = "coupes_xz.plt", FORM = "formatted", STATUS = "unknown", IOSTAT = istat)
-  WRITE(96,*)' TITLE="Coupes x-z à y = 80"'
-  WRITE(96,'(a)')'VARIABLES= "x" "z" "u" "v" "uvect" "vvect" &
-                  "w" "p" "pt" "qv" "pol" &
-                  "TKE" "winddir" &
-                  "uw" "wpt" "wqv" "wpol"'
-  
-  OPEN(97, FILE = 'coupes_xy_0.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
-  WRITE(97,*)' TITLE="Coupes x-y à 392m au-dessus du sol"'
-  WRITE(97,'(a)')'VARIABLES= "x" "y" "u" "v" "uvect" "vvect" &
+      IF (HETEROGENY.EQ.1) THEN
+
+        OPEN(96, FILE = "coupes_xz.plt", FORM = "formatted", STATUS = "unknown", IOSTAT = istat)
+        WRITE(96,*)' TITLE="Coupes x-z à y = 80"'
+        WRITE(96,'(a)')'VARIABLES= "x" "z" "u" "v" "uvect" "vvect" &
                   "w" "p" "pt" "qv" "pol" &
                   "TKE" "winddir" &
                   "uw" "wpt" "wqv" "wpol"'
 
-  OPEN(95, FILE = 'coupes_xy_1_fluxes.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
-  WRITE(95,*)' TITLE="Coupes x-y à 31.5m au-dessus du sol"'
-  WRITE(95,'(a)')'VARIABLES= "x" "y"&
+        OPEN(97, FILE = 'coupes_xy_0.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        WRITE(97,*)' TITLE="Coupes x-y à 392m au-dessus du sol"'
+        WRITE(97,'(a)')'VARIABLES= "x" "y" "u" "v" "uvect" "vvect" &
+                  "w" "p" "pt" "qv" "pol" &
+                  "TKE" "winddir" &
+                  "uw" "wpt" "wqv" "wpol"'
+
+        OPEN(95, FILE = 'coupes_xy_1_fluxes.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        WRITE(95,*)' TITLE="Coupes x-y à 31.5m au-dessus du sol"'
+        WRITE(95,'(a)')'VARIABLES= "x" "y"&
                   "Hflxmus" "LEflxmus" "Rnflxmus"'
-  
-  OPEN(94, FILE = 'coupes_xy_1.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
-  WRITE(94,*)' TITLE="Coupes x-y à 34.5m au-dessus du sol"'
-  WRITE(94,'(a)')'VARIABLES= "x" "y"&
-                  "u" "v" "uvect" "vvect"&
-                  "w" "p" "pt" "qv" "pol" &
-                  "TKE" "winddir" &
-                  "uw" "wpt" "wqv" "wpol"'
-  
-  OPEN(98, FILE = 'coupes_xy_3.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
-  WRITE(98,*)' TITLE="Coupes x-y à 10.5m au-dessus du sol"'
-  WRITE(98,'(a)')'VARIABLES= "x" "y"&
+
+        OPEN(94, FILE = 'coupes_xy_1.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        WRITE(94,*)' TITLE="Coupes x-y à 34.5m au-dessus du sol"'
+        WRITE(94,'(a)')'VARIABLES= "x" "y"&
                   "u" "v" "uvect" "vvect"&
                   "w" "p" "pt" "qv" "pol" &
                   "TKE" "winddir" &
                   "uw" "wpt" "wqv" "wpol"'
 
-  OPEN(99, FILE = 'coupes_xy_2.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
-  WRITE(99,*)' TITLE="Coupes x-y à 122m au-dessus du sol"'
-  WRITE(99,'(a)')'VARIABLES= "x" "y" "u" "v" "uvect" "vvect"&
+        OPEN(98, FILE = 'coupes_xy_3.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        WRITE(98,*)' TITLE="Coupes x-y à 10.5m au-dessus du sol"'
+        WRITE(98,'(a)')'VARIABLES= "x" "y"&
+                  "u" "v" "uvect" "vvect"&
                   "w" "p" "pt" "qv" "pol" &
                   "TKE" "winddir" &
                   "uw" "wpt" "wqv" "wpol"'
- ENDIF
+
+        OPEN(99, FILE = 'coupes_xy_2.plt',FORM = 'formatted', STATUS = 'unknown', IOSTAT = istat)
+        WRITE(99,*)' TITLE="Coupes x-y à 122m au-dessus du sol"'
+        WRITE(99,'(a)')'VARIABLES= "x" "y" "u" "v" "uvect" "vvect"&
+                  "w" "p" "pt" "qv" "pol" &
+                  "TKE" "winddir" &
+                  "uw" "wpt" "wqv" "wpol"'
+      ENDIF
 
 !=======================================================================
 !  4. BOUCLE SUR LES FICHIERS (l = 1..nb_fil)
 !=======================================================================
 
-	  DO l=1,nb_fil
+      DO l=1,nb_fil
 
 !-----------------------------------------------------------------------
 !  4.1 Lecture du fichier ARPS l
 !-----------------------------------------------------------------------
 
-      uprt=0.
-      vprt=0.
-      wprt=0.
-      ptprt=0.
-      pprt=0.
-      qvprt=0.
-      polprt=0.
-      qc=0.
-      qr=0.
-      qi=0.
-      qs=0.
-      qh=0.
-      pol=0.
-      tke=0.
-      kmh=0.
-      kmv=0.
-      stypfrct=0.
-      lai=0.
-      roufns=0.
-      veg=0.
-      tsoil=0.
-      qsoil=0.
-      wetcanp=0.
-      snowdpth=0.
-      raing=0.
-      rainc=0.
-      prcrate=0.
-      radfrc=0.
-      radsw=0.
-      rnflx=0.
-      radswnet=0.
-      radlwin=0.
-      usflx=0.
-      vsflx=0.
-      ptsflx=0.
-      qvsflx=0.
-      polsflx=0.
-      pol_source=0.
-      pol_sed=0.
-      pol_imp=0.
-      pol_surf=0.
-      polsflx_3d=0.
-	  dudt=0.
-	  dvdt=0.
-	  dwdt=0.
-	  dpdt=0.
-	  dtdt=0.
-	  dqdt=0.
-	  dcdt=0.
-      tem1=0.
-      tem2=0.
-      tem3=0.
+        uprt=0.
+        vprt=0.
+        wprt=0.
+        ptprt=0.
+        pprt=0.
+        qvprt=0.
+        polprt=0.
+        qc=0.
+        qr=0.
+        qi=0.
+        qs=0.
+        qh=0.
+        pol=0.
+        tke=0.
+        kmh=0.
+        kmv=0.
+        stypfrct=0.
+        lai=0.
+        roufns=0.
+        veg=0.
+        tsoil=0.
+        qsoil=0.
+        wetcanp=0.
+        snowdpth=0.
+        raing=0.
+        rainc=0.
+        prcrate=0.
+        radfrc=0.
+        radsw=0.
+        rnflx=0.
+        radswnet=0.
+        radlwin=0.
+        usflx=0.
+        vsflx=0.
+        ptsflx=0.
+        qvsflx=0.
+        polsflx=0.
+        pol_source=0.
+        pol_sed=0.
+        pol_imp=0.
+        pol_surf=0.
+        polsflx_3d=0.
+        dudt=0.
+        dvdt=0.
+        dwdt=0.
+        dpdt=0.
+        dtdt=0.
+        dqdt=0.
+        dcdt=0.
+        tem1=0.
+        tem2=0.
+        tem3=0.
 
-	    IF (hdmpinopt.eq.2) THEN
+        IF (hdmpinopt.eq.2) THEN
 
-		 WRITE(6,'(5x,a/)') 'Nom du fichier historique fich.rs.. : '
+          WRITE(6,'(5x,a/)') 'Nom du fichier historique fich.rs.. : '
 
-         READ(5,'(a)')hisfile(l)
+          READ(5,'(a)')hisfile(l)
 
         ENDIF
 
         filename = hisfile(l)
 
-		lenfil = len_trim(filename)
+        lenfil = len_trim(filename)
 
         CALL dtaread(nx,ny,nz,nzsoil,nstyps,                              &
-           hinfmt, nchin,grdbasfn,lengbf,                         &
-		   filename,lenfil, time,                                 &
-           x,y,z,zp,zpsoil, uprt ,vprt ,wprt ,ptprt, pprt ,             &
-           qvprt, polprt,qc, qr, qi, qs, qh, pol,tke, kmh,kmv,                     &
-           ubar, vbar, wbar, ptbar, pbar, rhobar, qvbar,polbar,                &
-           soiltyp,stypfrct,vegtyp,lai,roufns,veg,                      &
-           tsoil_arps,qsoil_arps,wetcanp,snowdpth,                                &
-           raing,rainc,prcrate,                                         &
-           radfrc,radsw,rnflx,radswnet,radlwin,                         &
-           usflx,vsflx,ptsflx,qvsflx,polsflx,pol_source,                     &
-		   pol_sed,pol_imp,pol_surf,polsflx_3d,                                   &
-		   dudt,dvdt,dwdt,dpdt,dtdt,dqdt,dcdt,&
+            hinfmt, nchin,grdbasfn,lengbf,                         &
+                   filename,lenfil, time,                                 &
+            x,y,z,zp,zpsoil, uprt ,vprt ,wprt ,ptprt, pprt ,             &
+            qvprt, polprt,qc, qr, qi, qs, qh, pol,tke, kmh,kmv,                     &
+            ubar, vbar, wbar, ptbar, pbar, rhobar, qvbar,polbar,                &
+            soiltyp,stypfrct,vegtyp,lai,roufns,veg,                      &
+            tsoil_arps,qsoil_arps,wetcanp,snowdpth,                                &
+            raing,rainc,prcrate,                                         &
+            radfrc,radsw,rnflx,radswnet,radlwin,                         &
+            usflx,vsflx,ptsflx,qvsflx,polsflx,pol_source,                     &
+                   pol_sed,pol_imp,pol_surf,polsflx_3d,                                   &
+                   dudt,dvdt,dwdt,dpdt,dtdt,dqdt,dcdt,&
 
                  n_veg_layer,n_species_max,&
 
-           ireturn, tem1, tem2, tem3)
+            ireturn, tem1, tem2, tem3)
 
-         curtim = time
-         
-         time_arps(l) = Hour+(curtim+minute*60.)/3600.
-         time_arps2(l) = curtim
+        curtim = time
 
-         print *,'### FILE, time ===',filename,time_arps(l),Hour,minute,curtim
-         
-    u = uprt + ubar
+        time_arps(l) = Hour+(curtim+minute*60.)/3600.
+        time_arps2(l) = curtim
 
-	v = vprt + vbar
+        print *,'### FILE, time ===',filename,time_arps(l),Hour,minute,curtim
 
-	w = wprt
+        u = uprt + ubar
 
-	qv = qvprt
+        v = vprt + vbar
 
-	pt=ptprt
+        w = wprt
 
-	p(1:nx-1,1:ny-1,1:nz-1)=pprt(1:nx-1,1:ny-1,1:nz-1)/rhobar(1:nx-1,1:ny-1,1:nz-1) !pascal/kg m-3=m2/s2
+        qv = qvprt
 
-	p(nx,:,:) = p(nx-1,:,:)
-	p(:,ny,:) = p(:,ny-1,:)
-	p(:,:,nz) = p(:,:,nz-1)
+        pt=ptprt
 
-	pol=polprt
+        p(1:nx-1,1:ny-1,1:nz-1)=pprt(1:nx-1,1:ny-1,1:nz-1)/rhobar(1:nx-1,1:ny-1,1:nz-1) !pascal/kg m-3=m2/s2
 
-	! JtAir, JqAir : stockage dans l'air entre le premier et le dernier fichier,
-	! non defini avec un seul fichier (tend = tbgn : division par zero)
-	IF ((l.eq.1).AND.(tend_dmpin > tbgn_dmpin)) THEN
-	  DO k=2,kref
-	  DO j=1,ny-1
-	  DO i=1,nx-1
-	   JtAir = JtAir - (ptbar(i,j,k)+ptprt(i,j,k))*rhobar(i,j,k)*(zp(i,j,k+1)-zp(i,j,k))/(tbgn_dmpin-tend_dmpin)
-	   JqAir = JqAir - (qvbar(i,j,k)+qvprt(i,j,k))*rhobar(i,j,k)*(zp(i,j,k+1)-zp(i,j,k))/(tbgn_dmpin-tend_dmpin)
-	  ENDDO
-	  ENDDO
-	  ENDDO
-	ELSEIF ((l.eq.nb_fil).AND.(tend_dmpin > tbgn_dmpin)) THEN
-	  DO k=2,kref
-	  DO j=1,ny-1
-	  DO i=1,nx-1
-	   JtAir = JtAir + (ptbar(i,j,k)+ptprt(i,j,k))*rhobar(i,j,k)*(zp(i,j,k+1)-zp(i,j,k))/(tbgn_dmpin-tend_dmpin)
-	   JqAir = JqAir + (qvbar(i,j,k)+qvprt(i,j,k))*rhobar(i,j,k)*(zp(i,j,k+1)-zp(i,j,k))/(tbgn_dmpin-tend_dmpin)
-	  ENDDO
-	  ENDDO
-	  ENDDO
-	ENDIF
+        p(nx,:,:) = p(nx-1,:,:)
+        p(:,ny,:) = p(:,ny-1,:)
+        p(:,:,nz) = p(:,:,nz-1)
+
+        pol=polprt
+
+        ! JtAir, JqAir : stockage dans l'air entre le premier et le dernier fichier,
+        ! non defini avec un seul fichier (tend = tbgn : division par zero)
+        IF ((l.eq.1).AND.(tend_dmpin > tbgn_dmpin)) THEN
+          DO k=2,kref
+            DO j=1,ny-1
+              DO i=1,nx-1
+                JtAir = JtAir - (ptbar(i,j,k)+ptprt(i,j,k))*rhobar(i,j,k)*(zp(i,j,k+1)-zp(i,j,k))/(tbgn_dmpin-tend_dmpin)
+                JqAir = JqAir - (qvbar(i,j,k)+qvprt(i,j,k))*rhobar(i,j,k)*(zp(i,j,k+1)-zp(i,j,k))/(tbgn_dmpin-tend_dmpin)
+              ENDDO
+            ENDDO
+          ENDDO
+        ELSEIF ((l.eq.nb_fil).AND.(tend_dmpin > tbgn_dmpin)) THEN
+          DO k=2,kref
+            DO j=1,ny-1
+              DO i=1,nx-1
+                JtAir = JtAir + (ptbar(i,j,k)+ptprt(i,j,k))*rhobar(i,j,k)*(zp(i,j,k+1)-zp(i,j,k))/(tbgn_dmpin-tend_dmpin)
+                JqAir = JqAir + (qvbar(i,j,k)+qvprt(i,j,k))*rhobar(i,j,k)*(zp(i,j,k+1)-zp(i,j,k))/(tbgn_dmpin-tend_dmpin)
+              ENDDO
+            ENDDO
+          ENDDO
+        ENDIF
 
 !-----------------------------------------------------------------------
 !  4.2 Vitesses aux points scalaires
 !-----------------------------------------------------------------------
 
-    CALL avgx (u,0,nx,ny,nz,1,nx-1,1,ny-1,2,nz-1,uscal)
+        CALL avgx (u,0,nx,ny,nz,1,nx-1,1,ny-1,2,nz-1,uscal)
 
- 	CALL avgy (v,0,nx,ny,nz,1,nx-1,1,ny-1,2,nz-1,vscal)
+        CALL avgy (v,0,nx,ny,nz,1,nx-1,1,ny-1,2,nz-1,vscal)
 
-	CALL avgz (w,0,nx,ny,nz,1,nx-1,1,ny-1,1,nz-1,wscal)
+        CALL avgz (w,0,nx,ny,nz,1,nx-1,1,ny-1,1,nz-1,wscal)
 
-	ALLOCATE ( xscal(nx))
+        ALLOCATE ( xscal(nx))
 
-	ALLOCATE ( yscal(ny))
+        ALLOCATE ( yscal(ny))
 
-	DO i=1,nx-1
+        DO i=1,nx-1
 
-      xscal(i)=(x(i)+x(i+1))*0.5
+          xscal(i)=(x(i)+x(i+1))*0.5
 
-	ENDDO
+        ENDDO
 
-	DO j=1,ny-1
+        DO j=1,ny-1
 
-	   yscal(j)=(y(j)+y(j+1))*0.5
+          yscal(j)=(y(j)+y(j+1))*0.5
 
-	ENDDO
+        ENDDO
 
-	CALL avgz (zp,0,nx,ny,nz,1,nx-1,1,ny-1,1,nz-1,zpscal)
+        CALL avgz (zp,0,nx,ny,nz,1,nx-1,1,ny-1,1,nz-1,zpscal)
 
         print *,'##### dx=',x(2)-x(1)
 
@@ -1509,100 +1509,100 @@ ENDIF
 !  4.3 Lecture du fichier MuSICA l
 !-----------------------------------------------------------------------
 
-	IF (hdmpinopt.eq.2) THEN
+        IF (hdmpinopt.eq.2) THEN
 
-		 WRITE(6,'(5x,a/)') 'Nom du fichier historique fich.rs.. : '
+          WRITE(6,'(5x,a/)') 'Nom du fichier historique fich.rs.. : '
 
-         READ(5,'(a)')hisfile_musica(l)
+          READ(5,'(a)')hisfile_musica(l)
 
-    ENDIF
+        ENDIF
 
-    filename = hisfile_musica(l)
+        filename = hisfile_musica(l)
 
-    inquire( file=trim(filename), exist=res )
-    
-    IF (res) THEN
+        inquire( file=trim(filename), exist=res )
 
-    lenfil = len_trim(filename)
+        IF (res) THEN
 
-    open(unit=1000,file=filename,form='unformatted',                 &
-        status='unknown',iostat=istat)
+          lenfil = len_trim(filename)
 
-    write(6,'(1x,a,a)')'Read history particle data file ',filename
+          open(unit=1000,file=filename,form='unformatted',                 &
+              status='unknown',iostat=istat)
 
-   READ(1000) truc
-   READ(1000) tem1(:,1,1)
-   READ(1000) tem1(1,:,1)
-   READ(1000) nveg
-   READ(1000) nzsoil
-   READ(1000) tem1(:,:,1:nveg+1)
-   READ(1000) tem1(:,:,1:nzsoil)
-   READ(1000) as_veg_3d(:,:,1:nveg)
-   READ(1000) tem1(:,:,1:nveg)
-   READ(1000) tem1(:,:,1:nveg)
-   READ(1000) tem1(:,:,1:nveg)
-   READ(1000) tem1(:,:,1:nveg)
-   READ(1000) tem1(:,:,1:nveg)
-   READ(1000) tem1(:,:,1:nveg)
-   READ(1000) co2flx_3d(:,:,1:nveg)!mol m-2 s-1
-   READ(1000) rnflx_3d(:,:,1:nveg)
-   READ(1000) shflx_3d(:,:,1:nveg)!W m-2
-   READ(1000) latflx_3d(:,:,1:nveg)!W m-2
-   READ(1000) tem1(:,:,1:nveg)
-   READ(1000) TsC(:,:,1:nveg)
-   READ(1000) TsC_sun(:,:,1:nveg)
-   READ(1000) TsC_shade(:,:,1:nveg)
-   READ(1000) tsoil(:,:,1:nzsoil)
-   READ(1000) qsoil(:,:,1:nzsoil)
-   
-   close (1000)
+          write(6,'(1x,a,a)')'Read history particle data file ',filename
+
+          READ(1000) truc
+          READ(1000) tem1(:,1,1)
+          READ(1000) tem1(1,:,1)
+          READ(1000) nveg
+          READ(1000) nzsoil
+          READ(1000) tem1(:,:,1:nveg+1)
+          READ(1000) tem1(:,:,1:nzsoil)
+          READ(1000) as_veg_3d(:,:,1:nveg)
+          READ(1000) tem1(:,:,1:nveg)
+          READ(1000) tem1(:,:,1:nveg)
+          READ(1000) tem1(:,:,1:nveg)
+          READ(1000) tem1(:,:,1:nveg)
+          READ(1000) tem1(:,:,1:nveg)
+          READ(1000) tem1(:,:,1:nveg)
+          READ(1000) co2flx_3d(:,:,1:nveg)!mol m-2 s-1
+          READ(1000) rnflx_3d(:,:,1:nveg)
+          READ(1000) shflx_3d(:,:,1:nveg)!W m-2
+          READ(1000) latflx_3d(:,:,1:nveg)!W m-2
+          READ(1000) tem1(:,:,1:nveg)
+          READ(1000) TsC(:,:,1:nveg)
+          READ(1000) TsC_sun(:,:,1:nveg)
+          READ(1000) TsC_shade(:,:,1:nveg)
+          READ(1000) tsoil(:,:,1:nzsoil)
+          READ(1000) qsoil(:,:,1:nzsoil)
+
+          close (1000)
 
 ! Modif Sylvain/Myrtille 05/09/23
-! Ajouté car dans le modèle, dans sfcphy3d, subroutine canopy_output, 
+! Ajouté car dans le modèle, dans sfcphy3d, subroutine canopy_output,
 !l’écriture du fichier remplace les 0 par des -9999, or ça fausse les flux à la lecture...
 !L’idée derrière ce remplacement apparemment c’est pour bien voir quand c’est un 0 dû à
 !l’absence d’arbres, plutôt que quand c’est un 0.000000000001 parce que les flux sont faibles.
 !Mais du coup en faisant des moyennes avec des flux semi présents et semi absents, bah, c’est caca.
 
-   where (co2flx_3d.eq.-9999.) co2flx_3d=0.
-   where (rnflx_3d.eq.-9999.) rnflx_3d=0.
-   where (shflx_3d.eq.-9999.) shflx_3d=0.
-   where (latflx_3d.eq.-9999.) latflx_3d=0.
-   where (as_veg_3d.eq.-9999.) as_veg_3d=0.
-   where (TsC.eq.-9999.) TsC=0.
-   where (TsC_sun.eq.-9999.) TsC_sun=0.
-   where (TsC_shade.eq.-9999.) TsC_shade=0.
+          where (co2flx_3d.eq.-9999.) co2flx_3d=0.
+          where (rnflx_3d.eq.-9999.) rnflx_3d=0.
+          where (shflx_3d.eq.-9999.) shflx_3d=0.
+          where (latflx_3d.eq.-9999.) latflx_3d=0.
+          where (as_veg_3d.eq.-9999.) as_veg_3d=0.
+          where (TsC.eq.-9999.) TsC=0.
+          where (TsC_sun.eq.-9999.) TsC_sun=0.
+          where (TsC_shade.eq.-9999.) TsC_shade=0.
 
 ! Fin modif Sylvain 05/09/23
 
-ELSE !If res==0, ie no mus file found
-        print *,'No .mus files',trim(filename)
-        nveg=1
-        nzsoil=10
-        co2flx_3d=0.
-        rnflx_3d=0.
-        shflx_3d=0.
-        as_veg_3d=0.
-        latflx_3d=0.
-        TsC=0.
-        TsC_sun=0.
-        TsC_shade=0.
-        tsoil=0.
-        qsoil=0.
+        ELSE !If res==0, ie no mus file found
+          print *,'No .mus files',trim(filename)
+          nveg=1
+          nzsoil=10
+          co2flx_3d=0.
+          rnflx_3d=0.
+          shflx_3d=0.
+          as_veg_3d=0.
+          latflx_3d=0.
+          TsC=0.
+          TsC_sun=0.
+          TsC_shade=0.
+          tsoil=0.
+          qsoil=0.
 
-ENDIF !MuSICA filse not found
+        ENDIF !MuSICA filse not found
 
 !-----------------------------------------------------------------------
 !  4.4 Hauteurs, jacobien, rotation, stabilite, flux sous-maille
 !-----------------------------------------------------------------------
 
-    OPEN(80,file='hauteur.dat',form='formatted')
+        OPEN(80,file='hauteur.dat',form='formatted')
 
-	DO k=1,nz
-	 WRITE(80,*)zpscal(1,1,k)
-	ENDDO
-	
-    CLOSE(80)
+        DO k=1,nz
+          WRITE(80,*)zpscal(1,1,k)
+        ENDDO
+
+        CLOSE(80)
 
 !-----------------------------------------------------------------------
 !
@@ -1610,15 +1610,15 @@ ENDIF !MuSICA filse not found
 !
 !-----------------------------------------------------------------------
 
-    CALL jacob(nx,ny,nz,x,y,z,zp,j1,j2,j3)
+        CALL jacob(nx,ny,nz,x,y,z,zp,j1,j2,j3)
 
-	DO k=1,nz-1
-	DO j=1,ny-1
-	DO i=1,nx-1
-	j3inv(i,j,k) = 1.0/j3(i,j,k)
-	ENDDO
-	ENDDO
-	ENDDO
+        DO k=1,nz-1
+          DO j=1,ny-1
+            DO i=1,nx-1
+              j3inv(i,j,k) = 1.0/j3(i,j,k)
+            ENDDO
+          ENDDO
+        ENDDO
 
 !-----------------------------------------------------------------------
 !
@@ -1626,67 +1626,67 @@ ENDIF !MuSICA filse not found
 !
 !-----------------------------------------------------------------------
 
-IF (ROTATION.EQ.1) THEN
+        IF (ROTATION.EQ.1) THEN
 
-  tem5=0.
-	DO k=2,nz-1
-    umoycts(k,l)=SUM(uscal(2:nx-1,2:ny-1,k))/((nx-2)*(ny-2))
-    vmoycts(k,l)=SUM(vscal(2:nx-1,2:ny-1,k))/((nx-2)*(ny-2))
-	  thetamoycts(k,l)=ATAN(vmoycts(k,l)/umoycts(k,l))
+          tem5=0.
+          DO k=2,nz-1
+            umoycts(k,l)=SUM(uscal(2:nx-1,2:ny-1,k))/((nx-2)*(ny-2))
+            vmoycts(k,l)=SUM(vscal(2:nx-1,2:ny-1,k))/((nx-2)*(ny-2))
+            thetamoycts(k,l)=ATAN(vmoycts(k,l)/umoycts(k,l))
 
-    ! AJOUT MYRTILLE, cf fonctions angleRotation et averageAngle dans statistiques.py sur Ysysinstru
-    DO i=1, nx-1
-      DO j=1, ny-1
-        tem5(i,j,k)=ATAN(vscal(i,j,k)/uscal(i,j,k))
-        IF (ieee_is_nan(tem5(i,j,k))) THEN
-                print *,"i, j, k",i,j,k
-                print *,"vscal",vscal(i,j,k)
-                print *,"uscal",uscal(i,j,k)
-                print *,"atan",ATAN(vscal(i,j,k)/uscal(i,j,k))
+            ! AJOUT MYRTILLE, cf fonctions angleRotation et averageAngle dans statistiques.py sur Ysysinstru
+            DO i=1, nx-1
+              DO j=1, ny-1
+                tem5(i,j,k)=ATAN(vscal(i,j,k)/uscal(i,j,k))
+                IF (ieee_is_nan(tem5(i,j,k))) THEN
+                  print *,"i, j, k",i,j,k
+                  print *,"vscal",vscal(i,j,k)
+                  print *,"uscal",uscal(i,j,k)
+                  print *,"atan",ATAN(vscal(i,j,k)/uscal(i,j,k))
+                ENDIF
+              ENDDO
+              thetaxkl(i,k,l)=ATAN(SUM(SIN(tem5(i,2:ny-1,k)))/SUM(COS(tem5(i,2:ny-1,k)))) !pas besoin de diviser par le nombre de valeurs, ca s’annule
+
+            ENDDO
+            ! FIN AJOUT
+
+          ENDDO
+          print *,'#### angle rotation canopy top = ',thetamoycts(kref,l)*180/3.141592654
+
+          uscalcart = uscal
+          vscalcart = vscal
+
+          ! rotation sur l'horizontale
+
+          print *,"uscal is nan before rotation?",ANY(ieee_is_nan(uscal))
+          print *,"vscal is nan before rotation?",ANY(ieee_is_nan(vscal))
+
+          DO k=2,nz-1
+            DO j=1,ny-1
+              DO i=1,nx-1
+
+                uscal(i,j,k) = uscalcart(i,j,k)*COS(thetaxkl(i,k,l))+vscalcart(i,j,k)*SIN(thetaxkl(i,k,l))
+                vscal(i,j,k) = vscalcart(i,j,k)*COS(thetaxkl(i,k,l))-uscalcart(i,j,k)*SIN(thetaxkl(i,k,l))
+
+              END DO
+            END DO
+          END DO
+
+          print *,"thetaxkl",ANY(ieee_is_nan(thetaxkl))
+          print *,"uscal is nan after rotation?",ANY(ieee_is_nan(uscal))
+          print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
+
+          !rotation pour flux du sol, v on s'en fiche
+          DO j=1,ny-1
+            DO i=1,nx-1
+              usflx(i,j) = usflx(i,j)*COS(thetaxkl(i,2,l))+vsflx(i,j)*SIN(thetaxkl(i,2,l))
+            ENDDO
+          ENDDO
+
+        ELSE
+          uscalcart=uscal
+          vscalcart=vscal
         ENDIF
-       ENDDO
-      thetaxkl(i,k,l)=ATAN(SUM(SIN(tem5(i,2:ny-1,k)))/SUM(COS(tem5(i,2:ny-1,k)))) !pas besoin de diviser par le nombre de valeurs, ca s’annule
-      
-    ENDDO
-    ! FIN AJOUT
-
-	ENDDO
-    print *,'#### angle rotation canopy top = ',thetamoycts(kref,l)*180/3.141592654
-
-	uscalcart = uscal
-	vscalcart = vscal
-
-    ! rotation sur l'horizontale
-
-print *,"uscal is nan before rotation?",ANY(ieee_is_nan(uscal))
-print *,"vscal is nan before rotation?",ANY(ieee_is_nan(vscal))
-
-    DO k=2,nz-1
-    DO j=1,ny-1
-    DO i=1,nx-1
-    
-	uscal(i,j,k) = uscalcart(i,j,k)*COS(thetaxkl(i,k,l))+vscalcart(i,j,k)*SIN(thetaxkl(i,k,l))
-	vscal(i,j,k) = vscalcart(i,j,k)*COS(thetaxkl(i,k,l))-uscalcart(i,j,k)*SIN(thetaxkl(i,k,l))
-
-    END DO
-    END DO
-    END DO
-
-print *,"thetaxkl",ANY(ieee_is_nan(thetaxkl))
-print *,"uscal is nan after rotation?",ANY(ieee_is_nan(uscal))
-print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
-
-    !rotation pour flux du sol, v on s'en fiche
-    DO j=1,ny-1
-    DO i=1,nx-1
-        usflx(i,j) = usflx(i,j)*COS(thetaxkl(i,2,l))+vsflx(i,j)*SIN(thetaxkl(i,2,l))
-    ENDDO
-    ENDDO
-
-   ELSE
-        uscalcart=uscal
-        vscalcart=vscal
-   ENDIF
 !
 !-----------------------------------------------------------------------
 !
@@ -1696,15 +1696,15 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
 !
 !-----------------------------------------------------------------------
 !
-    nsqed = 0.
-    rprntl = 0.
+        nsqed = 0.
+        rprntl = 0.
 
-    CALL stabnsq(nx,ny,nz,                                              &
-                 ptprt,pprt,qv,qc,qr,qi,qs,qh,ptbar,qvbar,pbar,         &
-                 j3,j3inv,nsqed,tem1,tem2,tem3,tem4)
+        CALL stabnsq(nx,ny,nz,                                              &
+                     ptprt,pprt,qv,qc,qr,qi,qs,qh,ptbar,qvbar,pbar,         &
+                     j3,j3inv,nsqed,tem1,tem2,tem3,tem4)
 
-    CALL cftmix(nx,ny,nz,                                             &
-           nsqed,zp,tke,rprntl,tem1)
+        CALL cftmix(nx,ny,nz,                                             &
+               nsqed,zp,tke,rprntl,tem1)
 
 !-----------------------------------------------------------------------
 !
@@ -1712,486 +1712,486 @@ print *,"vscal is nan after rotation?",ANY(ieee_is_nan(vscal))
 !
 !-----------------------------------------------------------------------
 
-    dx=x(2)-x(1)
-    dy=y(2)-y(1)
+        dx=x(2)-x(1)
+        dy=y(2)-y(1)
 
-	uwsous = 0.
-	vwsous = 0.
-	wptsous = 0.
-	wqvsous = 0.
-	wpolsous = 0.
+        uwsous = 0.
+        vwsous = 0.
+        wptsous = 0.
+        wqvsous = 0.
+        wpolsous = 0.
 
-	CALL SOUSMAILLE_momentum(nx,ny,nz,u,v,w,uscal,vscal,wscal,j1,j2,j3,dx,dy,dz,&
-	                      kmv,uwsous,vwsous,&
-	                      tem1,tem2,tem3,tem4)
+        CALL SOUSMAILLE_momentum(nx,ny,nz,u,v,w,uscal,vscal,wscal,j1,j2,j3,dx,dy,dz,&
+                              kmv,uwsous,vwsous,&
+                              tem1,tem2,tem3,tem4)
 
-	CALL SOUSMAILLE_scalaire(nx,ny,nz,pt,j1,j2,j3,dx,dy,dz,&
-	                      kmv,rprntl,wptsous,&
-	                      tem1,tem2,tem3,tem4)
+        CALL SOUSMAILLE_scalaire(nx,ny,nz,pt,j1,j2,j3,dx,dy,dz,&
+                              kmv,rprntl,wptsous,&
+                              tem1,tem2,tem3,tem4)
 
-	CALL SOUSMAILLE_scalaire(nx,ny,nz,qv,j1,j2,j3,dx,dy,dz,&
-	                      kmv,rprntl,wqvsous,&
-	                      tem1,tem2,tem3,tem4)
+        CALL SOUSMAILLE_scalaire(nx,ny,nz,qv,j1,j2,j3,dx,dy,dz,&
+                              kmv,rprntl,wqvsous,&
+                              tem1,tem2,tem3,tem4)
 
-	CALL SOUSMAILLE_scalaire(nx,ny,nz,pol,j1,j2,j3,dx,dy,dz,&
-	                      kmv,rprntl,wpolsous,&
-	                      tem1,tem2,tem3,tem4)
+        CALL SOUSMAILLE_scalaire(nx,ny,nz,pol,j1,j2,j3,dx,dy,dz,&
+                              kmv,rprntl,wpolsous,&
+                              tem1,tem2,tem3,tem4)
 
 !-----------------------------------------------------------------------
 !  4.5 Animation (animation = 1)
 !-----------------------------------------------------------------------
 
- IF (ANIMATION.EQ.1) THEN
+        IF (ANIMATION.EQ.1) THEN
 
-    WRITE (77,*)'ZONE T="CHAMPS',l,'temps" I=', nx-1,'J=',nz-2
-	j=50
-	do k=2,nz-1
-	do i=1,nx-1
+          WRITE (77,*)'ZONE T="CHAMPS',l,'temps" I=', nx-1,'J=',nz-2
+          j=50
+          do k=2,nz-1
+            do i=1,nx-1
 
-       write(77,*) (xscal(i)-380.)/Hcanopee, zpscal(i,j,k)/Hcanopee,uscal(i,j,k),vscal(i,j,k),wscal(i,j,k) 
+              write(77,*) (xscal(i)-380.)/Hcanopee, zpscal(i,j,k)/Hcanopee,uscal(i,j,k),vscal(i,j,k),wscal(i,j,k)
 
-	enddo
-	enddo
+            enddo
+          enddo
 
-    !
-    WRITE (83,*)'ZONE T="CHAMPS',l,'temps" I=', nx-1,'J=',39
+          !
+          WRITE (83,*)'ZONE T="CHAMPS',l,'temps" I=', nx-1,'J=',39
 
-    !	
-	j=50
-	do k=2,40
-	do i=1,nx-1
+          !
+          j=50
+          do k=2,40
+            do i=1,nx-1
 
-       write(83,*) (xscal(i)-200.)/Hcanopee, zpscal(i,j,k)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k) 
+              write(83,*) (xscal(i)-200.)/Hcanopee, zpscal(i,j,k)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k)
 
-	enddo
-	enddo
+            enddo
+          enddo
 
-    WRITE (82,*)'ZONE T="top',l,'temps" I=', nx-1,'J=',ny-1
-	
-	k=nveg
-	do j=1,ny-1
-	do i=1,nx-1
+          WRITE (82,*)'ZONE T="top',l,'temps" I=', nx-1,'J=',ny-1
 
-       write(82,*) (xscal(i)-200.)/Hcanopee, yscal(j)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k),TsC(i,j,k)
-	enddo
-	enddo
+          k=nveg
+          do j=1,ny-1
+            do i=1,nx-1
 
-    WRITE (82,*)'ZONE T="mid',l,'temps" I=', nx-1,'J=',ny-1
-	
-	k=5
-	do j=1,ny-1
-	do i=1,nx-1
+              write(82,*) (xscal(i)-200.)/Hcanopee, yscal(j)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k),TsC(i,j,k)
+            enddo
+          enddo
 
-       write(82,*) (xscal(i)-200.)/Hcanopee, yscal(j)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k),TsC(i,j,k)
-	enddo
-	enddo
+          WRITE (82,*)'ZONE T="mid',l,'temps" I=', nx-1,'J=',ny-1
 
-    WRITE (82,*)'ZONE T="sol',l,'temps" I=', nx-1,'J=',ny-1
-	
-	k=2
-	do j=1,ny-1
-	do i=1,nx-1
+          k=5
+          do j=1,ny-1
+            do i=1,nx-1
 
-       write(82,*) (xscal(i)-200.)/Hcanopee, yscal(j)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k),tsoil(i,j,1)
-	enddo
-	enddo
+              write(82,*) (xscal(i)-200.)/Hcanopee, yscal(j)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k),TsC(i,j,k)
+            enddo
+          enddo
 
-	i=50
-	do k=2,40
-	do j=1,ny-1
+          WRITE (82,*)'ZONE T="sol',l,'temps" I=', nx-1,'J=',ny-1
 
-       write(84,*) yscal(j)/Hcanopee, zpscal(i,j,k)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k)
-	enddo
-	enddo
+          k=2
+          do j=1,ny-1
+            do i=1,nx-1
 
-    !
-    ! Open Instant_TS.plt and write the header information.
-    ! 
-      allocate (temm1(nx,ny),stat=istatus)
-      allocate (temm2(nx,ny),stat=istatus)
-      allocate (temm3(nx,ny),stat=istatus)
-      allocate (temm4(nx,ny),stat=istatus)
-      allocate (temm5(nx,ny),stat=istatus)
-      allocate (temm6(nx,ny),stat=istatus)
-      allocate (temm7(nx,ny),stat=istatus)
+              write(82,*) (xscal(i)-200.)/Hcanopee, yscal(j)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k),tsoil(i,j,1)
+            enddo
+          enddo
 
-      temm1=0.
-      temm2=0.
-      temm3=0.
-      temm4=0.
-      temm5=0.
-      temm6=0.
-      temm7=0.
+          i=50
+          do k=2,40
+            do j=1,ny-1
 
-      write(zone_nb,'(I1)')int(l)
-      filename = 'Champs2D_'//trim(zone_nb)//'.plt'//NULCHAR
+              write(84,*) yscal(j)/Hcanopee, zpscal(i,j,k)/Hcanopee,uscal(i,j,k), vscal(i,j,k), wscal(i,j,k)
+            enddo
+          enddo
 
-      I = TECINI112('Champs2D'//NULCHAR, &
-                    'x y tair ts u v w'//NULCHAR, &
-                    filename, &
-                    '.'//NULCHAR, &
-                     0, &
-                     Debug, &
-                     VIsDouble)
-    !  
-    !  Make sure writing to file #1.
-    !  
-      III = 1
-      I = TECFIL112(III)
-    !  
-    !  Write the zone header information for the finite-element zone.
-    !  
-      KMax      = 1
-      SolTime   = 0.
-      StrandID  = 0
-      ParentZn = 0
-      ShareConnectivity = 0
-    
-    DO kk=2,Nveg+1
+          !
+          ! Open Instant_TS.plt and write the header information.
+          !
+          allocate (temm1(nx,ny),stat=istatus)
+          allocate (temm2(nx,ny),stat=istatus)
+          allocate (temm3(nx,ny),stat=istatus)
+          allocate (temm4(nx,ny),stat=istatus)
+          allocate (temm5(nx,ny),stat=istatus)
+          allocate (temm6(nx,ny),stat=istatus)
+          allocate (temm7(nx,ny),stat=istatus)
 
-      write(zone_nb,'(I3)')int(kk)
-      title_zone = 'Zone '//trim(zone_nb)
+          temm1=0.
+          temm2=0.
+          temm3=0.
+          temm4=0.
+          temm5=0.
+          temm6=0.
+          temm7=0.
 
-      I = TECZNE112(trim(title_zone)//NULCHAR, &
-                    0, &  ! FEORDERED
-                    nx-1, & !
-                    ny-1, & !
-                    KMax, &
-                    0, &
-                    0, &
-                    0, &
-                    SolTime, &
-                    StrandID, &
-                    ParentZn, &
-                    1, &
-                    0, &
-                    0, &
-                    0, &
-                    0, &
-                    0, &
-                    Null, &
-                    Null, &
-                    Null, &
-                    ShareConnectivity)
+          write(zone_nb,'(I1)')int(l)
+          filename = 'Champs2D_'//trim(zone_nb)//'.plt'//NULCHAR
 
-      do ii=1,nx-1
-      do jj=1,ny-1
-         temm1(ii,jj)=xscal(ii)
-         temm2(ii,jj)=yscal(jj)
-         temm3(ii,jj)=ptbar(ii,jj,kk)+ptprt(ii,jj,kk)
-         temm4(ii,jj)=TsC(ii,jj,kk)
-         temm5(ii,jj)=uscal(ii,jj,kk)
-         temm6(ii,jj)=vscal(ii,jj,kk)
-         temm7(ii,jj)=wscal(ii,jj,kk)
-      enddo
-      enddo
+          I = TECINI112('Champs2D'//NULCHAR, &
+                        'x y tair ts u v w'//NULCHAR, &
+                        filename, &
+                        '.'//NULCHAR, &
+                         0, &
+                         Debug, &
+                         VIsDouble)
+          !
+          !  Make sure writing to file #1.
+          !
+          III = 1
+          I = TECFIL112(III)
+          !
+          !  Write the zone header information for the finite-element zone.
+          !
+          KMax      = 1
+          SolTime   = 0.
+          StrandID  = 0
+          ParentZn = 0
+          ShareConnectivity = 0
 
-      III       = (nx-1)*(ny-1)
-      DIsDouble = 0
+          DO kk=2,Nveg+1
 
-      I    = TECDAT_M999(III,temm1(1:(nx-1),1:(ny-1)),DIsDouble)
-      I    = TECDAT_M999(III,temm2(1:nx-1,1:ny-1),DIsDouble)
-      I    = TECDAT_M999(III,temm3(1:nx-1,1:ny-1),DIsDouble)
-      I    = TECDAT_M999(III,temm4(1:nx-1,1:ny-1),DIsDouble)
-      I    = TECDAT_M999(III,temm5(1:nx-1,1:ny-1),DIsDouble)
-      I    = TECDAT_M999(III,temm6(1:nx-1,1:ny-1),DIsDouble)
-      I    = TECDAT_M999(III,temm7(1:nx-1,1:ny-1),DIsDouble)
+            write(zone_nb,'(I3)')int(kk)
+            title_zone = 'Zone '//trim(zone_nb)
 
-    enddo
+            I = TECZNE112(trim(title_zone)//NULCHAR, &
+                          0, &  ! FEORDERED
+                          nx-1, & !
+                          ny-1, & !
+                          KMax, &
+                          0, &
+                          0, &
+                          0, &
+                          SolTime, &
+                          StrandID, &
+                          ParentZn, &
+                          1, &
+                          0, &
+                          0, &
+                          0, &
+                          0, &
+                          0, &
+                          Null, &
+                          Null, &
+                          Null, &
+                          ShareConnectivity)
 
-    write(zone_nb,'(I1)')int(l)
-    filename = 'Champs2D_'//trim(zone_nb)//'.dat'//NULCHAR
-    write(zone_nb,'(I4)')(ny-1)*5
+            do ii=1,nx-1
+              do jj=1,ny-1
+                temm1(ii,jj)=xscal(ii)
+                temm2(ii,jj)=yscal(jj)
+                temm3(ii,jj)=ptbar(ii,jj,kk)+ptprt(ii,jj,kk)
+                temm4(ii,jj)=TsC(ii,jj,kk)
+                temm5(ii,jj)=uscal(ii,jj,kk)
+                temm6(ii,jj)=vscal(ii,jj,kk)
+                temm7(ii,jj)=wscal(ii,jj,kk)
+              enddo
+            enddo
 
-    OPEN(11,file=filename,form='formatted')
-    DO kk=2,Nveg+1
-      do ii=1,nx-1
-         write(11,'('//trim(zone_nb)//'F12.4)')(ptbar(ii,jj,kk)+ptprt(ii,jj,kk),jj=1,ny-1),(TsC(ii,jj,kk),jj=1,ny-1),(uscal(ii,jj,kk),jj=1,ny-1),(vscal(ii,jj,kk),jj=1,ny-1),(wscal(ii,jj,kk),jj=1,ny-1)
-      enddo
-    enddo
-    CLOSE(11)
+            III       = (nx-1)*(ny-1)
+            DIsDouble = 0
 
-      I = TECEND112() 
+            I    = TECDAT_M999(III,temm1(1:(nx-1),1:(ny-1)),DIsDouble)
+            I    = TECDAT_M999(III,temm2(1:nx-1,1:ny-1),DIsDouble)
+            I    = TECDAT_M999(III,temm3(1:nx-1,1:ny-1),DIsDouble)
+            I    = TECDAT_M999(III,temm4(1:nx-1,1:ny-1),DIsDouble)
+            I    = TECDAT_M999(III,temm5(1:nx-1,1:ny-1),DIsDouble)
+            I    = TECDAT_M999(III,temm6(1:nx-1,1:ny-1),DIsDouble)
+            I    = TECDAT_M999(III,temm7(1:nx-1,1:ny-1),DIsDouble)
 
-      DEALLOCATE (temm1)
-      DEALLOCATE (temm2)
-      DEALLOCATE (temm3)
-      DEALLOCATE (temm4)
-      DEALLOCATE (temm5)
-      DEALLOCATE (temm6)
-      DEALLOCATE (temm7)
+          enddo
 
- ENDIF
+          write(zone_nb,'(I1)')int(l)
+          filename = 'Champs2D_'//trim(zone_nb)//'.dat'//NULCHAR
+          write(zone_nb,'(I4)')(ny-1)*5
+
+          OPEN(11,file=filename,form='formatted')
+          DO kk=2,Nveg+1
+            do ii=1,nx-1
+              write(11,'('//trim(zone_nb)//'F12.4)')(ptbar(ii,jj,kk)+ptprt(ii,jj,kk),jj=1,ny-1),(TsC(ii,jj,kk),jj=1,ny-1),(uscal(ii,jj,kk),jj=1,ny-1),(vscal(ii,jj,kk),jj=1,ny-1),(wscal(ii,jj,kk),jj=1,ny-1)
+            enddo
+          enddo
+          CLOSE(11)
+
+          I = TECEND112()
+
+          DEALLOCATE (temm1)
+          DEALLOCATE (temm2)
+          DEALLOCATE (temm3)
+          DEALLOCATE (temm4)
+          DEALLOCATE (temm5)
+          DEALLOCATE (temm6)
+          DEALLOCATE (temm7)
+
+        ENDIF
 
 !-----------------------------------------------------------------------
 !  4.6 Spectres (spectre = 1)
 !-----------------------------------------------------------------------
 
- IF (SPECTRE.EQ.1) THEN
+        IF (SPECTRE.EQ.1) THEN
 
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,uscal,uscal,MMM,krad(:,:,l),spectre_rad_uu(:,:,l),kmoy(:,:,l),spectre_moy_uu(:,:,l))
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,vscal,vscal,MMM,krad(:,:,l),spectre_rad_vv(:,:,l),kmoy(:,:,l),spectre_moy_vv(:,:,l))
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,wscal,MMM,krad(:,:,l),spectre_rad_ww(:,:,l),kmoy(:,:,l),spectre_moy_ww(:,:,l))
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,pt,pt,MMM,krad(:,:,l),spectre_rad_tt(:,:,l),kmoy(:,:,l),spectre_moy_tt(:,:,l))
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,qv,qv,MMM,krad(:,:,l),spectre_rad_qq(:,:,l),kmoy(:,:,l),spectre_moy_qq(:,:,l))
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,pol,pol,MMM,krad(:,:,l),spectre_rad_cc(:,:,l),kmoy(:,:,l),spectre_moy_cc(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,uscal,uscal,MMM,krad(:,:,l),spectre_rad_uu(:,:,l),kmoy(:,:,l),spectre_moy_uu(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,vscal,vscal,MMM,krad(:,:,l),spectre_rad_vv(:,:,l),kmoy(:,:,l),spectre_moy_vv(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,wscal,MMM,krad(:,:,l),spectre_rad_ww(:,:,l),kmoy(:,:,l),spectre_moy_ww(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,pt,pt,MMM,krad(:,:,l),spectre_rad_tt(:,:,l),kmoy(:,:,l),spectre_moy_tt(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,qv,qv,MMM,krad(:,:,l),spectre_rad_qq(:,:,l),kmoy(:,:,l),spectre_moy_qq(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,pol,pol,MMM,krad(:,:,l),spectre_rad_cc(:,:,l),kmoy(:,:,l),spectre_moy_cc(:,:,l))
 
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,uscal,wscal,MMM,krad(:,:,l),spectre_rad_uw(:,:,l),kmoy(:,:,l),spectre_moy_uw(:,:,l))
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,pt,MMM,krad(:,:,l),spectre_rad_wt(:,:,l),kmoy(:,:,l),spectre_moy_wt(:,:,l))
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,qv,MMM,krad(:,:,l),spectre_rad_wq(:,:,l),kmoy(:,:,l),spectre_moy_wq(:,:,l))
-	CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,pol,MMM,krad(:,:,l),spectre_rad_wc(:,:,l),kmoy(:,:,l),spectre_moy_wc(:,:,l))
-    
- ENDIF !spectre
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,uscal,wscal,MMM,krad(:,:,l),spectre_rad_uw(:,:,l),kmoy(:,:,l),spectre_moy_uw(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,pt,MMM,krad(:,:,l),spectre_rad_wt(:,:,l),kmoy(:,:,l),spectre_moy_wt(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,qv,MMM,krad(:,:,l),spectre_rad_wq(:,:,l),kmoy(:,:,l),spectre_moy_wq(:,:,l))
+          CALL cospectrum(nx,ny,nz,nx2,ny2,dx,wscal,pol,MMM,krad(:,:,l),spectre_rad_wc(:,:,l),kmoy(:,:,l),spectre_moy_wc(:,:,l))
+
+        ENDIF !spectre
 
 !-----------------------------------------------------------------------
 !  4.7 Ondelettes (wavelet = 1)
 !-----------------------------------------------------------------------
 
-IF (WAVELET.EQ.1) THEN
+        IF (WAVELET.EQ.1) THEN
 
-	ALLOCATE(spectre_wavelet_0h_temp(Nscale,N0h_new,ny))
-	ALLOCATE(spectre_wavelet_1h_temp(Nscale,N1h_new,ny))
-        ALLOCATE(log2_scale_temp(Nscale))
-        ALLOCATE(log2_periode_temp(Nscale))
-        ALLOCATE(COI_0h_temp(N0h_new),COI_1h_temp(N1h_new))
-	DO k=2,nz-1
-	DO j=2,ny-1
+          ALLOCATE(spectre_wavelet_0h_temp(Nscale,N0h_new,ny))
+          ALLOCATE(spectre_wavelet_1h_temp(Nscale,N1h_new,ny))
+          ALLOCATE(log2_scale_temp(Nscale))
+          ALLOCATE(log2_periode_temp(Nscale))
+          ALLOCATE(COI_0h_temp(N0h_new),COI_1h_temp(N1h_new))
+          DO k=2,nz-1
+            DO j=2,ny-1
 
-	CALL wavelet_spectrum(nx,DBLE(uscal(:,j,k)),DBLE(uscal(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	log2_scale(:,k,l)=log2_scale_temp(:)
-	log2_periode(:,k,l)=log2_periode_temp(:)
-	COI_0h(:,k,l)=COI_0h_temp(:)
-	COI_1h(:,k,l)=COI_1h_temp(:)
-	spectre_wavelet_0h_uu(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_uu(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+              CALL wavelet_spectrum(nx,DBLE(uscal(:,j,k)),DBLE(uscal(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            log2_scale(:,k,l)=log2_scale_temp(:)
+            log2_periode(:,k,l)=log2_periode_temp(:)
+            COI_0h(:,k,l)=COI_0h_temp(:)
+            COI_1h(:,k,l)=COI_1h_temp(:)
+            spectre_wavelet_0h_uu(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_uu(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(vscal(:,j,k)),DBLE(vscal(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_vv(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_vv(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(vscal(:,j,k)),DBLE(vscal(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_vv(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_vv(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(wscal(:,j,k)),DBLE(wscal(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_ww(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_ww(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(wscal(:,j,k)),DBLE(wscal(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_ww(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_ww(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(pt(:,j,k)),DBLE(pt(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_tt(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_tt(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(pt(:,j,k)),DBLE(pt(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_tt(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_tt(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(qv(:,j,k)),DBLE(qv(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_qq(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_qq(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(qv(:,j,k)),DBLE(qv(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_qq(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_qq(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(pol(:,j,k)),DBLE(pol(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_cc(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_cc(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(pol(:,j,k)),DBLE(pol(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_cc(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_cc(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(uscal(:,j,k)),DBLE(wscal(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_uw(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_uw(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(uscal(:,j,k)),DBLE(wscal(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_uw(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_uw(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(wscal(:,j,k)),DBLE(pt(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_wt(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_wt(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(wscal(:,j,k)),DBLE(pt(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_wt(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_wt(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(wscal(:,j,k)),DBLE(qv(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_wq(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_wq(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(wscal(:,j,k)),DBLE(qv(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_wq(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_wq(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
 
-	DO j=2,ny-1
-	CALL wavelet_spectrum(nx,DBLE(wscal(:,j,k)),DBLE(pol(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
-		!OUTPUT
-		spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
-		log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
-	ENDDO
-	spectre_wavelet_0h_wc(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-	spectre_wavelet_1h_wc(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
-    ENDDO
+            DO j=2,ny-1
+              CALL wavelet_spectrum(nx,DBLE(wscal(:,j,k)),DBLE(pol(:,j,k)),DBLE(1./dx),nv,block_0h,block_1h,Nscale,N0h_new,N1h_new,wavname,&
+                  !OUTPUT
+                      spectre_wavelet_0h_temp(:,:,j),spectre_wavelet_1h_temp(:,:,j),&
+                      log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+            ENDDO
+            spectre_wavelet_0h_wc(:,:,k,l)=SUM(spectre_wavelet_0h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+            spectre_wavelet_1h_wc(:,:,k,l)=SUM(spectre_wavelet_1h_temp(:,:,2:ny-1),DIM=3)/(ny-2)
+          ENDDO
 
-	DEALLOCATE(spectre_wavelet_0h_temp)
-	DEALLOCATE(spectre_wavelet_1h_temp)
-	DEALLOCATE(log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
+          DEALLOCATE(spectre_wavelet_0h_temp)
+          DEALLOCATE(spectre_wavelet_1h_temp)
+          DEALLOCATE(log2_scale_temp,log2_periode_temp,COI_0h_temp,COI_1h_temp)
 
-	DO k=2,nz-1
-	DO it=1,Nscale-1
-		fspectre_wavelet_0h_uu(it,:,k,l)=0.5*(spectre_wavelet_0h_uu(it,:,k,l)+spectre_wavelet_0h_uu(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_uu(it,:,k,l)=0.5*(spectre_wavelet_1h_uu(it,:,k,l)+spectre_wavelet_1h_uu(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_vv(it,:,k,l)=0.5*(spectre_wavelet_0h_vv(it,:,k,l)+spectre_wavelet_0h_vv(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_vv(it,:,k,l)=0.5*(spectre_wavelet_1h_vv(it,:,k,l)+spectre_wavelet_1h_vv(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_ww(it,:,k,l)=0.5*(spectre_wavelet_0h_ww(it,:,k,l)+spectre_wavelet_0h_ww(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_ww(it,:,k,l)=0.5*(spectre_wavelet_1h_ww(it,:,k,l)+spectre_wavelet_1h_ww(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_tt(it,:,k,l)=0.5*(spectre_wavelet_0h_tt(it,:,k,l)+spectre_wavelet_0h_tt(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_tt(it,:,k,l)=0.5*(spectre_wavelet_1h_tt(it,:,k,l)+spectre_wavelet_1h_tt(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_qq(it,:,k,l)=0.5*(spectre_wavelet_0h_qq(it,:,k,l)+spectre_wavelet_0h_qq(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_qq(it,:,k,l)=0.5*(spectre_wavelet_1h_qq(it,:,k,l)+spectre_wavelet_1h_qq(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_cc(it,:,k,l)=0.5*(spectre_wavelet_0h_cc(it,:,k,l)+spectre_wavelet_0h_cc(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_cc(it,:,k,l)=0.5*(spectre_wavelet_1h_cc(it,:,k,l)+spectre_wavelet_1h_cc(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_uw(it,:,k,l)=0.5*(spectre_wavelet_0h_uw(it,:,k,l)+spectre_wavelet_0h_uw(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_uw(it,:,k,l)=0.5*(spectre_wavelet_1h_uw(it,:,k,l)+spectre_wavelet_1h_uw(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_wt(it,:,k,l)=0.5*(spectre_wavelet_0h_wt(it,:,k,l)+spectre_wavelet_0h_wt(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_wt(it,:,k,l)=0.5*(spectre_wavelet_1h_wt(it,:,k,l)+spectre_wavelet_1h_wt(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_wq(it,:,k,l)=0.5*(spectre_wavelet_0h_wq(it,:,k,l)+spectre_wavelet_0h_wq(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_wq(it,:,k,l)=0.5*(spectre_wavelet_1h_wq(it,:,k,l)+spectre_wavelet_1h_wq(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_0h_wc(it,:,k,l)=0.5*(spectre_wavelet_0h_wc(it,:,k,l)+spectre_wavelet_0h_wc(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-		fspectre_wavelet_1h_wc(it,:,k,l)=0.5*(spectre_wavelet_1h_wc(it,:,k,l)+spectre_wavelet_1h_wc(it+1,:,k,l)) * &
-			2.**(log2_periode(it,k,l)) / &
-			(1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
-	ENDDO
-	ENDDO
+          DO k=2,nz-1
+            DO it=1,Nscale-1
+              fspectre_wavelet_0h_uu(it,:,k,l)=0.5*(spectre_wavelet_0h_uu(it,:,k,l)+spectre_wavelet_0h_uu(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_uu(it,:,k,l)=0.5*(spectre_wavelet_1h_uu(it,:,k,l)+spectre_wavelet_1h_uu(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_vv(it,:,k,l)=0.5*(spectre_wavelet_0h_vv(it,:,k,l)+spectre_wavelet_0h_vv(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_vv(it,:,k,l)=0.5*(spectre_wavelet_1h_vv(it,:,k,l)+spectre_wavelet_1h_vv(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_ww(it,:,k,l)=0.5*(spectre_wavelet_0h_ww(it,:,k,l)+spectre_wavelet_0h_ww(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_ww(it,:,k,l)=0.5*(spectre_wavelet_1h_ww(it,:,k,l)+spectre_wavelet_1h_ww(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_tt(it,:,k,l)=0.5*(spectre_wavelet_0h_tt(it,:,k,l)+spectre_wavelet_0h_tt(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_tt(it,:,k,l)=0.5*(spectre_wavelet_1h_tt(it,:,k,l)+spectre_wavelet_1h_tt(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_qq(it,:,k,l)=0.5*(spectre_wavelet_0h_qq(it,:,k,l)+spectre_wavelet_0h_qq(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_qq(it,:,k,l)=0.5*(spectre_wavelet_1h_qq(it,:,k,l)+spectre_wavelet_1h_qq(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_cc(it,:,k,l)=0.5*(spectre_wavelet_0h_cc(it,:,k,l)+spectre_wavelet_0h_cc(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_cc(it,:,k,l)=0.5*(spectre_wavelet_1h_cc(it,:,k,l)+spectre_wavelet_1h_cc(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_uw(it,:,k,l)=0.5*(spectre_wavelet_0h_uw(it,:,k,l)+spectre_wavelet_0h_uw(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_uw(it,:,k,l)=0.5*(spectre_wavelet_1h_uw(it,:,k,l)+spectre_wavelet_1h_uw(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_wt(it,:,k,l)=0.5*(spectre_wavelet_0h_wt(it,:,k,l)+spectre_wavelet_0h_wt(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_wt(it,:,k,l)=0.5*(spectre_wavelet_1h_wt(it,:,k,l)+spectre_wavelet_1h_wt(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_wq(it,:,k,l)=0.5*(spectre_wavelet_0h_wq(it,:,k,l)+spectre_wavelet_0h_wq(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_wq(it,:,k,l)=0.5*(spectre_wavelet_1h_wq(it,:,k,l)+spectre_wavelet_1h_wq(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_0h_wc(it,:,k,l)=0.5*(spectre_wavelet_0h_wc(it,:,k,l)+spectre_wavelet_0h_wc(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+              fspectre_wavelet_1h_wc(it,:,k,l)=0.5*(spectre_wavelet_1h_wc(it,:,k,l)+spectre_wavelet_1h_wc(it+1,:,k,l)) * &
+                      2.**(log2_periode(it,k,l)) / &
+                      (1./2.**(log2_periode(it,k,l))-1./2.**(log2_periode(it+1,k,l)))
+            ENDDO
+          ENDDO
 
-ENDIF !wavelet
+        ENDIF !wavelet
 
 !-----------------------------------------------------------------------
 !  4.8 Autocorrelations : stockage des champs (autocorrel = 1)
 !-----------------------------------------------------------------------
 
-IF(AUTOCORREL.EQ.1) THEN
-           
-    !Stockage des valeurs complètes pour faire les calculs de (co)variance après avoir soustrait la moyenne
-    !Attention c’est excessivement spatiophage, possible que grâce à xlarge et des petits domaines
-    !Attention les indices sont decales pour replacer le trailing edge a la toute fin de la foret et avoir la continuite.
+        IF(AUTOCORREL.EQ.1) THEN
 
-DO j=2,ny-1
-DO k=2,height_max
-   DO i=1,nx-500-1
-      ufull(i,j,k,l) = uscal(i+500,j,k)
-      wfull(i,j,k,l) = wscal(i+500,j,k)
-      umoyt(i,j,k) = umoyt(i,j,k) + uscal(i+500,j,k)
-      wmoyt(i,j,k) = wmoyt(i,j,k) + wscal(i+500,j,k)
-   ENDDO
-   DO i=nx-500,nx-500+1 !pour eviter la bande de nan due aux bords, ca marche pas quand meme
-      ufull(i,j,k,l) = uscal(2,j,k)
-      wfull(i,j,k,l) = wscal(2,j,k)
-      umoyt(i,j,k) = umoyt(i,j,k) + uscal(2,j,k)
-      wmoyt(i,j,k) = wmoyt(i,j,k) + wscal(2,j,k) 
-   ENDDO
-   DO i=nx-500+1,nx
-      ufull(i,j,k,l) = uscal(i-(nx-500),j,k)
-      wfull(i,j,k,l) = wscal(i-(nx-500),j,k)
-      umoyt(i,j,k) = umoyt(i,j,k) + uscal(i-(nx-500),j,k)
-      wmoyt(i,j,k) = wmoyt(i,j,k) + wscal(i-(nx-500),j,k)
-   ENDDO
-ENDDO
-ENDDO
+          !Stockage des valeurs complètes pour faire les calculs de (co)variance après avoir soustrait la moyenne
+          !Attention c’est excessivement spatiophage, possible que grâce à xlarge et des petits domaines
+          !Attention les indices sont decales pour replacer le trailing edge a la toute fin de la foret et avoir la continuite.
 
-ENDIF
+          DO j=2,ny-1
+            DO k=2,height_max
+              DO i=1,nx-500-1
+                ufull(i,j,k,l) = uscal(i+500,j,k)
+                wfull(i,j,k,l) = wscal(i+500,j,k)
+                umoyt(i,j,k) = umoyt(i,j,k) + uscal(i+500,j,k)
+                wmoyt(i,j,k) = wmoyt(i,j,k) + wscal(i+500,j,k)
+              ENDDO
+              DO i=nx-500,nx-500+1 !pour eviter la bande de nan due aux bords, ca marche pas quand meme
+                ufull(i,j,k,l) = uscal(2,j,k)
+                wfull(i,j,k,l) = wscal(2,j,k)
+                umoyt(i,j,k) = umoyt(i,j,k) + uscal(2,j,k)
+                wmoyt(i,j,k) = wmoyt(i,j,k) + wscal(2,j,k)
+              ENDDO
+              DO i=nx-500+1,nx
+                ufull(i,j,k,l) = uscal(i-(nx-500),j,k)
+                wfull(i,j,k,l) = wscal(i-(nx-500),j,k)
+                umoyt(i,j,k) = umoyt(i,j,k) + uscal(i-(nx-500),j,k)
+                wmoyt(i,j,k) = wmoyt(i,j,k) + wscal(i-(nx-500),j,k)
+              ENDDO
+            ENDDO
+          ENDDO
+
+        ENDIF
 
 !-----------------------------------------------------------------------
 !  4.9 Statistiques moyennees sur x-y (STATISTIQUE)
 !-----------------------------------------------------------------------
 
-	CALL STATISTIQUE(nx,ny,nz,nzsoil,uscal,vscal,wscal,&
+        CALL STATISTIQUE(nx,ny,nz,nzsoil,uscal,vscal,wscal,&
 
             Nxtraces,txtraces,&
-  
-            p,pt,qv,pol,tke,shflx_3d,latflx_3d,co2flx_3d,rnflx_3d,&
-	           TsC,TsC_sun,TsC_shade,tsoil,qsoil,&
-	           uwsous,vwsous,wptsous,wqvsous,wpolsous,&
-			   ventmoytp(:,l),vent2moytp(:,l),&
-	           umoytp(:,l),vmoytp(:,l),wmoytp(:,l),pmoytp(:,l),ptmoytp(:,l),qvmoytp(:,l),polmoytp(:,l),&
-			   u2moytp(:,l),v2moytp(:,l),w2moytp(:,l),p2moytp(:,l),pt2moytp(:,l),qv2moytp(:,l),pol2moytp(:,l),&
-			   u3moytp(:,l),v3moytp(:,l),w3moytp(:,l),pt3moytp(:,l),qv3moytp(:,l),pol3moytp(:,l),&
-			   u4moytp(:,l),v4moytp(:,l),w4moytp(:,l),pt4moytp(:,l),qv4moytp(:,l),pol4moytp(:,l),&
-			   uvmoytp(:,l),uwmoytp(:,l),vwmoytp(:,l),wpmoytp(:,l),wptmoytp(:,l),wqvmoytp(:,l),wpolmoytp(:,l),&
-			   tkemoytp(:,l),shflxmoytp(:,l,:),latflxmoytp(:,l,:),co2flxmoytp(:,l,:),rnflxmoytp(:,l,:),&
-			   shflx2moytp(:,l),latflx2moytp(:,l),co2flx2moytp(:,l),rnflx2moytp(:,l),&
-	           TsCmoytp(:,l,:),TsCsunmoytp(:,l),TsCshademoytp(:,l),tsoilmoytp(:,l),qsoilmoytp(:,l),&
-	           TsC2moytp(:,l),TsCsun2moytp(:,l),TsCshade2moytp(:,l),tsoil2moytp(:,l),qsoil2moytp(:,l),&
-			   uwsousmoytp(:,l),vwsousmoytp(:,l),wptsousmoytp(:,l),wqvsousmoytp(:,l),wpolsousmoytp(:,l),&
 
-			   shflx_vent_moytp(:,l),shflx_w_moytp(:,l),shflx_pt_moytp(:,l),shflx_qv_moytp(:,l),shflx_pol_moytp(:,l),&
-	           shflx_TsC_moytp(:,l),shflx_tsoil_moytp(:,l),shflx_qsoil_moytp(:,l),&
-			   
-			   latflx_vent_moytp(:,l),latflx_w_moytp(:,l),latflx_pt_moytp(:,l),latflx_qv_moytp(:,l),latflx_pol_moytp(:,l),&
-	           latflx_TsC_moytp(:,l),latflx_tsoil_moytp(:,l),latflx_qsoil_moytp(:,l),&
-			   
-			   co2flx_vent_moytp(:,l),co2flx_w_moytp(:,l),co2flx_pt_moytp(:,l),co2flx_qv_moytp(:,l),co2flx_pol_moytp(:,l),&
-	           co2flx_TsC_moytp(:,l),co2flx_tsoil_moytp(:,l),co2flx_qsoil_moytp(:,l), &
-			   
-			   TsC_vent_moytp(:,l),TsC_w_moytp(:,l),TsC_pt_moytp(:,l),TsC_qv_moytp(:,l),TsC_pol_moytp(:,l),&
-	           TsC_TsC_moytp(:,l),TsC_tsoil_moytp(:,l),TsC_qsoil_moytp(:,l), &
-        
+            p,pt,qv,pol,tke,shflx_3d,latflx_3d,co2flx_3d,rnflx_3d,&
+                   TsC,TsC_sun,TsC_shade,tsoil,qsoil,&
+                   uwsous,vwsous,wptsous,wqvsous,wpolsous,&
+                           ventmoytp(:,l),vent2moytp(:,l),&
+                   umoytp(:,l),vmoytp(:,l),wmoytp(:,l),pmoytp(:,l),ptmoytp(:,l),qvmoytp(:,l),polmoytp(:,l),&
+                           u2moytp(:,l),v2moytp(:,l),w2moytp(:,l),p2moytp(:,l),pt2moytp(:,l),qv2moytp(:,l),pol2moytp(:,l),&
+                           u3moytp(:,l),v3moytp(:,l),w3moytp(:,l),pt3moytp(:,l),qv3moytp(:,l),pol3moytp(:,l),&
+                           u4moytp(:,l),v4moytp(:,l),w4moytp(:,l),pt4moytp(:,l),qv4moytp(:,l),pol4moytp(:,l),&
+                           uvmoytp(:,l),uwmoytp(:,l),vwmoytp(:,l),wpmoytp(:,l),wptmoytp(:,l),wqvmoytp(:,l),wpolmoytp(:,l),&
+                           tkemoytp(:,l),shflxmoytp(:,l,:),latflxmoytp(:,l,:),co2flxmoytp(:,l,:),rnflxmoytp(:,l,:),&
+                           shflx2moytp(:,l),latflx2moytp(:,l),co2flx2moytp(:,l),rnflx2moytp(:,l),&
+                   TsCmoytp(:,l,:),TsCsunmoytp(:,l),TsCshademoytp(:,l),tsoilmoytp(:,l),qsoilmoytp(:,l),&
+                   TsC2moytp(:,l),TsCsun2moytp(:,l),TsCshade2moytp(:,l),tsoil2moytp(:,l),qsoil2moytp(:,l),&
+                           uwsousmoytp(:,l),vwsousmoytp(:,l),wptsousmoytp(:,l),wqvsousmoytp(:,l),wpolsousmoytp(:,l),&
+
+                           shflx_vent_moytp(:,l),shflx_w_moytp(:,l),shflx_pt_moytp(:,l),shflx_qv_moytp(:,l),shflx_pol_moytp(:,l),&
+                   shflx_TsC_moytp(:,l),shflx_tsoil_moytp(:,l),shflx_qsoil_moytp(:,l),&
+
+                           latflx_vent_moytp(:,l),latflx_w_moytp(:,l),latflx_pt_moytp(:,l),latflx_qv_moytp(:,l),latflx_pol_moytp(:,l),&
+                   latflx_TsC_moytp(:,l),latflx_tsoil_moytp(:,l),latflx_qsoil_moytp(:,l),&
+
+                           co2flx_vent_moytp(:,l),co2flx_w_moytp(:,l),co2flx_pt_moytp(:,l),co2flx_qv_moytp(:,l),co2flx_pol_moytp(:,l),&
+                   co2flx_TsC_moytp(:,l),co2flx_tsoil_moytp(:,l),co2flx_qsoil_moytp(:,l), &
+
+                           TsC_vent_moytp(:,l),TsC_w_moytp(:,l),TsC_pt_moytp(:,l),TsC_qv_moytp(:,l),TsC_pol_moytp(:,l),&
+                   TsC_TsC_moytp(:,l),TsC_tsoil_moytp(:,l),TsC_qsoil_moytp(:,l), &
+
                uwI(:,:,l),uwII(:,:,l),uwIII(:,:,l),uwIV(:,:,l),uwInb(:,:,l),uwIInb(:,:,l),uwIIInb(:,:,l),uwIVnb(:,:,l),&
                uwIm(:,:,l),uwIIm(:,:,l),uwIIIm(:,:,l),uwIVm(:,:,l),uwInbm(:,:,l),uwIInbm(:,:,l),uwIIInbm(:,:,l),uwIVnbm(:,:,l),&
                wtI(:,:,l),wtII(:,:,l),wtIII(:,:,l),wtIV(:,:,l),wtInb(:,:,l),wtIInb(:,:,l),wtIIInb(:,:,l),wtIVnb(:,:,l),&
@@ -2200,378 +2200,378 @@ ENDIF
                wqIm(:,:,l),wqIIm(:,:,l),wqIIIm(:,:,l),wqIVm(:,:,l),wqInbm(:,:,l),wqIInbm(:,:,l),wqIIInbm(:,:,l),wqIVnbm(:,:,l),&
                wcI(:,:,l),wcII(:,:,l),wcIII(:,:,l),wcIV(:,:,l),wcInb(:,:,l),wcIInb(:,:,l),wcIIInb(:,:,l),wcIVnb(:,:,l),&
                wcIm(:,:,l),wcIIm(:,:,l),wcIIIm(:,:,l),wcIVm(:,:,l),wcInbm(:,:,l),wcIInbm(:,:,l),wcIIInbm(:,:,l),wcIVnbm(:,:,l) &
-			   
-			   )
+
+                           )
 
 !-----------------------------------------------------------------------
 !  4.10 MuSICA : forcages et flux moyens (input_musica*.dat)
 !-----------------------------------------------------------------------
 
-	IF (MUSICA.EQ.1) THEN
+        IF (MUSICA.EQ.1) THEN
 
-       point_mesure = 25.0 !41.5 ! [CARO]
+          point_mesure = 25.0 !41.5 ! [CARO]
 
-	   DO k=2,nz-1
-	      IF ((zpscal(1,1,k).ge.point_mesure).AND.(zpscal(1,1,k-1).lt.point_mesure)) THEN
-		    DO j=1,ny-1
-		    DO i=1,nx-1
-      	        vent_musica(l) = vent_musica(l) + &
-      			      ((zpscal(1,1,k)-point_mesure)*SQRT(uscal(i,j,k-1)**2+vscal(i,j,k-1)**2+wscal(i,j,k-1)**2) + &
-      				  (point_mesure-zpscal(1,1,k-1))*SQRT(uscal(i,j,k)**2+vscal(i,j,k)**2+wscal(i,j,k)**2))&
-      				  /(zpscal(1,1,k)-zpscal(1,1,k-1))
-      	        dirvent_musica(l) = dirvent_musica(l) + MOD(ATAN2(&
-      			      ((zpscal(1,1,k)-point_mesure)*uscal(i,j,k-1) + &
-      				  (point_mesure-zpscal(1,1,k-1))*uscal(i,j,k))&
-      				  /(zpscal(1,1,k)-zpscal(1,1,k-1)) , &
-      			      ((zpscal(1,1,k)-point_mesure)*vscal(i,j,k-1) + &
-      				  (point_mesure-zpscal(1,1,k-1))*vscal(i,j,k))&
-      				  /(zpscal(1,1,k)-zpscal(1,1,k-1)) ),2*3.141592654)*180./3.141592654  !angle in degree, 0 to 360
-
-      	        pression_musica(l) = pression_musica(l) + &
-      			      ((zpscal(1,1,k)-point_mesure)*(pbar(i,j,k-1)+pprt(i,j,k-1)*rhobar(i,j,k-1)) + &
-      				  (point_mesure-zpscal(1,1,k-1))*(pbar(i,j,k)+pprt(i,j,k)*rhobar(i,j,k)))&
-      				  /(zpscal(1,1,k)-zpscal(1,1,k-1))
-      	        temp_musica(l) = temp_musica(l) + &
-      			      ((zpscal(1,1,k)-point_mesure)*(ptbar(i,j,k-1)+ptprt(i,j,k-1)) + &
-      				  (point_mesure-zpscal(1,1,k-1))*(ptbar(i,j,k)+ptprt(i,j,k)))&
-      				  /(zpscal(1,1,k)-zpscal(1,1,k-1))
-      	        qv_musica(l) = qv_musica(l) + &
-      			      ((zpscal(1,1,k)-point_mesure)*(qvbar(i,j,k-1)+qvprt(i,j,k-1)) + &
-      				  (point_mesure-zpscal(1,1,k-1))*(qvbar(i,j,k)+qvprt(i,j,k)))&
-      				  /(zpscal(1,1,k)-zpscal(1,1,k-1))
-      	        co2_musica(l) = co2_musica(l) + &
-      			      ((zpscal(1,1,k)-point_mesure)*(polbar(i,j,k-1)+polprt(i,j,k-1)) + &
-      				  (point_mesure-zpscal(1,1,k-1))*(polbar(i,j,k)+polprt(i,j,k)))&
-      				  /(zpscal(1,1,k)-zpscal(1,1,k-1))
-			ENDDO
-			ENDDO
-		  ENDIF
-	   ENDDO
-! [CARO]
-                DO j=1,ny-1
+          DO k=2,nz-1
+            IF ((zpscal(1,1,k).ge.point_mesure).AND.(zpscal(1,1,k-1).lt.point_mesure)) THEN
+              DO j=1,ny-1
                 DO i=1,nx-1
-      tsoil_musica(:,l) = tsoil_musica(:,l) + tsoil(i,j,:)
-      qsoil_musica(:,l) = qsoil_musica(:,l) + qsoil(i,j,:)
-                  ENDDO
-                  ENDDO
-radsw_musica(l) = SUM(radsw(1:nx-1,1:ny-1))
-radlwin_musica(l) = SUM(radlwin(1:nx-1,1:ny-1))
+                  vent_musica(l) = vent_musica(l) + &
+                                ((zpscal(1,1,k)-point_mesure)*SQRT(uscal(i,j,k-1)**2+vscal(i,j,k-1)**2+wscal(i,j,k-1)**2) + &
+                                    (point_mesure-zpscal(1,1,k-1))*SQRT(uscal(i,j,k)**2+vscal(i,j,k)**2+wscal(i,j,k)**2))&
+                                    /(zpscal(1,1,k)-zpscal(1,1,k-1))
+                  dirvent_musica(l) = dirvent_musica(l) + MOD(ATAN2(&
+                                ((zpscal(1,1,k)-point_mesure)*uscal(i,j,k-1) + &
+                                    (point_mesure-zpscal(1,1,k-1))*uscal(i,j,k))&
+                                    /(zpscal(1,1,k)-zpscal(1,1,k-1)) , &
+                                ((zpscal(1,1,k)-point_mesure)*vscal(i,j,k-1) + &
+                                    (point_mesure-zpscal(1,1,k-1))*vscal(i,j,k))&
+                                    /(zpscal(1,1,k)-zpscal(1,1,k-1)) ),2*3.141592654)*180./3.141592654  !angle in degree, 0 to 360
+
+                  pression_musica(l) = pression_musica(l) + &
+                                ((zpscal(1,1,k)-point_mesure)*(pbar(i,j,k-1)+pprt(i,j,k-1)*rhobar(i,j,k-1)) + &
+                                    (point_mesure-zpscal(1,1,k-1))*(pbar(i,j,k)+pprt(i,j,k)*rhobar(i,j,k)))&
+                                    /(zpscal(1,1,k)-zpscal(1,1,k-1))
+                  temp_musica(l) = temp_musica(l) + &
+                                ((zpscal(1,1,k)-point_mesure)*(ptbar(i,j,k-1)+ptprt(i,j,k-1)) + &
+                                    (point_mesure-zpscal(1,1,k-1))*(ptbar(i,j,k)+ptprt(i,j,k)))&
+                                    /(zpscal(1,1,k)-zpscal(1,1,k-1))
+                  qv_musica(l) = qv_musica(l) + &
+                                ((zpscal(1,1,k)-point_mesure)*(qvbar(i,j,k-1)+qvprt(i,j,k-1)) + &
+                                    (point_mesure-zpscal(1,1,k-1))*(qvbar(i,j,k)+qvprt(i,j,k)))&
+                                    /(zpscal(1,1,k)-zpscal(1,1,k-1))
+                  co2_musica(l) = co2_musica(l) + &
+                                ((zpscal(1,1,k)-point_mesure)*(polbar(i,j,k-1)+polprt(i,j,k-1)) + &
+                                    (point_mesure-zpscal(1,1,k-1))*(polbar(i,j,k)+polprt(i,j,k)))&
+                                    /(zpscal(1,1,k)-zpscal(1,1,k-1))
+                ENDDO
+              ENDDO
+            ENDIF
+          ENDDO
+! [CARO]
+          DO j=1,ny-1
+            DO i=1,nx-1
+              tsoil_musica(:,l) = tsoil_musica(:,l) + tsoil(i,j,:)
+              qsoil_musica(:,l) = qsoil_musica(:,l) + qsoil(i,j,:)
+            ENDDO
+          ENDDO
+          radsw_musica(l) = SUM(radsw(1:nx-1,1:ny-1))
+          radlwin_musica(l) = SUM(radlwin(1:nx-1,1:ny-1))
 ![\CARO]
 
-IF (l.eq.1) THEN
-OPEN ( 12, FILE = 'as_veg.plt', FORM = 'formatted')
+          IF (l.eq.1) THEN
+            OPEN ( 12, FILE = 'as_veg.plt', FORM = 'formatted')
 
-        WRITE (12,*)' TITLE = "As_veg"'
-        WRITE (12,'(a)')'VARIABLES="x" "z" "as_veg"'
-        WRITE(12,*) 'ZONE T="temps=',0,'", I=',nx-3,'J=',nz-1
+            WRITE (12,*)' TITLE = "As_veg"'
+            WRITE (12,'(a)')'VARIABLES="x" "z" "as_veg"'
+            WRITE(12,*) 'ZONE T="temps=',0,'", I=',nx-3,'J=',nz-1
 
-        DO k=1,nz-1
-        DO i=2,nx-2
+            DO k=1,nz-1
+              DO i=2,nx-2
                 write(12,*) 0.5*(x(i)+x(i+1)),zpscal(1,1,k),SUM(as_veg_3d(i,2:ny-1,k))/(ny-2)
-        ENDDO
-        ENDDO
-        write(*,*)as_veg_3d(3,3,1:13)
-CLOSE (12)
-ENDIF
+              ENDDO
+            ENDDO
+            write(*,*)as_veg_3d(3,3,1:13)
+            CLOSE (12)
+          ENDIF
 
-dragflx_3d(:,:,:) = as_veg_3d(:,:,:) / (1 + pi/2) * 0.2 * uscal(:,:,:) * SQRT(uscal(:,:,:)**2+vscal(:,:,:)**2+wscal(:,:,:)**2)*rhobar(:,:,:)
+          dragflx_3d(:,:,:) = as_veg_3d(:,:,:) / (1 + pi/2) * 0.2 * uscal(:,:,:) * SQRT(uscal(:,:,:)**2+vscal(:,:,:)**2+wscal(:,:,:)**2)*rhobar(:,:,:)
 !0.2 c'est Cd, voir dans init3d comment af_veg est defini a partir de as_veg
 
-       vent_musica(l) = vent_musica(l)/((nx-1)*(ny-1))
-       dirvent_musica(l) = dirvent_musica(l)/((nx-1)*(ny-1))
-       pression_musica(l) = pression_musica(l)/((nx-1)*(ny-1))
-       temp_musica(l) = temp_musica(l)/((nx-1)*(ny-1))
-       qv_musica(l) = qv_musica(l)/((nx-1)*(ny-1))
-       co2_musica(l) = co2_musica(l)/((nx-1)*(ny-1))
-       radsw_musica(l) = radsw_musica(l)/((nx-1)*(ny-1))
-       radlwin_musica(l) = radlwin_musica(l)/((nx-1)*(ny-1))
-       tsoil_musica(:,l) = tsoil_musica(:,l)/((nx-1)*(ny-1))-273.15
-       qsoil_musica(:,l) = qsoil_musica(:,l)/((nx-1)*(ny-1))
+          vent_musica(l) = vent_musica(l)/((nx-1)*(ny-1))
+          dirvent_musica(l) = dirvent_musica(l)/((nx-1)*(ny-1))
+          pression_musica(l) = pression_musica(l)/((nx-1)*(ny-1))
+          temp_musica(l) = temp_musica(l)/((nx-1)*(ny-1))
+          qv_musica(l) = qv_musica(l)/((nx-1)*(ny-1))
+          co2_musica(l) = co2_musica(l)/((nx-1)*(ny-1))
+          radsw_musica(l) = radsw_musica(l)/((nx-1)*(ny-1))
+          radlwin_musica(l) = radlwin_musica(l)/((nx-1)*(ny-1))
+          tsoil_musica(:,l) = tsoil_musica(:,l)/((nx-1)*(ny-1))-273.15
+          qsoil_musica(:,l) = qsoil_musica(:,l)/((nx-1)*(ny-1))
 
-	   HH = Hour+int((curtim+minute*60.)/3600.) 
-       mm = nint(((curtim+minute*60.)/3600.-int((curtim+minute*60)/3600.))*60.)
-       HHmm = HH*100+mm
+          HH = Hour+int((curtim+minute*60.)/3600.)
+          mm = nint(((curtim+minute*60.)/3600.-int((curtim+minute*60)/3600.))*60.)
+          HHmm = HH*100+mm
 
-       CALL julday( year, month, day, jday )         ! Get the Julian day
+          CALL julday( year, month, day, jday )         ! Get the Julian day
 ! [CARO] ajout de valeurs manquantes -9999.
-	   WRITE(33,'(I4,1(",",I4),24(",",F14.8))')YEAR,JDAY,HH+MM/60.,vent_musica(l),dirvent_musica(l),0.,&
-	         temp_musica(l)*(1.0E5/pression_musica(l))**(-287./1004.)-273.15,qv_musica(l)*1000.,pression_musica(l)/100.,&
-                 radsw_musica(l),radlwin_musica(l),co2_musica(l), -9999., -9999., -9999., -9999., -9999., -9999., -1.4, -9999., -9999., -9999., -9999., -9999., -9999., -9999.
+          WRITE(33,'(I4,1(",",I4),24(",",F14.8))')YEAR,JDAY,HH+MM/60.,vent_musica(l),dirvent_musica(l),0.,&
+                temp_musica(l)*(1.0E5/pression_musica(l))**(-287./1004.)-273.15,qv_musica(l)*1000.,pression_musica(l)/100.,&
+                radsw_musica(l),radlwin_musica(l),co2_musica(l), -9999., -9999., -9999., -9999., -9999., -9999., -1.4, -9999., -9999., -9999., -9999., -9999., -9999., -9999.
 
-	   WRITE(34,'(I4,1(",",I4),21(",",F14.8))')YEAR,JDAY,HH+MM/60.,tsoil_musica(:,l),qsoil_musica(:,l)
+          WRITE(34,'(I4,1(",",I4),21(",",F14.8))')YEAR,JDAY,HH+MM/60.,tsoil_musica(:,l),qsoil_musica(:,l)
 
-	ENDIF   
+        ENDIF
 
 !-----------------------------------------------------------------------
 !  4.11 HETEROGENY : sommes sur y des champs (tableaux *xkl)
 !-----------------------------------------------------------------------
 
-IF (HETEROGENY.EQ.1) THEN
-DO i=2,nx-1
-DO j=2,ny-1
-DO k=1,nz-1
-t_3dmyr(i,j,k) = (pt(i,j,k) + ptbar(i,j,k)) * &
-                 (((p(i,j,k) + pbar(i,j,k))/100000)**0.287) - 273.15
-rh_3dmyr(i,j,k) = (qv(i,j,k) + qvbar(i,j,k)) * 101325 / &
-                 (qv(i,j,k) + qvbar(i,j,k) * 0.378 + 0.622) / &
-                 (610.70 * 10**(7.5 * t_3dmyr(i,j,k) / (237.3 + t_3dmyr(i,j,k)))) * 100
-ENDDO
-ENDDO
-ENDDO
+        IF (HETEROGENY.EQ.1) THEN
+          DO i=2,nx-1
+            DO j=2,ny-1
+              DO k=1,nz-1
+                t_3dmyr(i,j,k) = (pt(i,j,k) + ptbar(i,j,k)) * &
+                                 (((p(i,j,k) + pbar(i,j,k))/100000)**0.287) - 273.15
+                rh_3dmyr(i,j,k) = (qv(i,j,k) + qvbar(i,j,k)) * 101325 / &
+                                 (qv(i,j,k) + qvbar(i,j,k) * 0.378 + 0.622) / &
+                                 (610.70 * 10**(7.5 * t_3dmyr(i,j,k) / (237.3 + t_3dmyr(i,j,k)))) * 100
+              ENDDO
+            ENDDO
+          ENDDO
 
-    DO i=2, nx-1
-      DO k=1, nz-1
-        !C'est degueu comme facon de faire maintenant qu'on ne regarde que
-        !la dimension spatiale il faudrait juste faire une var sans dim temporelle
-        !et sommer a chaque pas de temps dans la meme var.
-        uxkl(i,k,l) = SUM(uscal(i,2:ny-1,k))
-        ucartxkl(i,k,l) = SUM(uscalcart(i,2:ny-1,k))
-        vcartxkl(i,k,l) = SUM(vscalcart(i,2:ny-1,k))
-        vxkl(i,k,l) = SUM(vscal(i,2:ny-1,k))
-        wxkl(i,k,l) = SUM(wscal(i,2:ny-1,k))
-        pxkl(i,k,l) = SUM(p(i,2:ny-1,k))
-        ptxkl(i,k,l) = SUM(pt(i,2:ny-1,k))
-        qvxkl(i,k,l) = SUM(qv(i,2:ny-1,k))
-       !Tair: ptot = p+pbar, Tair=pttot * (ptot/100000)^0.287 - 273.15
-       !RH = e / esat * 100, avec esat = 610.70 * 10^(7.5 * Tair / (237.3 + Tair)) et e = qvtot * 101325 / (qvtot * 0.378 + 0.622)
-        !vpd = esat * (1-RH/100)
-        txkl(i,k,l) = SUM(t_3dmyr(i,2:ny-1,k))
-        rhxkl(i,k,l) = SUM(rh_3dmyr(i,2:ny-1,k))
-        vpdxkl(i,k,l) = SUM((610.70 * 10**(7.5 * t_3dmyr(i,2:ny-1,k) / (237.3 + t_3dmyr(i,2:ny-1,k))))*(1-rh_3dmyr(i,2:ny-1,k)/100))
-        t2xkl(i,k,l) = SUM(t_3dmyr(i,2:ny-1,k)**2)
-        rh2xkl(i,k,l) = SUM(rh_3dmyr(i,2:ny-1,k)**2)
-        polxkl(i,k,l) = SUM(pol(i,2:ny-1,k))
-        !thetaxkl(i,k,l) calculé en début (à "IF (ROTATION.EQ.1) THEN", avant que uscal ne soit réalloué)
-        !Calcul des variances
-        u2xkl(i,k,l) = SUM((uscal(i,2:ny-1,k))**2)
-        v2xkl(i,k,l) = SUM((vscal(i,2:ny-1,k))**2)
-        w2xkl(i,k,l) = SUM((wscal(i,2:ny-1,k))**2)
-        pt2xkl(i,k,l) = SUM((pt(i,2:ny-1,k))**2)
-        qv2xkl(i,k,l) = SUM((qv(i,2:ny-1,k))**2)
-        pol2xkl(i,k,l) = SUM((pol(i,2:ny-1,k))**2)
-        !Calcul des skewness normalisées par les variances à la puissance 3/2
-        u3xkl(i,k,l) = SUM(uscal(i,2:ny-1,k)**3)
-        v3xkl(i,k,l) = SUM(vscal(i,2:ny-1,k)**3)
-        w3xkl(i,k,l) = SUM(wscal(i,2:ny-1,k)**3)
-        pt3xkl(i,k,l) = SUM(pt(i,2:ny-1,k)**3)
-        qv3xkl(i,k,l) = SUM(qv(i,2:ny-1,k)**3)
-        pol3xkl(i,k,l) = SUM(pol(i,2:ny-1,k)**3)
-        !Calcul des écarts-types normalisés par la moyenne locale
-        !Calcul des flux (sous-maille et flux totaux)
-        uwsousxkl(i,k,l) = SUM(uwsous(i,2:ny-1,k))
-        vwsousxkl(i,k,l) = SUM(vwsous(i,2:ny-1,k))
-        wptsousxkl(i,k,l) = SUM(wptsous(i,2:ny-1,k))
-        wqvsousxkl(i,k,l) = SUM(wqvsous(i,2:ny-1,k))
-        wpolsousxkl(i,k,l) = SUM(wpolsous(i,2:ny-1,k))
-        uwxkl(i,k,l) = SUM((uscal(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-        vwxkl(i,k,l) = SUM((vscal(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-        wptxkl(i,k,l) = SUM((pt(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-        wqvxkl(i,k,l) = SUM((qv(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-        wpolxkl(i,k,l) = SUM((pol(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-        !Calcul des coefficients de corrélation croisée
-        !Attention les calculs sont probablement faux depuis le changement de calcul des variances
-        ruwxkl(i,k,l) = (uwxkl(i,k,l)+uwsousxkl(i,k,l))/SQRT(ABS(u2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
-        rwptxkl(i,k,l) = (wptxkl(i,k,l)+wptsousxkl(i,k,l))/SQRT(ABS(pt2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
-        rwqvxkl(i,k,l) = (wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/SQRT(ABS(qv2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
-        rwpolxkl(i,k,l) = (wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/SQRT(ABS(pol2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
-        !Flux MuSiCA
-        shflxmoyxkl(i,k,l) = SUM(shflx_3d(i,2:ny-1,k))
-        latflxmoyxkl(i,k,l) = SUM(latflx_3d(i,2:ny-1,k))
-        co2flxmoyxkl(i,k,l) = SUM(co2flx_3d(i,2:ny-1,k))
-        rnflxmoyxkl(i,k,l) = SUM(rnflx_3d(i,2:ny-1,k))
-        dragflxmoyxkl(i,k,l) = SUM(dragflx_3d(i,2:ny-1,k))
-        !Est-ce que je suis sûre de moi pour le calcul de la TKE ?
-        tkemoyxkl(i,k,l) = SUM(tke(i,2:ny-1,k)) !Attention, uniquement la TKE de sousmaille ici!
-        !zsurl je ne sais pas comment gerer le /ny qui n'y etait pas quand il etait fait avant
-        zsurlxkl(i,k,l) = (zpscal(1,1,k)-0.7*Hcanopee)/(-SQRT(SQRT((uwxkl(i,k,l)+uwsousxkl(i,k,l))**2+(vwxkl(i,k,l)+vwsousxkl(i,k,l))**2))**3*(ptbar(1,1,k)+ptxkl(i,k,l))*(1+0.608*qvxkl(i,k,l))/(0.40*9.81*(wptxkl(i,k,l)+wptsousxkl(i,k,l)+0.608*wqvxkl(i,k,l)+0.608*wqvsousxkl(i,k,l))))
-        TsCxkl(i,k,l) = SUM(TsC(i,2:ny-1,k))
-        TsCsunxkl(i,k,l) = SUM(TsC_sun(i,2:ny-1,k))
-        TsCshadexkl(i,k,l) = SUM(TsC_shade(i,2:ny-1,k))
+          DO i=2, nx-1
+            DO k=1, nz-1
+              !C'est degueu comme facon de faire maintenant qu'on ne regarde que
+              !la dimension spatiale il faudrait juste faire une var sans dim temporelle
+              !et sommer a chaque pas de temps dans la meme var.
+              uxkl(i,k,l) = SUM(uscal(i,2:ny-1,k))
+              ucartxkl(i,k,l) = SUM(uscalcart(i,2:ny-1,k))
+              vcartxkl(i,k,l) = SUM(vscalcart(i,2:ny-1,k))
+              vxkl(i,k,l) = SUM(vscal(i,2:ny-1,k))
+              wxkl(i,k,l) = SUM(wscal(i,2:ny-1,k))
+              pxkl(i,k,l) = SUM(p(i,2:ny-1,k))
+              ptxkl(i,k,l) = SUM(pt(i,2:ny-1,k))
+              qvxkl(i,k,l) = SUM(qv(i,2:ny-1,k))
+              !Tair: ptot = p+pbar, Tair=pttot * (ptot/100000)^0.287 - 273.15
+              !RH = e / esat * 100, avec esat = 610.70 * 10^(7.5 * Tair / (237.3 + Tair)) et e = qvtot * 101325 / (qvtot * 0.378 + 0.622)
+              !vpd = esat * (1-RH/100)
+              txkl(i,k,l) = SUM(t_3dmyr(i,2:ny-1,k))
+              rhxkl(i,k,l) = SUM(rh_3dmyr(i,2:ny-1,k))
+              vpdxkl(i,k,l) = SUM((610.70 * 10**(7.5 * t_3dmyr(i,2:ny-1,k) / (237.3 + t_3dmyr(i,2:ny-1,k))))*(1-rh_3dmyr(i,2:ny-1,k)/100))
+              t2xkl(i,k,l) = SUM(t_3dmyr(i,2:ny-1,k)**2)
+              rh2xkl(i,k,l) = SUM(rh_3dmyr(i,2:ny-1,k)**2)
+              polxkl(i,k,l) = SUM(pol(i,2:ny-1,k))
+              !thetaxkl(i,k,l) calculé en début (à "IF (ROTATION.EQ.1) THEN", avant que uscal ne soit réalloué)
+              !Calcul des variances
+              u2xkl(i,k,l) = SUM((uscal(i,2:ny-1,k))**2)
+              v2xkl(i,k,l) = SUM((vscal(i,2:ny-1,k))**2)
+              w2xkl(i,k,l) = SUM((wscal(i,2:ny-1,k))**2)
+              pt2xkl(i,k,l) = SUM((pt(i,2:ny-1,k))**2)
+              qv2xkl(i,k,l) = SUM((qv(i,2:ny-1,k))**2)
+              pol2xkl(i,k,l) = SUM((pol(i,2:ny-1,k))**2)
+              !Calcul des skewness normalisées par les variances à la puissance 3/2
+              u3xkl(i,k,l) = SUM(uscal(i,2:ny-1,k)**3)
+              v3xkl(i,k,l) = SUM(vscal(i,2:ny-1,k)**3)
+              w3xkl(i,k,l) = SUM(wscal(i,2:ny-1,k)**3)
+              pt3xkl(i,k,l) = SUM(pt(i,2:ny-1,k)**3)
+              qv3xkl(i,k,l) = SUM(qv(i,2:ny-1,k)**3)
+              pol3xkl(i,k,l) = SUM(pol(i,2:ny-1,k)**3)
+              !Calcul des écarts-types normalisés par la moyenne locale
+              !Calcul des flux (sous-maille et flux totaux)
+              uwsousxkl(i,k,l) = SUM(uwsous(i,2:ny-1,k))
+              vwsousxkl(i,k,l) = SUM(vwsous(i,2:ny-1,k))
+              wptsousxkl(i,k,l) = SUM(wptsous(i,2:ny-1,k))
+              wqvsousxkl(i,k,l) = SUM(wqvsous(i,2:ny-1,k))
+              wpolsousxkl(i,k,l) = SUM(wpolsous(i,2:ny-1,k))
+              uwxkl(i,k,l) = SUM((uscal(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
+              vwxkl(i,k,l) = SUM((vscal(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
+              wptxkl(i,k,l) = SUM((pt(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
+              wqvxkl(i,k,l) = SUM((qv(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
+              wpolxkl(i,k,l) = SUM((pol(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
+              !Calcul des coefficients de corrélation croisée
+              !Attention les calculs sont probablement faux depuis le changement de calcul des variances
+              ruwxkl(i,k,l) = (uwxkl(i,k,l)+uwsousxkl(i,k,l))/SQRT(ABS(u2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
+              rwptxkl(i,k,l) = (wptxkl(i,k,l)+wptsousxkl(i,k,l))/SQRT(ABS(pt2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
+              rwqvxkl(i,k,l) = (wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/SQRT(ABS(qv2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
+              rwpolxkl(i,k,l) = (wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/SQRT(ABS(pol2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
+              !Flux MuSiCA
+              shflxmoyxkl(i,k,l) = SUM(shflx_3d(i,2:ny-1,k))
+              latflxmoyxkl(i,k,l) = SUM(latflx_3d(i,2:ny-1,k))
+              co2flxmoyxkl(i,k,l) = SUM(co2flx_3d(i,2:ny-1,k))
+              rnflxmoyxkl(i,k,l) = SUM(rnflx_3d(i,2:ny-1,k))
+              dragflxmoyxkl(i,k,l) = SUM(dragflx_3d(i,2:ny-1,k))
+              !Est-ce que je suis sûre de moi pour le calcul de la TKE ?
+              tkemoyxkl(i,k,l) = SUM(tke(i,2:ny-1,k)) !Attention, uniquement la TKE de sousmaille ici!
+              !zsurl je ne sais pas comment gerer le /ny qui n'y etait pas quand il etait fait avant
+              zsurlxkl(i,k,l) = (zpscal(1,1,k)-0.7*Hcanopee)/(-SQRT(SQRT((uwxkl(i,k,l)+uwsousxkl(i,k,l))**2+(vwxkl(i,k,l)+vwsousxkl(i,k,l))**2))**3*(ptbar(1,1,k)+ptxkl(i,k,l))*(1+0.608*qvxkl(i,k,l))/(0.40*9.81*(wptxkl(i,k,l)+wptsousxkl(i,k,l)+0.608*wqvxkl(i,k,l)+0.608*wqvsousxkl(i,k,l))))
+              TsCxkl(i,k,l) = SUM(TsC(i,2:ny-1,k))
+              TsCsunxkl(i,k,l) = SUM(TsC_sun(i,2:ny-1,k))
+              TsCshadexkl(i,k,l) = SUM(TsC_shade(i,2:ny-1,k))
 
-         !Hauteur de pbl non ajoutée
-        
-        ! Replace nan and huge values
-      ENDDO
+              !Hauteur de pbl non ajoutée
 
-        !flux quantite de mouvement a la surface pour drag
-        dragflxmoyxkl(i,1,l) = SUM(SQRT(usflx(i,2:ny-1)**2 + vsflx(i,2:ny-1)**2))
+              ! Replace nan and huge values
+            ENDDO
 
-      DO k=1, nzsoil
-        tsoilxkl(i,k,l) = SUM(tsoil(i,2:ny-1,k))
-        qsoilxkl(i,k,l) = SUM(qsoil(i,2:ny-1,k))
-      ENDDO
+            !flux quantite de mouvement a la surface pour drag
+            dragflxmoyxkl(i,1,l) = SUM(SQRT(usflx(i,2:ny-1)**2 + vsflx(i,2:ny-1)**2))
 
-    ENDDO
-    where (abs(ruwxkl(:,:,l))>HUGE(abs(ruwxkl(:,:,l)))) ruwxkl(:,:,l)=-999.
-    where (abs(rwptxkl(:,:,l))>HUGE(abs(rwptxkl(:,:,l)))) rwptxkl(:,:,l)=-999.
-    where (abs(rwqvxkl(:,:,l))>HUGE(abs(rwqvxkl(:,:,l)))) rwqvxkl(:,:,l)=-999.
-    where (abs(rwpolxkl(:,:,l))>HUGE(abs(rwpolxkl(:,:,l)))) rwpolxkl(:,:,l)=-999.
-    where (ieee_is_nan(ruwxkl(:,:,l))) ruwxkl(:,:,l)=-999.
-    where (ieee_is_nan(rwptxkl(:,:,l))) rwptxkl(:,:,l)=-999.
-    where (ieee_is_nan(rwqvxkl(:,:,l))) rwqvxkl(:,:,l)=-999.
-    where (ieee_is_nan(rwpolxkl(:,:,l))) rwpolxkl(:,:,l)=-999.
-    write(*,*) 'tableaux .xkl créés pour l=',l
-ENDIF !HETEROGENY
+            DO k=1, nzsoil
+              tsoilxkl(i,k,l) = SUM(tsoil(i,2:ny-1,k))
+              qsoilxkl(i,k,l) = SUM(qsoil(i,2:ny-1,k))
+            ENDDO
+
+          ENDDO
+          where (abs(ruwxkl(:,:,l))>HUGE(abs(ruwxkl(:,:,l)))) ruwxkl(:,:,l)=-999.
+          where (abs(rwptxkl(:,:,l))>HUGE(abs(rwptxkl(:,:,l)))) rwptxkl(:,:,l)=-999.
+          where (abs(rwqvxkl(:,:,l))>HUGE(abs(rwqvxkl(:,:,l)))) rwqvxkl(:,:,l)=-999.
+          where (abs(rwpolxkl(:,:,l))>HUGE(abs(rwpolxkl(:,:,l)))) rwpolxkl(:,:,l)=-999.
+          where (ieee_is_nan(ruwxkl(:,:,l))) ruwxkl(:,:,l)=-999.
+          where (ieee_is_nan(rwptxkl(:,:,l))) rwptxkl(:,:,l)=-999.
+          where (ieee_is_nan(rwqvxkl(:,:,l))) rwqvxkl(:,:,l)=-999.
+          where (ieee_is_nan(rwpolxkl(:,:,l))) rwpolxkl(:,:,l)=-999.
+          write(*,*) 'tableaux .xkl créés pour l=',l
+        ENDIF !HETEROGENY
 
 !-----------------------------------------------------------------------
 !  4.12 Hauteur de la CLA et echelles (u*, w*, theta*, q*, c*)
 !-----------------------------------------------------------------------
 
-            CALL pbldepth_moy_old(nz,ptmoytp(:,l),qvmoytp(:,l),ptbar(1,1,:),zp(1,1,:),       &
-                              pbldpth_moytp(l),kcanopee)
-            
-                        DO k=2,nz
-        DO i=1,3
-			   rnflxmoytp_can(l,i) = rnflxmoytp_can(l,i) + rnflxmoytp(k,l,i)
-			   shflxmoytp_can(l,i) = shflxmoytp_can(l,i) + shflxmoytp(k,l,i)
-			   latflxmoytp_can(l,i) = latflxmoytp_can(l,i) + latflxmoytp(k,l,i)
-			   co2flxmoytp_can(l,i) = co2flxmoytp_can(l,i) + co2flxmoytp(k,l,i)
+        CALL pbldepth_moy_old(nz,ptmoytp(:,l),qvmoytp(:,l),ptbar(1,1,:),zp(1,1,:),       &
+                          pbldpth_moytp(l),kcanopee)
+
+        DO k=2,nz
+          DO i=1,3
+            rnflxmoytp_can(l,i) = rnflxmoytp_can(l,i) + rnflxmoytp(k,l,i)
+            shflxmoytp_can(l,i) = shflxmoytp_can(l,i) + shflxmoytp(k,l,i)
+            latflxmoytp_can(l,i) = latflxmoytp_can(l,i) + latflxmoytp(k,l,i)
+            co2flxmoytp_can(l,i) = co2flxmoytp_can(l,i) + co2flxmoytp(k,l,i)
+          ENDDO
         ENDDO
-			ENDDO
-                        
-            rho00 = rhobar(5,5,kref)
 
-			theta0 = ptbar(5,5,kref) + ptmoytp(kref,l)
+        rho00 = rhobar(5,5,kref)
 
-			wstar(l) = (9.81*pbldpth_moytp(l)*(wptmoytp(kref,l)+wptsousmoytp(kref,l)+0.608*wqvmoytp(kref,l)+0.608*wqvsousmoytp(kref,l))/((ptbar(1,1,kref)+ptmoytp(kref,l))*(1+0.608*qvmoytp(kref,l))))**(1./3.)
+        theta0 = ptbar(5,5,kref) + ptmoytp(kref,l)
 
-			ustar(l) = SQRT(SQRT((uwmoytp(kref,l)+uwsousmoytp(kref,l))**2+(vwmoytp(kref,l)+vwsousmoytp(kref,l))**2))
-            
-            wstarm(l)=abs((wstar(l)**3+5*ustar(l)**3)**(1./3.))
+        wstar(l) = (9.81*pbldpth_moytp(l)*(wptmoytp(kref,l)+wptsousmoytp(kref,l)+0.608*wqvmoytp(kref,l)+0.608*wqvsousmoytp(kref,l))/((ptbar(1,1,kref)+ptmoytp(kref,l))*(1+0.608*qvmoytp(kref,l))))**(1./3.)
 
-			thetavstar(l) = ((shflxmoytp_can(l,1)+shflxmoytp(1,l,1))/(Cpair*rho00)+0.608*(latflxmoytp_can(l,1)+latflxmoytp(1,l,1))/(Lvapr*rho00))/wstarm(l)
+        ustar(l) = SQRT(SQRT((uwmoytp(kref,l)+uwsousmoytp(kref,l))**2+(vwmoytp(kref,l)+vwsousmoytp(kref,l))**2))
 
-			thetastar(l) = (shflxmoytp_can(l,1)+shflxmoytp(1,l,1))/(Cpair*rho00*wstarm(l))
+        wstarm(l)=abs((wstar(l)**3+5*ustar(l)**3)**(1./3.))
 
-			qvstar(l) = (latflxmoytp_can(l,1)+latflxmoytp(1,l,1))/(rho00*wstarm(l)*Lvapr)
+        thetavstar(l) = ((shflxmoytp_can(l,1)+shflxmoytp(1,l,1))/(Cpair*rho00)+0.608*(latflxmoytp_can(l,1)+latflxmoytp(1,l,1))/(Lvapr*rho00))/wstarm(l)
 
-			polstar(l) = (co2flxmoytp_can(l,1)+co2flxmoytp(1,l,1))*Md/(rho00*wstarm(l))
+        thetastar(l) = (shflxmoytp_can(l,1)+shflxmoytp(1,l,1))/(Cpair*rho00*wstarm(l))
 
-                        PRINT *,"l, zref, wstar, pbldpth_moytp, ustar, uwmoytp, uwsousmoytp, vwmoytp, vwsousmoytp, wstarm, uwsousmoytp(kref+1,l), uwxkl, uwsousxkl"
-                        PRINT *,l,zpscal(1,1,kref),wstar(l),pbldpth_moytp(l),ustar(l),uwmoytp(kref,l),uwsousmoytp(kref,l),vwmoytp(kref,l),vwsousmoytp(kref,l),wstarm(l),uwsousmoytp(kref+1,l),uwxkl(10,kref,l),uwsousxkl(10,kref,l)
+        qvstar(l) = (latflxmoytp_can(l,1)+latflxmoytp(1,l,1))/(rho00*wstarm(l)*Lvapr)
+
+        polstar(l) = (co2flxmoytp_can(l,1)+co2flxmoytp(1,l,1))*Md/(rho00*wstarm(l))
+
+        PRINT *,"l, zref, wstar, pbldpth_moytp, ustar, uwmoytp, uwsousmoytp, vwmoytp, vwsousmoytp, wstarm, uwsousmoytp(kref+1,l), uwxkl, uwsousxkl"
+        PRINT *,l,zpscal(1,1,kref),wstar(l),pbldpth_moytp(l),ustar(l),uwmoytp(kref,l),uwsousmoytp(kref,l),vwmoytp(kref,l),vwsousmoytp(kref,l),wstarm(l),uwsousmoytp(kref+1,l),uwxkl(10,kref,l),uwsousxkl(10,kref,l)
 
 !-----------------------------------------------------------------------
 !  4.13 HETEROGENY : coupes instantanees x-z et x-y (premier fichier de chaque periode)
 !-----------------------------------------------------------------------
 
-IF (HETEROGENY.EQ.1) THEN
-  !Ecriture des champs x-y à t fixé
-  !p, qv, pt, pol sont les perturbations par rapport à l’état initial.
-  !il faut donc retirer la moyenne de cette perturbation sur la coupe pour avoir p’ pt’ qv’ pol’
+        IF (HETEROGENY.EQ.1) THEN
+          !Ecriture des champs x-y à t fixé
+          !p, qv, pt, pol sont les perturbations par rapport à l’état initial.
+          !il faut donc retirer la moyenne de cette perturbation sur la coupe pour avoir p’ pt’ qv’ pol’
 
-  nxnyinv = 1./ (((nx-2)*(ny-2)))
+          nxnyinv = 1./ (((nx-2)*(ny-2)))
 
-  IF (ANY(per_deb(1:Nper)==l)) THEN !instantanes au premier fichier de chaque periode de moyenne
+          IF (ANY(per_deb(1:Nper)==l)) THEN !instantanes au premier fichier de chaque periode de moyenne
 
-  WRITE(96,*) 'ZONE T="t=',time_arps(l),'", I=',nx-2,'J=',nz
-  DO k=1, nz
-     DO i=2, nx-1
-        WRITE(96,*)xscal(i),zpscal(1,1,k),&
-                uscal(i,80,k)/wstarm(l),&
-                vscal(i,80,k)/wstarm(l),&
-                uscalcart(i,80,k),vscalcart(i,80,k),&
-                wscal(i,80,k)/wstarm(l),&
-                p(i,80,k),pt(i,80,k)/thetastar(l),&
-                qv(i,80,k)/qvstar(l),pol(i,80,k)/polstar(l),&
-                (tke(i,80,k)+0.5*((uscal(i,80,k)-umoytp(k,l))**2+(vscal(i,80,k)-vmoytp(k,l))**2+(wscal(i,80,k)-wmoytp(k,l))**2))/wstarm(l)**2,&
-                tem5(i,80,k),&
-                ((uscal(i,80,k)-umoytp(k,l))*(wscal(i,80,k)-wmoytp(k,l))+uwsous(i,80,k))/wstarm(l)/wstarm(l),& !uw
-                ((wscal(i,80,k)-wmoytp(k,l))*(pt(i,80,k)-ptmoytp(k,l))+wptsous(i,80,k))/wstarm(l)/thetastar(l),& !wpt
-                ((wscal(i,80,k)-wmoytp(k,l))*(qv(i,80,k)-qvmoytp(k,l))+wqvsous(i,80,k))/wstarm(l)/qvstar(l),& !wqv
-                ((wscal(i,80,k)-wmoytp(k,l))*(pol(i,80,k)-polmoytp(k,l))+wpolsous(i,80,k))/wstarm(l)/polstar(l) !wpol
-     ENDDO
-  ENDDO
-  
-  WRITE(97,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)                    
-    DO j=1, ny, 2
-        DO i=1, nx, 2
-          WRITE(97,*)xscal(i),yscal(j),&
-          (uscal(i,j,48)-umoytp(48,l))/wstarm(l),& !.scalcart : sans rotation
-          (vscal(i,j,48)-vmoytp(48,l))/wstarm(l),&
-          uscalcart(i,j,48),vscalcart(i,j,48),&
-          (wscal(i,j,48)-wmoytp(48,l))/wstarm(l),& !.scal : avec rotation (v très faible)
-          p(i,j,48)-pmoytp(48,l),(pt(i,j,48)-ptmoytp(48,l))/thetastar(l),&
-          (qv(i,j,48)-qvmoytp(48,l))/qvstar(l),(pol(i,j,48)-polmoytp(48,l))/polstar(l),&
-          (tke(i,j,48)+0.5*((uscal(i,j,48)-umoytp(48,l))**2+(vscal(i,j,48)-vmoytp(48,l))**2+(wscal(i,j,48)-wmoytp(48,l))**2))/wstarm(l)**2,&
-          tem5(i,j,48),&
-          ((uscal(i,j,48)-umoytp(48,l))*(wscal(i,j,48)-wmoytp(48,l))+uwsous(i,j,48))/wstarm(l)/wstarm(l),& !uw
-          ((wscal(i,j,48)-wmoytp(48,l))*(pt(i,j,48)-ptmoytp(48,l))+wptsous(i,j,48))/wstarm(l)/thetastar(l),& !wpt
-          ((wscal(i,j,48)-wmoytp(48,l))*(qv(i,j,48)-qvmoytp(48,l))+wqvsous(i,j,48))/wstarm(l)/qvstar(l),& !wqv
-          ((wscal(i,j,48)-wmoytp(48,l))*(pol(i,j,48)-polmoytp(48,l))+wpolsous(i,j,48))/wstarm(l)/polstar(l) !wpol
-       ENDDO
-    ENDDO
+            WRITE(96,*) 'ZONE T="t=',time_arps(l),'", I=',nx-2,'J=',nz
+            DO k=1, nz
+              DO i=2, nx-1
+                WRITE(96,*)xscal(i),zpscal(1,1,k),&
+                        uscal(i,80,k)/wstarm(l),&
+                        vscal(i,80,k)/wstarm(l),&
+                        uscalcart(i,80,k),vscalcart(i,80,k),&
+                        wscal(i,80,k)/wstarm(l),&
+                        p(i,80,k),pt(i,80,k)/thetastar(l),&
+                        qv(i,80,k)/qvstar(l),pol(i,80,k)/polstar(l),&
+                        (tke(i,80,k)+0.5*((uscal(i,80,k)-umoytp(k,l))**2+(vscal(i,80,k)-vmoytp(k,l))**2+(wscal(i,80,k)-wmoytp(k,l))**2))/wstarm(l)**2,&
+                        tem5(i,80,k),&
+                        ((uscal(i,80,k)-umoytp(k,l))*(wscal(i,80,k)-wmoytp(k,l))+uwsous(i,80,k))/wstarm(l)/wstarm(l),& !uw
+                        ((wscal(i,80,k)-wmoytp(k,l))*(pt(i,80,k)-ptmoytp(k,l))+wptsous(i,80,k))/wstarm(l)/thetastar(l),& !wpt
+                        ((wscal(i,80,k)-wmoytp(k,l))*(qv(i,80,k)-qvmoytp(k,l))+wqvsous(i,80,k))/wstarm(l)/qvstar(l),& !wqv
+                        ((wscal(i,80,k)-wmoytp(k,l))*(pol(i,80,k)-polmoytp(k,l))+wpolsous(i,80,k))/wstarm(l)/polstar(l) !wpol
+              ENDDO
+            ENDDO
 
-  WRITE(95,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)
-  DO j=1, ny, 2
-     DO i=1, nx, 2
-       WRITE(95,*)xscal(i),yscal(j),&
-       shflx_3d(i,j,11),latflx_3d(i,j,11),rnflx_3d(i,j,11)
-     ENDDO
-  ENDDO
-  
-  WRITE(94,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)
-    DO j=1, ny, 2
-        DO i=1, nx, 2
-          WRITE(94,*)xscal(i),yscal(j),&
-          (uscal(i,j,5)-umoytp(5,l))/wstarm(l),& !.scalcart : sans rotation
-          (vscal(i,j,5)-vmoytp(5,l))/wstarm(l),&
-          uscalcart(i,j,5),vscalcart(i,j,5),&
-          (wscal(i,j,5)-wmoytp(5,l))/wstarm(l),& !.scal : avec rotation (v très faible)
-          p(i,j,5)-pmoytp(5,l),(pt(i,j,5)-ptmoytp(5,l))/thetastar(l),&
-          (qv(i,j,5)-qvmoytp(5,l))/qvstar(l),(pol(i,j,5)-polmoytp(5,l))/polstar(l),&
-          (tke(i,j,5)+0.5*((uscal(i,j,5)-umoytp(5,l))**2+(vscal(i,j,5)-vmoytp(5,l))**2+(wscal(i,j,5)-wmoytp(5,l))**2))/wstarm(l)**2,&
-          tem5(i,j,5),&
-          ((uscal(i,j,5)-umoytp(5,l))*(wscal(i,j,5)-wmoytp(5,l))+uwsous(i,j,5))/wstarm(l)/wstarm(l),& !uw
-          ((wscal(i,j,5)-wmoytp(5,l))*(pt(i,j,5)-ptmoytp(5,l))+wptsous(i,j,5))/wstarm(l)/thetastar(l),& !wpt
-          ((wscal(i,j,5)-wmoytp(5,l))*(qv(i,j,5)-qvmoytp(5,l))+wqvsous(i,j,5))/wstarm(l)/qvstar(l),& !wqv
-          ((wscal(i,j,5)-wmoytp(5,l))*(pol(i,j,5)-polmoytp(5,l))+wpolsous(i,j,5))/wstarm(l)/polstar(l) !wpol
-        ENDDO
-    ENDDO
+            WRITE(97,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)
+            DO j=1, ny, 2
+              DO i=1, nx, 2
+                WRITE(97,*)xscal(i),yscal(j),&
+                    (uscal(i,j,48)-umoytp(48,l))/wstarm(l),& !.scalcart : sans rotation
+                    (vscal(i,j,48)-vmoytp(48,l))/wstarm(l),&
+                    uscalcart(i,j,48),vscalcart(i,j,48),&
+                    (wscal(i,j,48)-wmoytp(48,l))/wstarm(l),& !.scal : avec rotation (v très faible)
+                    p(i,j,48)-pmoytp(48,l),(pt(i,j,48)-ptmoytp(48,l))/thetastar(l),&
+                    (qv(i,j,48)-qvmoytp(48,l))/qvstar(l),(pol(i,j,48)-polmoytp(48,l))/polstar(l),&
+                    (tke(i,j,48)+0.5*((uscal(i,j,48)-umoytp(48,l))**2+(vscal(i,j,48)-vmoytp(48,l))**2+(wscal(i,j,48)-wmoytp(48,l))**2))/wstarm(l)**2,&
+                    tem5(i,j,48),&
+                    ((uscal(i,j,48)-umoytp(48,l))*(wscal(i,j,48)-wmoytp(48,l))+uwsous(i,j,48))/wstarm(l)/wstarm(l),& !uw
+                    ((wscal(i,j,48)-wmoytp(48,l))*(pt(i,j,48)-ptmoytp(48,l))+wptsous(i,j,48))/wstarm(l)/thetastar(l),& !wpt
+                    ((wscal(i,j,48)-wmoytp(48,l))*(qv(i,j,48)-qvmoytp(48,l))+wqvsous(i,j,48))/wstarm(l)/qvstar(l),& !wqv
+                    ((wscal(i,j,48)-wmoytp(48,l))*(pol(i,j,48)-polmoytp(48,l))+wpolsous(i,j,48))/wstarm(l)/polstar(l) !wpol
+              ENDDO
+            ENDDO
 
-  WRITE(98,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)
-    DO j=1, ny, 2
-        DO i=1, nx, 2
-          WRITE(98,*)xscal(i),yscal(j),&
-          (uscal(i,j,12)-umoytp(12,l))/wstarm(l),& !.scalcart : sans rotation
-          (vscal(i,j,12)-vmoytp(12,l))/wstarm(l),&
-          uscalcart(i,j,12),vscalcart(i,j,12),&
-          (wscal(i,j,12)-wmoytp(12,l))/wstarm(l),& !.scal : avec rotation (v très faible)
-          p(i,j,12)-pmoytp(12,l),(pt(i,j,12)-ptmoytp(12,l))/thetastar(l),&
-          (qv(i,j,12)-qvmoytp(12,l))/qvstar(l),(pol(i,j,12)-polmoytp(12,l))/polstar(l),&
-          (tke(i,j,12)+0.5*((uscal(i,j,12)-umoytp(12,l))**2+(vscal(i,j,12)-vmoytp(12,l))**2+(wscal(i,j,12)-wmoytp(12,l))**2))/wstarm(l)**2,&
-          tem5(i,j,12),&
-          ((uscal(i,j,12)-umoytp(12,l))*(wscal(i,j,12)-wmoytp(12,l))+uwsous(i,j,12))/wstarm(l)/wstarm(l),& !uw
-          ((wscal(i,j,12)-wmoytp(12,l))*(pt(i,j,12)-ptmoytp(12,l))+wptsous(i,j,12))/wstarm(l)/thetastar(l),& !wpt
-          ((wscal(i,j,12)-wmoytp(12,l))*(qv(i,j,12)-qvmoytp(12,l))+wqvsous(i,j,12))/wstarm(l)/qvstar(l),& !wqv
-          ((wscal(i,j,12)-wmoytp(12,l))*(pol(i,j,12)-polmoytp(12,l))+wpolsous(i,j,12))/wstarm(l)/polstar(l) !wpol
-        ENDDO
-    ENDDO
+            WRITE(95,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)
+            DO j=1, ny, 2
+              DO i=1, nx, 2
+                WRITE(95,*)xscal(i),yscal(j),&
+                    shflx_3d(i,j,11),latflx_3d(i,j,11),rnflx_3d(i,j,11)
+              ENDDO
+            ENDDO
 
-    WRITE(99,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)                    
-      DO j=1, ny, 2
-          DO i=1, nx, 2
-            WRITE(99,*)xscal(i),yscal(j),&
-          (uscal(i,j,26)-umoytp(26,l))/wstarm(l),& !.scalcart : sans rotation
-          (vscal(i,j,26)-vmoytp(26,l))/wstarm(l),&
-          uscalcart(i,j,26),vscalcart(i,j,26),&
-          (wscal(i,j,26)-wmoytp(26,l))/wstarm(l),& !.scal : avec rotation (v très faible)
-          p(i,j,26)-pmoytp(26,l),(pt(i,j,26)-ptmoytp(26,l))/thetastar(l),&
-          (qv(i,j,26)-qvmoytp(26,l))/qvstar(l),(pol(i,j,26)-polmoytp(26,l))/polstar(l),&
-          (tke(i,j,26)+0.5*((uscal(i,j,26)-umoytp(26,l))**2+(vscal(i,j,26)-vmoytp(26,l))**2+(wscal(i,j,26)-wmoytp(26,l))**2))/wstarm(l)**2,&
-          tem5(i,j,26),&
-          ((uscal(i,j,26)-umoytp(26,l))*(wscal(i,j,26)-wmoytp(26,l))+uwsous(i,j,26))/wstarm(l)/wstarm(l),& !uw
-          ((wscal(i,j,26)-wmoytp(26,l))*(pt(i,j,26)-ptmoytp(26,l))+wptsous(i,j,26))/wstarm(l)/thetastar(l),& !wpt
-          ((wscal(i,j,26)-wmoytp(26,l))*(qv(i,j,26)-qvmoytp(26,l))+wqvsous(i,j,26))/wstarm(l)/qvstar(l),& !wqv
-          ((wscal(i,j,26)-wmoytp(26,l))*(pol(i,j,26)-polmoytp(26,l))+wpolsous(i,j,26))/wstarm(l)/polstar(l) !wpol
-        ENDDO
-      ENDDO
-  ENDIF
-ENDIF
+            WRITE(94,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)
+            DO j=1, ny, 2
+              DO i=1, nx, 2
+                WRITE(94,*)xscal(i),yscal(j),&
+                    (uscal(i,j,5)-umoytp(5,l))/wstarm(l),& !.scalcart : sans rotation
+                    (vscal(i,j,5)-vmoytp(5,l))/wstarm(l),&
+                    uscalcart(i,j,5),vscalcart(i,j,5),&
+                    (wscal(i,j,5)-wmoytp(5,l))/wstarm(l),& !.scal : avec rotation (v très faible)
+                    p(i,j,5)-pmoytp(5,l),(pt(i,j,5)-ptmoytp(5,l))/thetastar(l),&
+                    (qv(i,j,5)-qvmoytp(5,l))/qvstar(l),(pol(i,j,5)-polmoytp(5,l))/polstar(l),&
+                    (tke(i,j,5)+0.5*((uscal(i,j,5)-umoytp(5,l))**2+(vscal(i,j,5)-vmoytp(5,l))**2+(wscal(i,j,5)-wmoytp(5,l))**2))/wstarm(l)**2,&
+                    tem5(i,j,5),&
+                    ((uscal(i,j,5)-umoytp(5,l))*(wscal(i,j,5)-wmoytp(5,l))+uwsous(i,j,5))/wstarm(l)/wstarm(l),& !uw
+                    ((wscal(i,j,5)-wmoytp(5,l))*(pt(i,j,5)-ptmoytp(5,l))+wptsous(i,j,5))/wstarm(l)/thetastar(l),& !wpt
+                    ((wscal(i,j,5)-wmoytp(5,l))*(qv(i,j,5)-qvmoytp(5,l))+wqvsous(i,j,5))/wstarm(l)/qvstar(l),& !wqv
+                    ((wscal(i,j,5)-wmoytp(5,l))*(pol(i,j,5)-polmoytp(5,l))+wpolsous(i,j,5))/wstarm(l)/polstar(l) !wpol
+              ENDDO
+            ENDDO
 
-DEALLOCATE ( xscal )
-DEALLOCATE ( yscal )
+            WRITE(98,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)
+            DO j=1, ny, 2
+              DO i=1, nx, 2
+                WRITE(98,*)xscal(i),yscal(j),&
+                    (uscal(i,j,12)-umoytp(12,l))/wstarm(l),& !.scalcart : sans rotation
+                    (vscal(i,j,12)-vmoytp(12,l))/wstarm(l),&
+                    uscalcart(i,j,12),vscalcart(i,j,12),&
+                    (wscal(i,j,12)-wmoytp(12,l))/wstarm(l),& !.scal : avec rotation (v très faible)
+                    p(i,j,12)-pmoytp(12,l),(pt(i,j,12)-ptmoytp(12,l))/thetastar(l),&
+                    (qv(i,j,12)-qvmoytp(12,l))/qvstar(l),(pol(i,j,12)-polmoytp(12,l))/polstar(l),&
+                    (tke(i,j,12)+0.5*((uscal(i,j,12)-umoytp(12,l))**2+(vscal(i,j,12)-vmoytp(12,l))**2+(wscal(i,j,12)-wmoytp(12,l))**2))/wstarm(l)**2,&
+                    tem5(i,j,12),&
+                    ((uscal(i,j,12)-umoytp(12,l))*(wscal(i,j,12)-wmoytp(12,l))+uwsous(i,j,12))/wstarm(l)/wstarm(l),& !uw
+                    ((wscal(i,j,12)-wmoytp(12,l))*(pt(i,j,12)-ptmoytp(12,l))+wptsous(i,j,12))/wstarm(l)/thetastar(l),& !wpt
+                    ((wscal(i,j,12)-wmoytp(12,l))*(qv(i,j,12)-qvmoytp(12,l))+wqvsous(i,j,12))/wstarm(l)/qvstar(l),& !wqv
+                    ((wscal(i,j,12)-wmoytp(12,l))*(pol(i,j,12)-polmoytp(12,l))+wpolsous(i,j,12))/wstarm(l)/polstar(l) !wpol
+              ENDDO
+            ENDDO
 
-    ENDDO ! fin de la boucle sur les fichiers
+            WRITE(99,*) 'ZONE T="t=',time_arps(l),'", I=',INT((nx+1)/2),'J=',INT((ny+1)/2)
+            DO j=1, ny, 2
+              DO i=1, nx, 2
+                WRITE(99,*)xscal(i),yscal(j),&
+                    (uscal(i,j,26)-umoytp(26,l))/wstarm(l),& !.scalcart : sans rotation
+                    (vscal(i,j,26)-vmoytp(26,l))/wstarm(l),&
+                    uscalcart(i,j,26),vscalcart(i,j,26),&
+                    (wscal(i,j,26)-wmoytp(26,l))/wstarm(l),& !.scal : avec rotation (v très faible)
+                    p(i,j,26)-pmoytp(26,l),(pt(i,j,26)-ptmoytp(26,l))/thetastar(l),&
+                    (qv(i,j,26)-qvmoytp(26,l))/qvstar(l),(pol(i,j,26)-polmoytp(26,l))/polstar(l),&
+                    (tke(i,j,26)+0.5*((uscal(i,j,26)-umoytp(26,l))**2+(vscal(i,j,26)-vmoytp(26,l))**2+(wscal(i,j,26)-wmoytp(26,l))**2))/wstarm(l)**2,&
+                    tem5(i,j,26),&
+                    ((uscal(i,j,26)-umoytp(26,l))*(wscal(i,j,26)-wmoytp(26,l))+uwsous(i,j,26))/wstarm(l)/wstarm(l),& !uw
+                    ((wscal(i,j,26)-wmoytp(26,l))*(pt(i,j,26)-ptmoytp(26,l))+wptsous(i,j,26))/wstarm(l)/thetastar(l),& !wpt
+                    ((wscal(i,j,26)-wmoytp(26,l))*(qv(i,j,26)-qvmoytp(26,l))+wqvsous(i,j,26))/wstarm(l)/qvstar(l),& !wqv
+                    ((wscal(i,j,26)-wmoytp(26,l))*(pol(i,j,26)-polmoytp(26,l))+wpolsous(i,j,26))/wstarm(l)/polstar(l) !wpol
+              ENDDO
+            ENDDO
+          ENDIF
+        ENDIF
+
+        DEALLOCATE ( xscal )
+        DEALLOCATE ( yscal )
+
+      ENDDO ! fin de la boucle sur les fichiers
 
 !=======================================================================
 !  5. MOYENNES TEMPORELLES ET STATISTIQUES FINALES
@@ -2580,406 +2580,406 @@ DEALLOCATE ( yscal )
 !  5.1 Fermeture des fichiers de coupes
 !-----------------------------------------------------------------------
 
-IF (HETEROGENY.EQ.1) THEN
-    CLOSE(97)
-    CLOSE(98)
-    CLOSE(94)
-    CLOSE(99)
-    CLOSE(96)
-    CLOSE(95)
-    DEALLOCATE(ptmoymy)
-    DEALLOCATE(qvmoymy)
-ENDIF
+      IF (HETEROGENY.EQ.1) THEN
+        CLOSE(97)
+        CLOSE(98)
+        CLOSE(94)
+        CLOSE(99)
+        CLOSE(96)
+        CLOSE(95)
+        DEALLOCATE(ptmoymy)
+        DEALLOCATE(qvmoymy)
+      ENDIF
 
 !-----------------------------------------------------------------------
 !  5.2 Spectres : cospectra.plt
 !-----------------------------------------------------------------------
 
-IF (SPECTRE.EQ.1) THEN
+      IF (SPECTRE.EQ.1) THEN
         OPEN ( 12, FILE = 'cospectra.plt', FORM = 'formatted')
 
-	WRITE (12,*)'TITLE = "Cospectra"'
+        WRITE (12,*)'TITLE = "Cospectra"'
 
-	WRITE (12,'(a)')'VARIABLES="2pi*Freq","Z","time","Suu","Svv","Sww","Stt","Sqq","Scc", &
+        WRITE (12,'(a)')'VARIABLES="2pi*Freq","Z","time","Suu","Svv","Sww","Stt","Sqq","Scc", &
 			"Suw","Swt","Swq","Swc"'
 
-	WRITE (12,*)'ZONE T="radial", I=', MMM-1, 'J=', nz-2, 'K=', nb_fil
-	DO l=1,nb_fil
-	DO k=2,nz-1
-	DO f=2,MMM
-        	write(12,*) krad(f,k,l),zpscal(1,1,k),time_arps(l),&
-		krad(f,k,l)*spectre_rad_uu(f,k,l),krad(f,k,l)*spectre_rad_vv(f,k,l),krad(f,k,l)*spectre_rad_ww(f,k,l),&
-		krad(f,k,l)*spectre_rad_tt(f,k,l),krad(f,k,l)*spectre_rad_qq(f,k,l),krad(f,k,l)*spectre_rad_cc(f,k,l),&
-		krad(f,k,l)*spectre_rad_uw(f,k,l),krad(f,k,l)*spectre_rad_wt(f,k,l),krad(f,k,l)*spectre_rad_wq(f,k,l),&
-		krad(f,k,l)*spectre_rad_wc(f,k,l)
-	ENDDO
-	ENDDO
-	ENDDO
+        WRITE (12,*)'ZONE T="radial", I=', MMM-1, 'J=', nz-2, 'K=', nb_fil
+        DO l=1,nb_fil
+          DO k=2,nz-1
+            DO f=2,MMM
+              write(12,*) krad(f,k,l),zpscal(1,1,k),time_arps(l),&
+                  krad(f,k,l)*spectre_rad_uu(f,k,l),krad(f,k,l)*spectre_rad_vv(f,k,l),krad(f,k,l)*spectre_rad_ww(f,k,l),&
+                  krad(f,k,l)*spectre_rad_tt(f,k,l),krad(f,k,l)*spectre_rad_qq(f,k,l),krad(f,k,l)*spectre_rad_cc(f,k,l),&
+                  krad(f,k,l)*spectre_rad_uw(f,k,l),krad(f,k,l)*spectre_rad_wt(f,k,l),krad(f,k,l)*spectre_rad_wq(f,k,l),&
+                  krad(f,k,l)*spectre_rad_wc(f,k,l)
+            ENDDO
+          ENDDO
+        ENDDO
 
-	WRITE (12,*)'ZONE T="moyenne", I=', nx2-1, 'J=', nz-2, 'K=', nb_fil
-	DO l=1,nb_fil
-	DO k=2,nz-1
-	DO f=2,nx2
-        	write(12,*) kmoy(f,k,l),zpscal(1,1,k),time_arps(l),&
-		kmoy(f,k,l)*spectre_moy_uu(f,k,l),kmoy(f,k,l)*spectre_moy_vv(f,k,l),kmoy(f,k,l)*spectre_moy_ww(f,k,l),&
-		kmoy(f,k,l)*spectre_moy_tt(f,k,l),kmoy(f,k,l)*spectre_moy_qq(f,k,l),kmoy(f,k,l)*spectre_moy_cc(f,k,l),&
-		kmoy(f,k,l)*spectre_moy_uw(f,k,l),kmoy(f,k,l)*spectre_moy_wt(f,k,l),kmoy(f,k,l)*spectre_moy_wq(f,k,l),&
-		kmoy(f,k,l)*spectre_moy_wc(f,k,l)
-	ENDDO
-	ENDDO
-	ENDDO
+        WRITE (12,*)'ZONE T="moyenne", I=', nx2-1, 'J=', nz-2, 'K=', nb_fil
+        DO l=1,nb_fil
+          DO k=2,nz-1
+            DO f=2,nx2
+              write(12,*) kmoy(f,k,l),zpscal(1,1,k),time_arps(l),&
+                  kmoy(f,k,l)*spectre_moy_uu(f,k,l),kmoy(f,k,l)*spectre_moy_vv(f,k,l),kmoy(f,k,l)*spectre_moy_ww(f,k,l),&
+                  kmoy(f,k,l)*spectre_moy_tt(f,k,l),kmoy(f,k,l)*spectre_moy_qq(f,k,l),kmoy(f,k,l)*spectre_moy_cc(f,k,l),&
+                  kmoy(f,k,l)*spectre_moy_uw(f,k,l),kmoy(f,k,l)*spectre_moy_wt(f,k,l),kmoy(f,k,l)*spectre_moy_wq(f,k,l),&
+                  kmoy(f,k,l)*spectre_moy_wc(f,k,l)
+            ENDDO
+          ENDDO
+        ENDDO
 
         CLOSE(12)
 
-      Debug=0
+        Debug=0
 
-      allocate(temmm1(MMM,nz-1,nb_fil),temmm2(MMM,nz-1,nb_fil),temmm3(MMM,nz-1,nb_fil),temmm4(MMM,nz-1,nb_fil),&
-	temmm5(MMM,nz-1,nb_fil),temmm6(MMM,nz-1,nb_fil),temmm7(MMM,nz-1,nb_fil),temmm8(MMM,nz-1,nb_fil),&
-	temmm9(MMM,nz-1,nb_fil),temmm10(MMM,nz-1,nb_fil),temmm11(MMM,nz-1,nb_fil),temmm12(MMM,nz-1,nb_fil),&
-	temmm13(MMM,nz-1,nb_fil))
+        allocate(temmm1(MMM,nz-1,nb_fil),temmm2(MMM,nz-1,nb_fil),temmm3(MMM,nz-1,nb_fil),temmm4(MMM,nz-1,nb_fil),&
+            temmm5(MMM,nz-1,nb_fil),temmm6(MMM,nz-1,nb_fil),temmm7(MMM,nz-1,nb_fil),temmm8(MMM,nz-1,nb_fil),&
+            temmm9(MMM,nz-1,nb_fil),temmm10(MMM,nz-1,nb_fil),temmm11(MMM,nz-1,nb_fil),temmm12(MMM,nz-1,nb_fil),&
+            temmm13(MMM,nz-1,nb_fil))
 
-      ficdyn='cospec'
-      WRITE ( UNIT = timsnd, FMT = '(i6.6)') Nint( curtim)
+        ficdyn='cospec'
+        WRITE ( UNIT = timsnd, FMT = '(i6.6)') Nint( curtim)
 
-      filename = trim(ficdyn) // trim(timsnd) // '.plt'//NULCHAR
+        filename = trim(ficdyn) // trim(timsnd) // '.plt'//NULCHAR
 
-      I = TECINI112('Spectrum'//NULCHAR, &
-                    '2pi*Freq Z time Suu Svv Sww Stt Sqq Scc Suw Swt Swq Swc'//NULCHAR, &
-                    filename, &
-                    '.'//NULCHAR, &
-                     0, &
-                     Debug, &
-                     VIsDouble)
-    !  
-    !  Make sure writing to file #1.
-    !  
-      III = 1
-      I = TECFIL112(III)
-    !  
-    !  Write the zone header information for the finite-element zone.
-    !  
-      KMax      = nb_fil
-      SolTime   = 0.
-      StrandID  = 0
-      ParentZn = 0
-      ShareConnectivity = 0
-      
-      title_zone = 'radial'
-      
-      I = TECZNE112(trim(title_zone)//NULCHAR, &
-                    0, &  ! FEORDERED
-                    MMM-1, & !
-                    nz-2, & !
-                    KMax, &
-                    0, &
-                    0, &
-                    0, &
-                    SolTime, &
-                    StrandID, &
-                    ParentZn, &
-                    1, &
-                    0, &
-                    0, &
-                    0, &
-                    0, &
-                    0, &
-                    Null, &
-                    Null, &
-                    Null, &
-                    ShareConnectivity)
-      
-      do k=2,nz-1
-      do f=2,MMM
-         temmm1(f,k,1:nb_fil)=krad(f,k,1:nb_fil)
-         temmm2(f,k,1:nb_fil)=zpscal(1,1,k)
-         temmm3(f,k,1:nb_fil)=time_arps(1:nb_fil)
-         temmm4(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_uu(f,k,1:nb_fil)
-         temmm5(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_vv(f,k,1:nb_fil)
-         temmm6(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_ww(f,k,1:nb_fil)
-         temmm7(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_tt(f,k,1:nb_fil)
-         temmm8(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_qq(f,k,1:nb_fil)
-         temmm9(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_cc(f,k,1:nb_fil)
-         temmm10(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_uw(f,k,1:nb_fil)
-         temmm11(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_wt(f,k,1:nb_fil)
-         temmm12(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_wq(f,k,1:nb_fil)
-         temmm13(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_wc(f,k,1:nb_fil)
-      enddo
-      enddo
+        I = TECINI112('Spectrum'//NULCHAR, &
+                      '2pi*Freq Z time Suu Svv Sww Stt Sqq Scc Suw Swt Swq Swc'//NULCHAR, &
+                      filename, &
+                      '.'//NULCHAR, &
+                       0, &
+                       Debug, &
+                       VIsDouble)
+        !
+        !  Make sure writing to file #1.
+        !
+        III = 1
+        I = TECFIL112(III)
+        !
+        !  Write the zone header information for the finite-element zone.
+        !
+        KMax      = nb_fil
+        SolTime   = 0.
+        StrandID  = 0
+        ParentZn = 0
+        ShareConnectivity = 0
 
-      III       = (MMM-1)*(nz-2)*(nb_fil)
-      DIsDouble = 0
+        title_zone = 'radial'
 
-      I    = TECDAT_M999(III,temmm1(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm2(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I = TECZNE112(trim(title_zone)//NULCHAR, &
+                      0, &  ! FEORDERED
+                      MMM-1, & !
+                      nz-2, & !
+                      KMax, &
+                      0, &
+                      0, &
+                      0, &
+                      SolTime, &
+                      StrandID, &
+                      ParentZn, &
+                      1, &
+                      0, &
+                      0, &
+                      0, &
+                      0, &
+                      0, &
+                      Null, &
+                      Null, &
+                      Null, &
+                      ShareConnectivity)
 
-      I    = TECDAT_M999(III,temmm3(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm4(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm5(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm6(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm7(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm8(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm9(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm10(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm11(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm12(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm13(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        do k=2,nz-1
+          do f=2,MMM
+            temmm1(f,k,1:nb_fil)=krad(f,k,1:nb_fil)
+            temmm2(f,k,1:nb_fil)=zpscal(1,1,k)
+            temmm3(f,k,1:nb_fil)=time_arps(1:nb_fil)
+            temmm4(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_uu(f,k,1:nb_fil)
+            temmm5(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_vv(f,k,1:nb_fil)
+            temmm6(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_ww(f,k,1:nb_fil)
+            temmm7(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_tt(f,k,1:nb_fil)
+            temmm8(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_qq(f,k,1:nb_fil)
+            temmm9(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_cc(f,k,1:nb_fil)
+            temmm10(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_uw(f,k,1:nb_fil)
+            temmm11(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_wt(f,k,1:nb_fil)
+            temmm12(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_wq(f,k,1:nb_fil)
+            temmm13(f,k,1:nb_fil)=krad(f,k,1:nb_fil)*spectre_rad_wc(f,k,1:nb_fil)
+          enddo
+        enddo
 
-      deallocate(temmm1,temmm2,temmm3,temmm4,temmm5,temmm6,temmm7,temmm8,temmm9,temmm10,temmm11,temmm12,temmm13)
+        III       = (MMM-1)*(nz-2)*(nb_fil)
+        DIsDouble = 0
 
-      allocate(temmm1(nx2,nz-1,nb_fil),temmm2(nx2,nz-1,nb_fil),temmm3(nx2,nz-1,nb_fil),temmm4(nx2,nz-1,nb_fil),&
-	temmm5(nx2,nz-1,nb_fil),temmm6(nx2,nz-1,nb_fil),temmm7(nx2,nz-1,nb_fil),temmm8(nx2,nz-1,nb_fil),&
-	temmm9(nx2,nz-1,nb_fil),temmm10(nx2,nz-1,nb_fil),temmm11(nx2,nz-1,nb_fil),temmm12(nx2,nz-1,nb_fil),&
-	temmm13(nx2,nz-1,nb_fil))
+        I    = TECDAT_M999(III,temmm1(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm2(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
 
-      title_zone = 'moyenne'
-      
-      I = TECZNE112(trim(title_zone)//NULCHAR, &
-                    0, &  ! FEORDERED
-                    nx2-1, & !
-                    nz-2, & !
-                    KMax, &
-                    0, &
-                    0, &
-                    0, &
-                    SolTime, &
-                    StrandID, &
-                    ParentZn, &
-                    1, &
-                    0, &
-                    0, &
-                    0, &
-                    0, &
-                    0, &
-                    Null, &
-                    Null, &
-                    Null, &
-                    ShareConnectivity)
-      
-      do k=2,nz-1
-      do f=2,nx2
-         temmm1(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)
-         temmm2(f,k,1:nb_fil)=zpscal(1,1,k)
-         temmm3(f,k,1:nb_fil)=time_arps(1:nb_fil)
-         temmm4(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_uu(f,k,1:nb_fil)
-         temmm5(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_vv(f,k,1:nb_fil)
-         temmm6(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_ww(f,k,1:nb_fil)
-         temmm7(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_tt(f,k,1:nb_fil)
-         temmm8(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_qq(f,k,1:nb_fil)
-         temmm9(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_cc(f,k,1:nb_fil)
-         temmm10(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_uw(f,k,1:nb_fil)
-         temmm11(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_wt(f,k,1:nb_fil)
-         temmm12(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_wq(f,k,1:nb_fil)
-         temmm13(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_wc(f,k,1:nb_fil)
-      enddo
-      enddo
+        I    = TECDAT_M999(III,temmm3(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm4(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm5(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm6(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm7(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm8(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm9(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm10(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm11(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm12(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm13(2:MMM,2:nz-1,1:nb_fil),DIsDouble)
 
-      III       = (nx2-1)*(nz-2)*(nb_fil)
-      DIsDouble = 0
+        deallocate(temmm1,temmm2,temmm3,temmm4,temmm5,temmm6,temmm7,temmm8,temmm9,temmm10,temmm11,temmm12,temmm13)
 
-      I    = TECDAT_M999(III,temmm1(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm2(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm3(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm4(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm5(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm6(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm7(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm8(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm9(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm10(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm11(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm12(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
-      I    = TECDAT_M999(III,temmm13(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
- 
-      I = TECEND112() 
+        allocate(temmm1(nx2,nz-1,nb_fil),temmm2(nx2,nz-1,nb_fil),temmm3(nx2,nz-1,nb_fil),temmm4(nx2,nz-1,nb_fil),&
+            temmm5(nx2,nz-1,nb_fil),temmm6(nx2,nz-1,nb_fil),temmm7(nx2,nz-1,nb_fil),temmm8(nx2,nz-1,nb_fil),&
+            temmm9(nx2,nz-1,nb_fil),temmm10(nx2,nz-1,nb_fil),temmm11(nx2,nz-1,nb_fil),temmm12(nx2,nz-1,nb_fil),&
+            temmm13(nx2,nz-1,nb_fil))
 
-      deallocate(temmm1,temmm2,temmm3,temmm4,temmm5,temmm6,temmm7,temmm8,temmm9,temmm10,temmm11,temmm12,temmm13)
+        title_zone = 'moyenne'
 
-	DEALLOCATE(krad,spectre_rad_uu,spectre_rad_vv,spectre_rad_ww,spectre_rad_tt,spectre_rad_qq,spectre_rad_cc,&
-		spectre_rad_uw,spectre_rad_wt,spectre_rad_wq,spectre_rad_wc)
-	DEALLOCATE(kmoy,spectre_moy_uu,spectre_moy_vv,spectre_moy_ww,spectre_moy_tt,spectre_moy_qq,spectre_moy_cc,&
-		spectre_moy_uw,spectre_moy_wt,spectre_moy_wq,spectre_moy_wc)
-ENDIF !spectre
+        I = TECZNE112(trim(title_zone)//NULCHAR, &
+                      0, &  ! FEORDERED
+                      nx2-1, & !
+                      nz-2, & !
+                      KMax, &
+                      0, &
+                      0, &
+                      0, &
+                      SolTime, &
+                      StrandID, &
+                      ParentZn, &
+                      1, &
+                      0, &
+                      0, &
+                      0, &
+                      0, &
+                      0, &
+                      Null, &
+                      Null, &
+                      Null, &
+                      ShareConnectivity)
+
+        do k=2,nz-1
+          do f=2,nx2
+            temmm1(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)
+            temmm2(f,k,1:nb_fil)=zpscal(1,1,k)
+            temmm3(f,k,1:nb_fil)=time_arps(1:nb_fil)
+            temmm4(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_uu(f,k,1:nb_fil)
+            temmm5(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_vv(f,k,1:nb_fil)
+            temmm6(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_ww(f,k,1:nb_fil)
+            temmm7(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_tt(f,k,1:nb_fil)
+            temmm8(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_qq(f,k,1:nb_fil)
+            temmm9(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_cc(f,k,1:nb_fil)
+            temmm10(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_uw(f,k,1:nb_fil)
+            temmm11(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_wt(f,k,1:nb_fil)
+            temmm12(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_wq(f,k,1:nb_fil)
+            temmm13(f,k,1:nb_fil)=kmoy(f,k,1:nb_fil)*spectre_moy_wc(f,k,1:nb_fil)
+          enddo
+        enddo
+
+        III       = (nx2-1)*(nz-2)*(nb_fil)
+        DIsDouble = 0
+
+        I    = TECDAT_M999(III,temmm1(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm2(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm3(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm4(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm5(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm6(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm7(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm8(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm9(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm10(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm11(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm12(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+        I    = TECDAT_M999(III,temmm13(2:nx2,2:nz-1,1:nb_fil),DIsDouble)
+
+        I = TECEND112()
+
+        deallocate(temmm1,temmm2,temmm3,temmm4,temmm5,temmm6,temmm7,temmm8,temmm9,temmm10,temmm11,temmm12,temmm13)
+
+        DEALLOCATE(krad,spectre_rad_uu,spectre_rad_vv,spectre_rad_ww,spectre_rad_tt,spectre_rad_qq,spectre_rad_cc,&
+                spectre_rad_uw,spectre_rad_wt,spectre_rad_wq,spectre_rad_wc)
+        DEALLOCATE(kmoy,spectre_moy_uu,spectre_moy_vv,spectre_moy_ww,spectre_moy_tt,spectre_moy_qq,spectre_moy_cc,&
+                spectre_moy_uw,spectre_moy_wt,spectre_moy_wq,spectre_moy_wc)
+      ENDIF !spectre
 
 !-----------------------------------------------------------------------
 !  5.3 Ondelettes : sorties
 !-----------------------------------------------------------------------
 
-IF (WAVELET.EQ.1) THEN
+      IF (WAVELET.EQ.1) THEN
 
-       OPEN ( 12, FILE = 'cospectra_wavelet.plt', FORM = 'formatted')
+        OPEN ( 12, FILE = 'cospectra_wavelet.plt', FORM = 'formatted')
 
-	WRITE (12,*)'TITLE = "Cospectra"'
+        WRITE (12,*)'TITLE = "Cospectra"'
 
-	WRITE (12,'(a)')'VARIABLES="x" "2pi*Freq","Z","Suu","Svv","Sww","Stt","Sqq","Scc","Suw","Swt","Swq","Swc"'
+        WRITE (12,'(a)')'VARIABLES="x" "2pi*Freq","Z","Suu","Svv","Sww","Stt","Sqq","Scc","Suw","Swt","Swq","Swc"'
 
-	WRITE (12,*)'ZONE T="0h", I=', Nscale, 'J=', N0h_new, 'K=', int((nz-2)/10)+1
-	l=1
+        WRITE (12,*)'ZONE T="0h", I=', Nscale, 'J=', N0h_new, 'K=', int((nz-2)/10)+1
+        l=1
         DO k=3, nz-1, 10
-	DO i=1,N0h_new
-	DO f=1,Nscale
-        	write(12,*) (x(i)+x(i+1))*0.5,2.*pi/2.**log2_periode(f,k,l),zpscal(1,1,k),&
-		SUM(fspectre_wavelet_0h_uu(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_vv(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_ww(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_tt(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_qq(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_cc(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_uw(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_wt(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_wq(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_0h_wc(f,i,k,1:nb_fil))/nb_fil
-	ENDDO
-	ENDDO
-	ENDDO
+          DO i=1,N0h_new
+            DO f=1,Nscale
+              write(12,*) (x(i)+x(i+1))*0.5,2.*pi/2.**log2_periode(f,k,l),zpscal(1,1,k),&
+                  SUM(fspectre_wavelet_0h_uu(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_vv(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_ww(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_tt(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_qq(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_cc(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_uw(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_wt(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_wq(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_0h_wc(f,i,k,1:nb_fil))/nb_fil
+            ENDDO
+          ENDDO
+        ENDDO
 
-	WRITE (12,*)'ZONE T="1h", I=', Nscale, 'J=', N1h_new, 'K=', int((nz-2)/10)+1
-	DO k=3,nz-1,10
-	DO i=1,N1h_new
-	DO f=1,Nscale
-        	write(12,*) (x(1)+x(2))*0.5+(i-1)*nx_tree*dx,2.*pi/2.**log2_periode(f,k,l),zpscal(1,1,k),&
-		SUM(fspectre_wavelet_1h_uu(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_vv(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_ww(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_tt(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_qq(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_cc(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_uw(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_wt(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_wq(f,i,k,1:nb_fil))/nb_fil,&
-		SUM(fspectre_wavelet_1h_wc(f,i,k,1:nb_fil))/nb_fil
-	ENDDO
-	ENDDO
-	ENDDO
+        WRITE (12,*)'ZONE T="1h", I=', Nscale, 'J=', N1h_new, 'K=', int((nz-2)/10)+1
+        DO k=3,nz-1,10
+          DO i=1,N1h_new
+            DO f=1,Nscale
+              write(12,*) (x(1)+x(2))*0.5+(i-1)*nx_tree*dx,2.*pi/2.**log2_periode(f,k,l),zpscal(1,1,k),&
+                  SUM(fspectre_wavelet_1h_uu(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_vv(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_ww(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_tt(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_qq(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_cc(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_uw(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_wt(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_wq(f,i,k,1:nb_fil))/nb_fil,&
+                  SUM(fspectre_wavelet_1h_wc(f,i,k,1:nb_fil))/nb_fil
+            ENDDO
+          ENDDO
+        ENDDO
 
         CLOSE(12)
 
         DEALLOCATE(log2_scale)
         DEALLOCATE(log2_periode)
         DEALLOCATE(COI_0h,COI_1h)
-	DEALLOCATE(spectre_wavelet_0h_uu, spectre_wavelet_1h_uu)
-	DEALLOCATE(fspectre_wavelet_0h_uu, fspectre_wavelet_1h_uu)
-	DEALLOCATE(spectre_wavelet_0h_vv, spectre_wavelet_1h_vv)
-	DEALLOCATE(fspectre_wavelet_0h_vv, fspectre_wavelet_1h_vv)
-	DEALLOCATE(spectre_wavelet_0h_ww, spectre_wavelet_1h_ww)
-	DEALLOCATE(fspectre_wavelet_0h_ww, fspectre_wavelet_1h_ww)
-	DEALLOCATE(spectre_wavelet_0h_tt, spectre_wavelet_1h_tt)
-	DEALLOCATE(fspectre_wavelet_0h_tt, fspectre_wavelet_1h_tt)
-	DEALLOCATE(spectre_wavelet_0h_qq, spectre_wavelet_1h_qq)
-	DEALLOCATE(fspectre_wavelet_0h_qq, fspectre_wavelet_1h_qq)
-	DEALLOCATE(spectre_wavelet_0h_cc, spectre_wavelet_1h_cc)
-	DEALLOCATE(fspectre_wavelet_0h_cc, fspectre_wavelet_1h_cc)
-	DEALLOCATE(spectre_wavelet_0h_uw, spectre_wavelet_1h_uw)
-	DEALLOCATE(fspectre_wavelet_0h_uw, fspectre_wavelet_1h_uw)
-	DEALLOCATE(spectre_wavelet_0h_wt, spectre_wavelet_1h_wt)
-	DEALLOCATE(fspectre_wavelet_0h_wt, fspectre_wavelet_1h_wt)
-	DEALLOCATE(spectre_wavelet_0h_wq, spectre_wavelet_1h_wq)
-	DEALLOCATE(fspectre_wavelet_0h_wq, fspectre_wavelet_1h_wq)
-	DEALLOCATE(spectre_wavelet_0h_wc, spectre_wavelet_1h_wc)
-	DEALLOCATE(fspectre_wavelet_0h_wc, fspectre_wavelet_1h_wc)
+        DEALLOCATE(spectre_wavelet_0h_uu, spectre_wavelet_1h_uu)
+        DEALLOCATE(fspectre_wavelet_0h_uu, fspectre_wavelet_1h_uu)
+        DEALLOCATE(spectre_wavelet_0h_vv, spectre_wavelet_1h_vv)
+        DEALLOCATE(fspectre_wavelet_0h_vv, fspectre_wavelet_1h_vv)
+        DEALLOCATE(spectre_wavelet_0h_ww, spectre_wavelet_1h_ww)
+        DEALLOCATE(fspectre_wavelet_0h_ww, fspectre_wavelet_1h_ww)
+        DEALLOCATE(spectre_wavelet_0h_tt, spectre_wavelet_1h_tt)
+        DEALLOCATE(fspectre_wavelet_0h_tt, fspectre_wavelet_1h_tt)
+        DEALLOCATE(spectre_wavelet_0h_qq, spectre_wavelet_1h_qq)
+        DEALLOCATE(fspectre_wavelet_0h_qq, fspectre_wavelet_1h_qq)
+        DEALLOCATE(spectre_wavelet_0h_cc, spectre_wavelet_1h_cc)
+        DEALLOCATE(fspectre_wavelet_0h_cc, fspectre_wavelet_1h_cc)
+        DEALLOCATE(spectre_wavelet_0h_uw, spectre_wavelet_1h_uw)
+        DEALLOCATE(fspectre_wavelet_0h_uw, fspectre_wavelet_1h_uw)
+        DEALLOCATE(spectre_wavelet_0h_wt, spectre_wavelet_1h_wt)
+        DEALLOCATE(fspectre_wavelet_0h_wt, fspectre_wavelet_1h_wt)
+        DEALLOCATE(spectre_wavelet_0h_wq, spectre_wavelet_1h_wq)
+        DEALLOCATE(fspectre_wavelet_0h_wq, fspectre_wavelet_1h_wq)
+        DEALLOCATE(spectre_wavelet_0h_wc, spectre_wavelet_1h_wc)
+        DEALLOCATE(fspectre_wavelet_0h_wc, fspectre_wavelet_1h_wc)
 
-ENDIF !wavelet
+      ENDIF !wavelet
 
 !-----------------------------------------------------------------------
 !  5.4 Autocorrelations : moyennes, variances, coefficients
 !-----------------------------------------------------------------------
 
-IF (AUTOCORREL.EQ.1) THEN
+      IF (AUTOCORREL.EQ.1) THEN
 
-  WRITE(*,*)"debut du calcul des autocorrelations"
+        WRITE(*,*)"debut du calcul des autocorrelations"
 
-  nb_filinv = 1. / nb_fil
-    !Calcul de la moyenne temporelle a partir de la somme
-      DO i=2,nx-1
-        DO j=2,ny-1
-          DO k=2,height_max
-            umoyt(i,j,k) = umoyt(i,j,k)*nb_filinv
-            wmoyt(i,j,k) = wmoyt(i,j,k)*nb_filinv
+        nb_filinv = 1. / nb_fil
+        !Calcul de la moyenne temporelle a partir de la somme
+        DO i=2,nx-1
+          DO j=2,ny-1
+            DO k=2,height_max
+              umoyt(i,j,k) = umoyt(i,j,k)*nb_filinv
+              wmoyt(i,j,k) = wmoyt(i,j,k)*nb_filinv
+            ENDDO
           ENDDO
         ENDDO
-      ENDDO
 
-    !Calcul des covariances somme(u-ubar)*(uref-urefbar)
-    !A diviser par nb_fil ensuite pour avoir la covariance
-    DO l=1,nb_fil
-    	DO k=2,height_max
-	      DO j=2,ny-1
-	        DO center=1,Ncenters
-            DO i=centers(center)-demi_largeur_zone,centers(center)+demi_largeur_zone
-              DO it=1,Nxcorrel
-                itcorrel = centers(center)+txcorrel(it)
-                IF (itcorrel.lt.0) THEN
-                  itcorrel=nx-3-itcorrel
-                ENDIF
-                DO kt=1,Nkcorrel
-                  ktcorrel = kkcorrel(kt)
-                  Ruu2d(i,j,k,center,it,kt) = Ruu2d(i,j,k,center,it,kt) + (ufull(itcorrel,j,ktcorrel,l) - umoyt(itcorrel,j,ktcorrel)) * (ufull(i,j,k,l) - umoyt(i,j,k))
-                  Rww2d(i,j,k,center,it,kt) = Rww2d(i,j,k,center,it,kt) + (wfull(itcorrel,j,ktcorrel,l) - wmoyt(itcorrel,j,ktcorrel)) * (wfull(i,j,k,l) - wmoyt(i,j,k))
+        !Calcul des covariances somme(u-ubar)*(uref-urefbar)
+        !A diviser par nb_fil ensuite pour avoir la covariance
+        DO l=1,nb_fil
+          DO k=2,height_max
+            DO j=2,ny-1
+              DO center=1,Ncenters
+                DO i=centers(center)-demi_largeur_zone,centers(center)+demi_largeur_zone
+                  DO it=1,Nxcorrel
+                    itcorrel = centers(center)+txcorrel(it)
+                    IF (itcorrel.lt.0) THEN
+                      itcorrel=nx-3-itcorrel
+                    ENDIF
+                    DO kt=1,Nkcorrel
+                      ktcorrel = kkcorrel(kt)
+                      Ruu2d(i,j,k,center,it,kt) = Ruu2d(i,j,k,center,it,kt) + (ufull(itcorrel,j,ktcorrel,l) - umoyt(itcorrel,j,ktcorrel)) * (ufull(i,j,k,l) - umoyt(i,j,k))
+                      Rww2d(i,j,k,center,it,kt) = Rww2d(i,j,k,center,it,kt) + (wfull(itcorrel,j,ktcorrel,l) - wmoyt(itcorrel,j,ktcorrel)) * (wfull(i,j,k,l) - wmoyt(i,j,k))
+                    ENDDO
+                  ENDDO
                 ENDDO
               ENDDO
             ENDDO
           ENDDO
         ENDDO
-      ENDDO
-    ENDDO
 
-    !Calcul des variances somme(u-ubar)2
-    !A diviser par nb_fil ensuite pour avoir la variance
-    DO l=1,nb_fil
-      DO k=2,height_max
-        DO j=2,ny-1
-          DO i=2,nx-1
-            uprime2(i,j,k) = uprime2(i,j,k) + (ufull(i,j,k,l) - umoyt(i,j,k)) ** 2
-            wprime2(i,j,k) = wprime2(i,j,k) + (wfull(i,j,k,l) - wmoyt(i,j,k)) ** 2
-          ENDDO
-        ENDDO
-      ENDDO
-    ENDDO
-
-		Ruu2d(:,:,:,:,:,:)	= Ruu2d(:,:,:,:,:,:)*nb_filinv
-		Rww2d(:,:,:,:,:,:)	= Rww2d(:,:,:,:,:,:)*nb_filinv
-    uprime2(:,:,:) = uprime2(:,:,:)*nb_filinv
-    wprime2(:,:,:) = wprime2(:,:,:)*nb_filinv
-
-    WRITE(*,*)"Calcul des (co)variances termine, debut calcul correlations"
-
-    !correlation_uu = covariance_uu/racine(variance_u * variance_uref)
-  	DO k=2,height_max
-	    DO j=2,ny-1
-	      DO center=1,Ncenters
-          DO i=centers(center)-demi_largeur_zone,centers(center)+demi_largeur_zone
-            DO it=1,Nxcorrel
-              itcorrel = centers(center)+txcorrel(it)
-              IF (itcorrel.lt.0) THEN
-                itcorrel=nx-3-itcorrel
-              ENDIF
-              DO kt=1,Nkcorrel
-                ktcorrel = kkcorrel(kt)
-                Ruu2d(i,j,k,center,it,kt) = Ruu2d(i,j,k,center,it,kt) / SQRT(ABS(uprime2(itcorrel,j,ktcorrel)*uprime2(i,j,k)))
-                Rww2d(i,j,k,center,it,kt) = Rww2d(i,j,k,center,it,kt) / SQRT(ABS(wprime2(itcorrel,j,ktcorrel)*wprime2(i,j,k)))
+        !Calcul des variances somme(u-ubar)2
+        !A diviser par nb_fil ensuite pour avoir la variance
+        DO l=1,nb_fil
+          DO k=2,height_max
+            DO j=2,ny-1
+              DO i=2,nx-1
+                uprime2(i,j,k) = uprime2(i,j,k) + (ufull(i,j,k,l) - umoyt(i,j,k)) ** 2
+                wprime2(i,j,k) = wprime2(i,j,k) + (wfull(i,j,k,l) - wmoyt(i,j,k)) ** 2
               ENDDO
             ENDDO
           ENDDO
         ENDDO
-      ENDDO
-    ENDDO
 
-    WRITE(*,*)"Calcul des correlations termine"
+        Ruu2d(:,:,:,:,:,:)      = Ruu2d(:,:,:,:,:,:)*nb_filinv
+        Rww2d(:,:,:,:,:,:)      = Rww2d(:,:,:,:,:,:)*nb_filinv
+        uprime2(:,:,:) = uprime2(:,:,:)*nb_filinv
+        wprime2(:,:,:) = wprime2(:,:,:)*nb_filinv
 
-ENDIF
+        WRITE(*,*)"Calcul des (co)variances termine, debut calcul correlations"
+
+        !correlation_uu = covariance_uu/racine(variance_u * variance_uref)
+        DO k=2,height_max
+          DO j=2,ny-1
+            DO center=1,Ncenters
+              DO i=centers(center)-demi_largeur_zone,centers(center)+demi_largeur_zone
+                DO it=1,Nxcorrel
+                  itcorrel = centers(center)+txcorrel(it)
+                  IF (itcorrel.lt.0) THEN
+                    itcorrel=nx-3-itcorrel
+                  ENDIF
+                  DO kt=1,Nkcorrel
+                    ktcorrel = kkcorrel(kt)
+                    Ruu2d(i,j,k,center,it,kt) = Ruu2d(i,j,k,center,it,kt) / SQRT(ABS(uprime2(itcorrel,j,ktcorrel)*uprime2(i,j,k)))
+                    Rww2d(i,j,k,center,it,kt) = Rww2d(i,j,k,center,it,kt) / SQRT(ABS(wprime2(itcorrel,j,ktcorrel)*wprime2(i,j,k)))
+                  ENDDO
+                ENDDO
+              ENDDO
+            ENDDO
+          ENDDO
+        ENDDO
+
+        WRITE(*,*)"Calcul des correlations termine"
+
+      ENDIF
 
 !-----------------------------------------------------------------------
 !  5.5 Fermeture des fichiers MuSICA, liberation des tableaux de lecture
 !-----------------------------------------------------------------------
 
-	IF (MUSICA.EQ.1) THEN
+      IF (MUSICA.EQ.1) THEN
 
-       CLOSE(33)
-       CLOSE(34)
+        CLOSE(33)
+        CLOSE(34)
 
-       DEALLOCATE(vent_musica,dirvent_musica,pression_musica,temp_musica,qv_musica,&
-                 co2_musica)
+        DEALLOCATE(vent_musica,dirvent_musica,pression_musica,temp_musica,qv_musica,&
+                  co2_musica)
 
-	ENDIF
+      ENDIF
 
       deallocate(radswnet)
       deallocate(radlwin)
@@ -3025,210 +3025,210 @@ ENDIF
 !  5.6 Profils moyens : moments normalises, variances, covariances
 !-----------------------------------------------------------------------
 
-	    nxnyinv = 1./ (((nx-2)*(ny-2)))
+      nxnyinv = 1./ (((nx-2)*(ny-2)))
 
-	    nxnyinv2 = 1./ (((nx-3)*(ny-3)))
+      nxnyinv2 = 1./ (((nx-3)*(ny-3)))
 
-!	calcul des fluctuations par rapport a la moyenne spatio-temporelle calculee ci-dessus
+!       calcul des fluctuations par rapport a la moyenne spatio-temporelle calculee ci-dessus
 
 ! Moyennes temporelles des champs moyennes en y : voir MOYENNES PAR PERIODE (avant Champs_y)
 
-     	where (u2moytp.ne.0.) 
-            u3moytp=u3moytp/(ABS(u2moytp)**(3/2.))
-     		u4moytp=u4moytp/(ABS(u2moytp)**(4/2.))
-        elsewhere
-            u3moytp=-999.
-            u4moytp=-999.
-        end where
-     	where (v2moytp.ne.0.) 
-			v3moytp=v3moytp/(ABS(v2moytp)**(3/2.))
-			v4moytp=v4moytp/(ABS(v2moytp)**(4/2.))
-        elsewhere
-            v3moytp=-999.
-            v4moytp=-999.
-        end where
+      where (u2moytp.ne.0.)
+        u3moytp=u3moytp/(ABS(u2moytp)**(3/2.))
+        u4moytp=u4moytp/(ABS(u2moytp)**(4/2.))
+      elsewhere
+        u3moytp=-999.
+        u4moytp=-999.
+      end where
+      where (v2moytp.ne.0.)
+        v3moytp=v3moytp/(ABS(v2moytp)**(3/2.))
+        v4moytp=v4moytp/(ABS(v2moytp)**(4/2.))
+      elsewhere
+        v3moytp=-999.
+        v4moytp=-999.
+      end where
 
-     	where (w2moytp.ne.0.) 
-			w3moytp=w3moytp/(ABS(w2moytp)**(3/2.))
-			w4moytp=w4moytp/(ABS(w2moytp)**(4/2.))
-        elsewhere
-            w3moytp=-999.
-            w4moytp=-999.
-        end where
+      where (w2moytp.ne.0.)
+        w3moytp=w3moytp/(ABS(w2moytp)**(3/2.))
+        w4moytp=w4moytp/(ABS(w2moytp)**(4/2.))
+      elsewhere
+        w3moytp=-999.
+        w4moytp=-999.
+      end where
 
-     	where (pt2moytp.ne.0.) 
-			pt3moytp=pt3moytp/(ABS(pt2moytp)**(3/2.))
-			pt4moytp=pt4moytp/(ABS(pt2moytp)**(4/2.))
-        elsewhere
-            pt3moytp=-999.
-            pt4moytp=-999.
-        end where
-        
-     	where (qv2moytp.ne.0.) 
-			qv3moytp=qv3moytp/(ABS(qv2moytp)**(3/2.))
-			qv4moytp=qv4moytp/(ABS(qv2moytp)**(4/2.))
-        elsewhere
-            qv3moytp=-999.
-            qv4moytp=-999.
-        end where
+      where (pt2moytp.ne.0.)
+        pt3moytp=pt3moytp/(ABS(pt2moytp)**(3/2.))
+        pt4moytp=pt4moytp/(ABS(pt2moytp)**(4/2.))
+      elsewhere
+        pt3moytp=-999.
+        pt4moytp=-999.
+      end where
 
-     	where (pol2moytp.ne.0.) 
-			pol3moytp=pol3moytp/(ABS(pol2moytp)**(3/2.))
-			pol4moytp=pol4moytp/(ABS(pol2moytp)**(4/2.))
-        elsewhere
-            pol3moytp=-999.
-            pol4moytp=-999.
-        end where
-        
-        ! Replace Infinity values
-        where (abs(u3moytp)>HUGE(abs(u3moytp))) u3moytp=-999.
-        where (abs(v3moytp)>HUGE(abs(v3moytp))) v3moytp=-999.
-        where (abs(w3moytp)>HUGE(abs(w3moytp))) w3moytp=-999.
-        where (abs(pt3moytp)>HUGE(abs(pt3moytp))) pt3moytp=-999.
-        where (abs(qv3moytp)>HUGE(abs(qv3moytp))) qv3moytp=-999.
-        where (abs(pol3moytp)>HUGE(abs(pol3moytp))) pol3moytp=-999.
+      where (qv2moytp.ne.0.)
+        qv3moytp=qv3moytp/(ABS(qv2moytp)**(3/2.))
+        qv4moytp=qv4moytp/(ABS(qv2moytp)**(4/2.))
+      elsewhere
+        qv3moytp=-999.
+        qv4moytp=-999.
+      end where
 
-        where (abs(u4moytp)>HUGE(abs(u4moytp))) u4moytp=-999.
-        where (abs(v4moytp)>HUGE(abs(v4moytp))) v4moytp=-999.
-        where (abs(w4moytp)>HUGE(abs(w4moytp))) w4moytp=-999.
-        where (abs(pt4moytp)>HUGE(abs(pt4moytp))) pt4moytp=-999.
-        where (abs(qv4moytp)>HUGE(abs(qv4moytp))) qv4moytp=-999.
-        where (abs(pol4moytp)>HUGE(abs(pol4moytp))) pol4moytp=-999.
+      where (pol2moytp.ne.0.)
+        pol3moytp=pol3moytp/(ABS(pol2moytp)**(3/2.))
+        pol4moytp=pol4moytp/(ABS(pol2moytp)**(4/2.))
+      elsewhere
+        pol3moytp=-999.
+        pol4moytp=-999.
+      end where
 
-        ! Replace nan values
-        where (ieee_is_nan(u3moytp)) u3moytp=-999.
-        where (ieee_is_nan(v3moytp)) v3moytp=-999.
-        where (ieee_is_nan(w3moytp)) w3moytp=-999.
-        where (ieee_is_nan(pt3moytp)) pt3moytp=-999.
-        where (ieee_is_nan(qv3moytp)) qv3moytp=-999.
-        where (ieee_is_nan(pol3moytp)) pol3moytp=-999.
+      ! Replace Infinity values
+      where (abs(u3moytp)>HUGE(abs(u3moytp))) u3moytp=-999.
+      where (abs(v3moytp)>HUGE(abs(v3moytp))) v3moytp=-999.
+      where (abs(w3moytp)>HUGE(abs(w3moytp))) w3moytp=-999.
+      where (abs(pt3moytp)>HUGE(abs(pt3moytp))) pt3moytp=-999.
+      where (abs(qv3moytp)>HUGE(abs(qv3moytp))) qv3moytp=-999.
+      where (abs(pol3moytp)>HUGE(abs(pol3moytp))) pol3moytp=-999.
 
-        where (ieee_is_nan(u4moytp)) u4moytp=-999.
-        where (ieee_is_nan(v4moytp)) v4moytp=-999.
-        where (ieee_is_nan(w4moytp)) w4moytp=-999.
-        where (ieee_is_nan(pt4moytp)) pt4moytp=-999.
-        where (ieee_is_nan(qv4moytp)) qv4moytp=-999.
-        where (ieee_is_nan(pol4moytp)) pol4moytp=-999.
+      where (abs(u4moytp)>HUGE(abs(u4moytp))) u4moytp=-999.
+      where (abs(v4moytp)>HUGE(abs(v4moytp))) v4moytp=-999.
+      where (abs(w4moytp)>HUGE(abs(w4moytp))) w4moytp=-999.
+      where (abs(pt4moytp)>HUGE(abs(pt4moytp))) pt4moytp=-999.
+      where (abs(qv4moytp)>HUGE(abs(qv4moytp))) qv4moytp=-999.
+      where (abs(pol4moytp)>HUGE(abs(pol4moytp))) pol4moytp=-999.
 
-	    DO k=1,nz-1
+      ! Replace nan values
+      where (ieee_is_nan(u3moytp)) u3moytp=-999.
+      where (ieee_is_nan(v3moytp)) v3moytp=-999.
+      where (ieee_is_nan(w3moytp)) w3moytp=-999.
+      where (ieee_is_nan(pt3moytp)) pt3moytp=-999.
+      where (ieee_is_nan(qv3moytp)) qv3moytp=-999.
+      where (ieee_is_nan(pol3moytp)) pol3moytp=-999.
 
-		IF (k.eq.1) THEN
-		shflx_vent_moytp(k,:) = shflx_vent_moytp(k,:) - shflxmoytp(k,:,1)*ventmoytp(2,:)
-		shflx_w_moytp(k,:) = shflx_w_moytp(k,:) - shflxmoytp(k,:,1)*wmoytp(2,:)
-		shflx_pt_moytp(k,:) = shflx_pt_moytp(k,:) - shflxmoytp(k,:,1)*ptmoytp(2,:)
-		shflx_qv_moytp(k,:) = shflx_qv_moytp(k,:) - shflxmoytp(k,:,1)*qvmoytp(2,:)
-		shflx_pol_moytp(k,:) = shflx_pol_moytp(k,:) - shflxmoytp(k,:,1)*polmoytp(2,:)
-	    shflx_TsC_moytp(k,:) = shflx_TsC_moytp(k,:) - shflxmoytp(k,:,1)*TsCmoytp(2,:,1)
-		ELSE
-		shflx_vent_moytp(k,:) = shflx_vent_moytp(k,:) - shflxmoytp(k,:,1)*ventmoytp(k,:)
-		shflx_w_moytp(k,:) = shflx_w_moytp(k,:) - shflxmoytp(k,:,1)*wmoytp(k,:)
-		shflx_pt_moytp(k,:) = shflx_pt_moytp(k,:) - shflxmoytp(k,:,1)*ptmoytp(k,:)
-		shflx_qv_moytp(k,:) = shflx_qv_moytp(k,:) - shflxmoytp(k,:,1)*qvmoytp(k,:)
-		shflx_pol_moytp(k,:) = shflx_pol_moytp(k,:) - shflxmoytp(k,:,1)*polmoytp(k,:)
-	    shflx_TsC_moytp(k,:) = shflx_TsC_moytp(k,:) - shflxmoytp(k,:,1)*TsCmoytp(k,:,1)
-		ENDIF
-		shflx_tsoil_moytp(k,:) = shflx_tsoil_moytp(k,:) - shflxmoytp(k,:,1)*tsoilmoytp(1,:)
-		shflx_qsoil_moytp(k,:) = shflx_qsoil_moytp(k,:) - shflxmoytp(k,:,1)*qsoilmoytp(1,:)
+      where (ieee_is_nan(u4moytp)) u4moytp=-999.
+      where (ieee_is_nan(v4moytp)) v4moytp=-999.
+      where (ieee_is_nan(w4moytp)) w4moytp=-999.
+      where (ieee_is_nan(pt4moytp)) pt4moytp=-999.
+      where (ieee_is_nan(qv4moytp)) qv4moytp=-999.
+      where (ieee_is_nan(pol4moytp)) pol4moytp=-999.
 
-		IF (k.eq.1) THEN
-		latflx_vent_moytp(k,:) = latflx_vent_moytp(k,:) - latflxmoytp(k,:,1)*ventmoytp(2,:)
-		latflx_w_moytp(k,:) = latflx_w_moytp(k,:) - latflxmoytp(k,:,1)*wmoytp(2,:)
-		latflx_pt_moytp(k,:) = latflx_pt_moytp(k,:) - latflxmoytp(k,:,1)*ptmoytp(2,:)
-		latflx_qv_moytp(k,:) = latflx_qv_moytp(k,:) - latflxmoytp(k,:,1)*qvmoytp(2,:)
-		latflx_pol_moytp(k,:) = latflx_pol_moytp(k,:) - latflxmoytp(k,:,1)*polmoytp(2,:)
-	    latflx_TsC_moytp(k,:) = latflx_TsC_moytp(k,:) - latflxmoytp(k,:,1)*TsCmoytp(2,:,1)
-		ELSE
-		latflx_vent_moytp(k,:) = latflx_vent_moytp(k,:) - latflxmoytp(k,:,1)*ventmoytp(k,:)
-		latflx_w_moytp(k,:) = latflx_w_moytp(k,:) - latflxmoytp(k,:,1)*wmoytp(k,:)
-		latflx_pt_moytp(k,:) = latflx_pt_moytp(k,:) - latflxmoytp(k,:,1)*ptmoytp(k,:)
-		latflx_qv_moytp(k,:) = latflx_qv_moytp(k,:) - latflxmoytp(k,:,1)*qvmoytp(k,:)
-		latflx_pol_moytp(k,:) = latflx_pol_moytp(k,:) - latflxmoytp(k,:,1)*polmoytp(k,:)
-	    latflx_TsC_moytp(k,:) = latflx_TsC_moytp(k,:) - latflxmoytp(k,:,1)*TsCmoytp(k,:,1)
-		ENDIF
-		latflx_tsoil_moytp(k,:) = latflx_tsoil_moytp(k,:) - latflxmoytp(k,:,1)*tsoilmoytp(1,:)
-		latflx_qsoil_moytp(k,:) = latflx_qsoil_moytp(k,:) - latflxmoytp(k,:,1)*qsoilmoytp(1,:)
+      DO k=1,nz-1
 
-		IF (k.eq.1) THEN
-		co2flx_vent_moytp(k,:) = co2flx_vent_moytp(k,:) - co2flxmoytp(k,:,1)*ventmoytp(2,:)
-		co2flx_w_moytp(k,:) = co2flx_w_moytp(k,:) - co2flxmoytp(k,:,1)*wmoytp(2,:)
-		co2flx_pt_moytp(k,:) = co2flx_pt_moytp(k,:) - co2flxmoytp(k,:,1)*ptmoytp(2,:)
-		co2flx_qv_moytp(k,:) = co2flx_qv_moytp(k,:) - co2flxmoytp(k,:,1)*qvmoytp(2,:)
-		co2flx_pol_moytp(k,:) = co2flx_pol_moytp(k,:) - co2flxmoytp(k,:,1)*polmoytp(2,:)
-	    co2flx_TsC_moytp(k,:) = co2flx_TsC_moytp(k,:) - co2flxmoytp(k,:,1)*TsCmoytp(2,:,1)
-		ELSE
-		co2flx_vent_moytp(k,:) = co2flx_vent_moytp(k,:) - co2flxmoytp(k,:,1)*ventmoytp(k,:)
-		co2flx_w_moytp(k,:) = co2flx_w_moytp(k,:) - co2flxmoytp(k,:,1)*wmoytp(k,:)
-		co2flx_pt_moytp(k,:) = co2flx_pt_moytp(k,:) - co2flxmoytp(k,:,1)*ptmoytp(k,:)
-		co2flx_qv_moytp(k,:) = co2flx_qv_moytp(k,:) - co2flxmoytp(k,:,1)*qvmoytp(k,:)
-		co2flx_pol_moytp(k,:) = co2flx_pol_moytp(k,:) - co2flxmoytp(k,:,1)*polmoytp(k,:)
-	    co2flx_TsC_moytp(k,:) = co2flx_TsC_moytp(k,:) - co2flxmoytp(k,:,1)*TsCmoytp(k,:,1)
-		ENDIF
-		co2flx_tsoil_moytp(k,:) = co2flx_tsoil_moytp(k,:) - co2flxmoytp(k,:,1)*tsoilmoytp(1,:)
-		co2flx_qsoil_moytp(k,:) = co2flx_qsoil_moytp(k,:) - co2flxmoytp(k,:,1)*qsoilmoytp(1,:)
+        IF (k.eq.1) THEN
+          shflx_vent_moytp(k,:) = shflx_vent_moytp(k,:) - shflxmoytp(k,:,1)*ventmoytp(2,:)
+          shflx_w_moytp(k,:) = shflx_w_moytp(k,:) - shflxmoytp(k,:,1)*wmoytp(2,:)
+          shflx_pt_moytp(k,:) = shflx_pt_moytp(k,:) - shflxmoytp(k,:,1)*ptmoytp(2,:)
+          shflx_qv_moytp(k,:) = shflx_qv_moytp(k,:) - shflxmoytp(k,:,1)*qvmoytp(2,:)
+          shflx_pol_moytp(k,:) = shflx_pol_moytp(k,:) - shflxmoytp(k,:,1)*polmoytp(2,:)
+          shflx_TsC_moytp(k,:) = shflx_TsC_moytp(k,:) - shflxmoytp(k,:,1)*TsCmoytp(2,:,1)
+        ELSE
+          shflx_vent_moytp(k,:) = shflx_vent_moytp(k,:) - shflxmoytp(k,:,1)*ventmoytp(k,:)
+          shflx_w_moytp(k,:) = shflx_w_moytp(k,:) - shflxmoytp(k,:,1)*wmoytp(k,:)
+          shflx_pt_moytp(k,:) = shflx_pt_moytp(k,:) - shflxmoytp(k,:,1)*ptmoytp(k,:)
+          shflx_qv_moytp(k,:) = shflx_qv_moytp(k,:) - shflxmoytp(k,:,1)*qvmoytp(k,:)
+          shflx_pol_moytp(k,:) = shflx_pol_moytp(k,:) - shflxmoytp(k,:,1)*polmoytp(k,:)
+          shflx_TsC_moytp(k,:) = shflx_TsC_moytp(k,:) - shflxmoytp(k,:,1)*TsCmoytp(k,:,1)
+        ENDIF
+        shflx_tsoil_moytp(k,:) = shflx_tsoil_moytp(k,:) - shflxmoytp(k,:,1)*tsoilmoytp(1,:)
+        shflx_qsoil_moytp(k,:) = shflx_qsoil_moytp(k,:) - shflxmoytp(k,:,1)*qsoilmoytp(1,:)
 
-		IF (k.eq.1) THEN
-		TsC_vent_moytp(k,:) = TsC_vent_moytp(k,:) - TsCmoytp(2,:,1)*ventmoytp(2,:)
-		TsC_w_moytp(k,:) = TsC_w_moytp(k,:) - TsCmoytp(2,:,1)*wmoytp(2,:)
-		TsC_pt_moytp(k,:) = TsC_pt_moytp(k,:) - TsCmoytp(2,:,1)*ptmoytp(2,:)
-		TsC_qv_moytp(k,:) = TsC_qv_moytp(k,:) - TsCmoytp(2,:,1)*qvmoytp(2,:)
-		TsC_pol_moytp(k,:) = TsC_pol_moytp(k,:) - TsCmoytp(2,:,1)*polmoytp(2,:)
-	    TsC_TsC_moytp(k,:) = TsC_TsC_moytp(k,:) - TsCmoytp(2,:,1)*TsCmoytp(2,:,1)
-		TsC_tsoil_moytp(k,:) = TsC_tsoil_moytp(k,:) - tsoilmoytp(1,:)*TsCmoytp(2,:,1)
-		TsC_qsoil_moytp(k,:) = TsC_qsoil_moytp(k,:) - qsoilmoytp(1,:)*TsCmoytp(2,:,1)
-		ELSE
-		TsC_vent_moytp(k,:) = TsC_vent_moytp(k,:) - TsCmoytp(k,:,1)*ventmoytp(k,:)
-		TsC_w_moytp(k,:) = TsC_w_moytp(k,:) - TsCmoytp(k,:,1)*wmoytp(k,:)
-		TsC_pt_moytp(k,:) = TsC_pt_moytp(k,:) - TsCmoytp(k,:,1)*ptmoytp(k,:)
-		TsC_qv_moytp(k,:) = TsC_qv_moytp(k,:) - TsCmoytp(k,:,1)*qvmoytp(k,:)
-		TsC_pol_moytp(k,:) = TsC_pol_moytp(k,:) - TsCmoytp(k,:,1)*polmoytp(k,:)
-	    TsC_TsC_moytp(k,:) = TsC_TsC_moytp(k,:) - TsCmoytp(k,:,1)*TsCmoytp(k,:,1)
-		TsC_tsoil_moytp(k,:) = TsC_tsoil_moytp(k,:) - TsCmoytp(k,:,1)*tsoilmoytp(1,:)
-		TsC_qsoil_moytp(k,:) = TsC_qsoil_moytp(k,:) - TsCmoytp(k,:,1)*qsoilmoytp(1,:)
-		ENDIF
+        IF (k.eq.1) THEN
+          latflx_vent_moytp(k,:) = latflx_vent_moytp(k,:) - latflxmoytp(k,:,1)*ventmoytp(2,:)
+          latflx_w_moytp(k,:) = latflx_w_moytp(k,:) - latflxmoytp(k,:,1)*wmoytp(2,:)
+          latflx_pt_moytp(k,:) = latflx_pt_moytp(k,:) - latflxmoytp(k,:,1)*ptmoytp(2,:)
+          latflx_qv_moytp(k,:) = latflx_qv_moytp(k,:) - latflxmoytp(k,:,1)*qvmoytp(2,:)
+          latflx_pol_moytp(k,:) = latflx_pol_moytp(k,:) - latflxmoytp(k,:,1)*polmoytp(2,:)
+          latflx_TsC_moytp(k,:) = latflx_TsC_moytp(k,:) - latflxmoytp(k,:,1)*TsCmoytp(2,:,1)
+        ELSE
+          latflx_vent_moytp(k,:) = latflx_vent_moytp(k,:) - latflxmoytp(k,:,1)*ventmoytp(k,:)
+          latflx_w_moytp(k,:) = latflx_w_moytp(k,:) - latflxmoytp(k,:,1)*wmoytp(k,:)
+          latflx_pt_moytp(k,:) = latflx_pt_moytp(k,:) - latflxmoytp(k,:,1)*ptmoytp(k,:)
+          latflx_qv_moytp(k,:) = latflx_qv_moytp(k,:) - latflxmoytp(k,:,1)*qvmoytp(k,:)
+          latflx_pol_moytp(k,:) = latflx_pol_moytp(k,:) - latflxmoytp(k,:,1)*polmoytp(k,:)
+          latflx_TsC_moytp(k,:) = latflx_TsC_moytp(k,:) - latflxmoytp(k,:,1)*TsCmoytp(k,:,1)
+        ENDIF
+        latflx_tsoil_moytp(k,:) = latflx_tsoil_moytp(k,:) - latflxmoytp(k,:,1)*tsoilmoytp(1,:)
+        latflx_qsoil_moytp(k,:) = latflx_qsoil_moytp(k,:) - latflxmoytp(k,:,1)*qsoilmoytp(1,:)
 
-		ENDDO
+        IF (k.eq.1) THEN
+          co2flx_vent_moytp(k,:) = co2flx_vent_moytp(k,:) - co2flxmoytp(k,:,1)*ventmoytp(2,:)
+          co2flx_w_moytp(k,:) = co2flx_w_moytp(k,:) - co2flxmoytp(k,:,1)*wmoytp(2,:)
+          co2flx_pt_moytp(k,:) = co2flx_pt_moytp(k,:) - co2flxmoytp(k,:,1)*ptmoytp(2,:)
+          co2flx_qv_moytp(k,:) = co2flx_qv_moytp(k,:) - co2flxmoytp(k,:,1)*qvmoytp(2,:)
+          co2flx_pol_moytp(k,:) = co2flx_pol_moytp(k,:) - co2flxmoytp(k,:,1)*polmoytp(2,:)
+          co2flx_TsC_moytp(k,:) = co2flx_TsC_moytp(k,:) - co2flxmoytp(k,:,1)*TsCmoytp(2,:,1)
+        ELSE
+          co2flx_vent_moytp(k,:) = co2flx_vent_moytp(k,:) - co2flxmoytp(k,:,1)*ventmoytp(k,:)
+          co2flx_w_moytp(k,:) = co2flx_w_moytp(k,:) - co2flxmoytp(k,:,1)*wmoytp(k,:)
+          co2flx_pt_moytp(k,:) = co2flx_pt_moytp(k,:) - co2flxmoytp(k,:,1)*ptmoytp(k,:)
+          co2flx_qv_moytp(k,:) = co2flx_qv_moytp(k,:) - co2flxmoytp(k,:,1)*qvmoytp(k,:)
+          co2flx_pol_moytp(k,:) = co2flx_pol_moytp(k,:) - co2flxmoytp(k,:,1)*polmoytp(k,:)
+          co2flx_TsC_moytp(k,:) = co2flx_TsC_moytp(k,:) - co2flxmoytp(k,:,1)*TsCmoytp(k,:,1)
+        ENDIF
+        co2flx_tsoil_moytp(k,:) = co2flx_tsoil_moytp(k,:) - co2flxmoytp(k,:,1)*tsoilmoytp(1,:)
+        co2flx_qsoil_moytp(k,:) = co2flx_qsoil_moytp(k,:) - co2flxmoytp(k,:,1)*qsoilmoytp(1,:)
 
-	    	rnflx2moytp		= rnflx2moytp - rnflxmoytp(:,:,1)*rnflxmoytp(:,:,1)
+        IF (k.eq.1) THEN
+          TsC_vent_moytp(k,:) = TsC_vent_moytp(k,:) - TsCmoytp(2,:,1)*ventmoytp(2,:)
+          TsC_w_moytp(k,:) = TsC_w_moytp(k,:) - TsCmoytp(2,:,1)*wmoytp(2,:)
+          TsC_pt_moytp(k,:) = TsC_pt_moytp(k,:) - TsCmoytp(2,:,1)*ptmoytp(2,:)
+          TsC_qv_moytp(k,:) = TsC_qv_moytp(k,:) - TsCmoytp(2,:,1)*qvmoytp(2,:)
+          TsC_pol_moytp(k,:) = TsC_pol_moytp(k,:) - TsCmoytp(2,:,1)*polmoytp(2,:)
+          TsC_TsC_moytp(k,:) = TsC_TsC_moytp(k,:) - TsCmoytp(2,:,1)*TsCmoytp(2,:,1)
+          TsC_tsoil_moytp(k,:) = TsC_tsoil_moytp(k,:) - tsoilmoytp(1,:)*TsCmoytp(2,:,1)
+          TsC_qsoil_moytp(k,:) = TsC_qsoil_moytp(k,:) - qsoilmoytp(1,:)*TsCmoytp(2,:,1)
+        ELSE
+          TsC_vent_moytp(k,:) = TsC_vent_moytp(k,:) - TsCmoytp(k,:,1)*ventmoytp(k,:)
+          TsC_w_moytp(k,:) = TsC_w_moytp(k,:) - TsCmoytp(k,:,1)*wmoytp(k,:)
+          TsC_pt_moytp(k,:) = TsC_pt_moytp(k,:) - TsCmoytp(k,:,1)*ptmoytp(k,:)
+          TsC_qv_moytp(k,:) = TsC_qv_moytp(k,:) - TsCmoytp(k,:,1)*qvmoytp(k,:)
+          TsC_pol_moytp(k,:) = TsC_pol_moytp(k,:) - TsCmoytp(k,:,1)*polmoytp(k,:)
+          TsC_TsC_moytp(k,:) = TsC_TsC_moytp(k,:) - TsCmoytp(k,:,1)*TsCmoytp(k,:,1)
+          TsC_tsoil_moytp(k,:) = TsC_tsoil_moytp(k,:) - TsCmoytp(k,:,1)*tsoilmoytp(1,:)
+          TsC_qsoil_moytp(k,:) = TsC_qsoil_moytp(k,:) - TsCmoytp(k,:,1)*qsoilmoytp(1,:)
+        ENDIF
 
-	    	shflx2moytp		= shflx2moytp - shflxmoytp(:,:,1)*shflxmoytp(:,:,1)
+      ENDDO
 
-	    	latflx2moytp	= latflx2moytp - latflxmoytp(:,:,1)*latflxmoytp(:,:,1)
+      rnflx2moytp               = rnflx2moytp - rnflxmoytp(:,:,1)*rnflxmoytp(:,:,1)
 
-	    	co2flx2moytp	= co2flx2moytp - co2flxmoytp(:,:,1)*co2flxmoytp(:,:,1)
+      shflx2moytp               = shflx2moytp - shflxmoytp(:,:,1)*shflxmoytp(:,:,1)
 
-	    	TsC2moytp		= TsC2moytp - TsCmoytp(:,:,1)*TsCmoytp(:,:,1)
-	    	TsCsun2moytp		= TsCsun2moytp - TsCsunmoytp*TsCsunmoytp
-	    	TsCshade2moytp		= TsCshade2moytp - TsCshademoytp*TsCshademoytp
+      latflx2moytp      = latflx2moytp - latflxmoytp(:,:,1)*latflxmoytp(:,:,1)
 
-	    DO k=1,nzsoil
-	    	tsoil2moytp(k,:)		= tsoil2moytp(k,:)	- tsoilmoytp(k,:)*tsoilmoytp(k,:)
-	    	qsoil2moytp(k,:)		= qsoil2moytp(k,:)	- qsoilmoytp(k,:)*qsoilmoytp(k,:)
-	    ENDDO
+      co2flx2moytp      = co2flx2moytp - co2flxmoytp(:,:,1)*co2flxmoytp(:,:,1)
+
+      TsC2moytp         = TsC2moytp - TsCmoytp(:,:,1)*TsCmoytp(:,:,1)
+      TsCsun2moytp              = TsCsun2moytp - TsCsunmoytp*TsCsunmoytp
+      TsCshade2moytp            = TsCshade2moytp - TsCshademoytp*TsCshademoytp
+
+      DO k=1,nzsoil
+        tsoil2moytp(k,:)                = tsoil2moytp(k,:)      - tsoilmoytp(k,:)*tsoilmoytp(k,:)
+        qsoil2moytp(k,:)                = qsoil2moytp(k,:)      - qsoilmoytp(k,:)*qsoilmoytp(k,:)
+      ENDDO
 
 !-----------------------------------------------------------------------------------------------------------------
 !-----------------------------------------------------------------------------------------------------------------
 !-----------------------------------------------------------------------------------------------------------------
 
-			print *,'---------------------------------------------------------'
+      print *,'---------------------------------------------------------'
 
 !-----------------------------------------------------------------------
 !  5.7 Gradients verticaux (pt, qv, pol) de chaque fichier
 !-----------------------------------------------------------------------
 
       DO l=1,nb_fil
-	        CALL max_gradient(1,1,nz,ptbar(1,1,:)+ptmoytp(:,l),j3,dx,dy,dz,&
-	                      max_ptgrad(l),&
-	                      tem1,tem2,tem3,tem4)
-	        CALL max_gradient(1,1,nz,qvbar(1,1,:)+qvmoytp(:,l),j3,dx,dy,dz,&
-	                      max_qvgrad(l),&
-	                      tem1,tem2,tem3,tem4)
-	        CALL max_gradient(1,1,nz,polbar(1,1,:)+polmoytp(:,l),j3,dx,dy,dz,&
-	                      max_polgrad(l),&
-	                      tem1,tem2,tem3,tem4)
+        CALL max_gradient(1,1,nz,ptbar(1,1,:)+ptmoytp(:,l),j3,dx,dy,dz,&
+                      max_ptgrad(l),&
+                      tem1,tem2,tem3,tem4)
+        CALL max_gradient(1,1,nz,qvbar(1,1,:)+qvmoytp(:,l),j3,dx,dy,dz,&
+                      max_qvgrad(l),&
+                      tem1,tem2,tem3,tem4)
+        CALL max_gradient(1,1,nz,polbar(1,1,:)+polmoytp(:,l),j3,dx,dy,dz,&
+                      max_polgrad(l),&
+                      tem1,tem2,tem3,tem4)
 
-            CALL vert_gradient(1,1,nz,ptbar(1,1,:)+ptmoytp(:,l),j3,dx,dy,dz,&
-	                      ptgrad(:,l),&
-	                      tem1,tem2,tem3,tem4)
+        CALL vert_gradient(1,1,nz,ptbar(1,1,:)+ptmoytp(:,l),j3,dx,dy,dz,&
+                          ptgrad(:,l),&
+                          tem1,tem2,tem3,tem4)
       ENDDO
 
       deallocate ( j3 )
@@ -3246,14 +3246,14 @@ ENDIF
 !  6.1 FOURIERTEC (un seul fichier) et SORTIDYNTEC (STAT_BRAY_ARPS, Profile_time, Quadrant_time...)
 !-----------------------------------------------------------------------
 
-   IF (nb_fil == 1) THEN
+      IF (nb_fil == 1) THEN
 
         CALL FOURIERTEC(coupe,nx,ny,nz,nzsoil,nt,x,y,zp,z,zpsoil,nb_fil,&
-   		       uscal,vscal,wscal,pt,p,tke,pol,qv,&
-        	   curtim,Hcanopee,wstarm,thetastar,qvstar,polstar,Cpair,Lvapr,rho00,&
+                       uscal,vscal,wscal,pt,p,tke,pol,qv,&
+                   curtim,Hcanopee,wstarm,thetastar,qvstar,polstar,Cpair,Lvapr,rho00,&
                rnflx_3d,shflx_3d,latflx_3d,co2flx_3d,Tsc,tsoil,qsoil)
 
-   ENDIF
+      ENDIF
 
       DEALLOCATE (co2flx_3d)
       DEALLOCATE (shflx_3d)
@@ -3266,76 +3266,76 @@ ENDIF
       DEALLOCATE (tsoil)
       DEALLOCATE (qsoil)
 
-        CALL SORTIDYNTEC(nb_fil,nx,ny,nz,rotation,curtim,x,y,z,zp,time_arps,time_arps2,&
-		
-		    ubar,vbar,rhobar,pbar,ptbar,qvbar,polbar,&
+      CALL SORTIDYNTEC(nb_fil,nx,ny,nz,rotation,curtim,x,y,z,zp,time_arps,time_arps2,&
 
-     		umoytp,vmoytp,wmoytp,pmoytp,ptmoytp,qvmoytp,polmoytp,&
+                  ubar,vbar,rhobar,pbar,ptbar,qvbar,polbar,&
 
-     		u2moytp,v2moytp,w2moytp,p2moytp,pt2moytp,qv2moytp,pol2moytp,&
-			
-			uwmoytp,vwmoytp,uvmoytp,wpmoytp,wptmoytp,wqvmoytp,wpolmoytp,&
+              umoytp,vmoytp,wmoytp,pmoytp,ptmoytp,qvmoytp,polmoytp,&
 
-     		tkemoytp,&
+              u2moytp,v2moytp,w2moytp,p2moytp,pt2moytp,qv2moytp,pol2moytp,&
 
-			u3moytp,v3moytp,w3moytp,pt3moytp,qv3moytp,pol3moytp,&
+                      uwmoytp,vwmoytp,uvmoytp,wpmoytp,wptmoytp,wqvmoytp,wpolmoytp,&
 
-			u4moytp,v4moytp,w4moytp,pt4moytp,qv4moytp,pol4moytp,&
-			
-			Hcanopee,pbldpth_moytp,shflxmoytp_can(:,1)+shflxmoytp(1,:,1),latflxmoytp_can(:,1)+latflxmoytp(1,:,1),co2flxmoytp_can(:,1)+co2flxmoytp(1,:,1),&
+              tkemoytp,&
 
-			uwsousmoytp,vwsousmoytp,wptsousmoytp,wqvsousmoytp,wpolsousmoytp,&
-			
-			kref,zLobuk,wstar,wstarm,ustar,thetastar,thetavstar,qvstar,polstar,thetamoycts,ptgrad,&
+                      u3moytp,v3moytp,w3moytp,pt3moytp,qv3moytp,pol3moytp,&
 
-                 shflxmoytp,latflxmoytp,co2flxmoytp,rho00,&
-              
-            uwI,uwII,uwIII,uwIV,uwInb,uwIInb,uwIIInb,uwIVnb,&
-               uwIm,uwIIm,uwIIIm,uwIVm,uwInbm,uwIInbm,uwIIInbm,uwIVnbm,&
-               wtI,wtII,wtIII,wtIV,wtInb,wtIInb,wtIIInb,wtIVnb,&
-               wtIm,wtIIm,wtIIIm,wtIVm,wtInbm,wtIInbm,wtIIInbm,wtIVnbm,&
-               wqI,wqII,wqIII,wqIV,wqInb,wqIInb,wqIIInb,wqIVnb,&
-               wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm,&
-               wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
-               wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm,&
-                TsCmoytp,TsCsunmoytp,TsCshademoytp&
-        )
+                      u4moytp,v4moytp,w4moytp,pt4moytp,qv4moytp,pol4moytp,&
+
+                      Hcanopee,pbldpth_moytp,shflxmoytp_can(:,1)+shflxmoytp(1,:,1),latflxmoytp_can(:,1)+latflxmoytp(1,:,1),co2flxmoytp_can(:,1)+co2flxmoytp(1,:,1),&
+
+                      uwsousmoytp,vwsousmoytp,wptsousmoytp,wqvsousmoytp,wpolsousmoytp,&
+
+                      kref,zLobuk,wstar,wstarm,ustar,thetastar,thetavstar,qvstar,polstar,thetamoycts,ptgrad,&
+
+               shflxmoytp,latflxmoytp,co2flxmoytp,rho00,&
+
+          uwI,uwII,uwIII,uwIV,uwInb,uwIInb,uwIIInb,uwIVnb,&
+             uwIm,uwIIm,uwIIIm,uwIVm,uwInbm,uwIInbm,uwIIInbm,uwIVnbm,&
+             wtI,wtII,wtIII,wtIV,wtInb,wtIInb,wtIIInb,wtIVnb,&
+             wtIm,wtIIm,wtIIIm,wtIVm,wtInbm,wtIInbm,wtIIInbm,wtIVnbm,&
+             wqI,wqII,wqIII,wqIV,wqInb,wqIInb,wqIIInb,wqIVnb,&
+             wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm,&
+             wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
+             wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm,&
+              TsCmoytp,TsCsunmoytp,TsCshademoytp&
+          )
 
 !-----------------------------------------------------------------------
 !  6.2 Series temporelles des flux (Flux_time, Flux_time_y, Profil_correlation)
 !-----------------------------------------------------------------------
 
-    IF (MUSICA.EQ.1) THEN
+      IF (MUSICA.EQ.1) THEN
 
-      OPEN(95,file='Flux_time.plt',form='formatted')
+        OPEN(95,file='Flux_time.plt',form='formatted')
 
-      WRITE(95,*)' TITLE="TITLE"'
-      WRITE(95,'(a)')'VARIABLES= "time" "z/L" "zi" "ustar" "Rn_soil" "Hens_soil" "LE_soil" "CO2_soil"&
+        WRITE(95,*)' TITLE="TITLE"'
+        WRITE(95,'(a)')'VARIABLES= "time" "z/L" "zi" "ustar" "Rn_soil" "Hens_soil" "LE_soil" "CO2_soil"&
 	           "Rn_can" "Hsens_can" "LE_can" "CO2_can" "Rn_mai" "Hsens_mai" "LE_mai" "CO2_mai" "Rn_tot" "Hsens_tot" "LE_tot" "CO2_tot"&
                    "Pt_cantop" "radsw" "-(z-zd)/L" "wstar" "wstarm" "radlwin"'
-     
-      WRITE(95,*) 'ZONE T="CHATS_ARPS", I=',nb_fil
-	   
-      DO l=1,nb_fil
-	     WRITE(95,*)time_arps(l),zLobuk(kref,l),pbldpth_moytp(l),&
-		        ustar(l),rnflxmoytp(1,l,1),shflxmoytp(1,l,1),latflxmoytp(1,l,1),co2flxmoytp(1,l,1),&
-                rnflxmoytp_can(l,2),shflxmoytp_can(l,2),latflxmoytp_can(l,2),co2flxmoytp_can(l,2),&
-                rnflxmoytp_can(l,3),shflxmoytp_can(l,3),latflxmoytp_can(l,3),co2flxmoytp_can(l,3),&
-                rnflxmoytp_can(l,1)+rnflxmoytp(1,l,1),shflxmoytp_can(l,1)+shflxmoytp(1,l,1),&
-                latflxmoytp_can(l,1)+latflxmoytp(1,l,1),co2flxmoytp_can(l,1)+co2flxmoytp(1,l,1),&
-                (ptbar(1,1,kref)+ptmoytp(kref,l)),radsw_musica(l),-0.3*zLobuk(kref,l),&
-                wstar(l),wstarm(l),radlwin_musica(l)
-      ENDDO
-	
-	  CLOSE(95)
 
-IF (HETEROGENY.EQ.1) THEN
+        WRITE(95,*) 'ZONE T="CHATS_ARPS", I=',nb_fil
 
-    WRITE(*,*)"Beginning of writing"
-    OPEN(95,file='Flux_time_y.plt',form='formatted')
+        DO l=1,nb_fil
+          WRITE(95,*)time_arps(l),zLobuk(kref,l),pbldpth_moytp(l),&
+                     ustar(l),rnflxmoytp(1,l,1),shflxmoytp(1,l,1),latflxmoytp(1,l,1),co2flxmoytp(1,l,1),&
+              rnflxmoytp_can(l,2),shflxmoytp_can(l,2),latflxmoytp_can(l,2),co2flxmoytp_can(l,2),&
+              rnflxmoytp_can(l,3),shflxmoytp_can(l,3),latflxmoytp_can(l,3),co2flxmoytp_can(l,3),&
+              rnflxmoytp_can(l,1)+rnflxmoytp(1,l,1),shflxmoytp_can(l,1)+shflxmoytp(1,l,1),&
+              latflxmoytp_can(l,1)+latflxmoytp(1,l,1),co2flxmoytp_can(l,1)+co2flxmoytp(1,l,1),&
+              (ptbar(1,1,kref)+ptmoytp(kref,l)),radsw_musica(l),-0.3*zLobuk(kref,l),&
+              wstar(l),wstarm(l),radlwin_musica(l)
+        ENDDO
 
-    WRITE(95,*)' TITLE="TITLE"'
-    WRITE(95,'(a)')'VARIABLES= "time"&
+        CLOSE(95)
+
+        IF (HETEROGENY.EQ.1) THEN
+
+          WRITE(*,*)"Beginning of writing"
+          OPEN(95,file='Flux_time_y.plt',form='formatted')
+
+          WRITE(95,*)' TITLE="TITLE"'
+          WRITE(95,'(a)')'VARIABLES= "time"&
            "Rn_soil_can" "Hens_soil_can" "LE_soil_can" "CO2_soil_can"&
            "Rn_soil_mai" "Hens_soil_mai" "LE_soil_mai" "CO2_soil_mai"&
            "Rn_can" "Hsens_can" "LE_can" "CO2_can"&
@@ -3348,49 +3348,49 @@ IF (HETEROGENY.EQ.1) THEN
            "radsw_mus" "radlwin_mus" "tsoil_mus" "qsoil_mus"&
            "Tsurf_low_mean_can" "Tsurf_mean_mai" "Tsurf_mid_pct_can" "Tsurf_top_pct_can" "Tsurf_pct_mai"&
            "Rn_local_soil_can" "Rn_local_soil_mai" "Rn_local_mid_can" "Rn_local_mid_mai"'
-   
-    WRITE(95,*) 'ZONE T="CHATS_ARPS", I=',nb_fil
-   
-    rden = 1./(ny-2)
-    DO l=1,nb_fil
-     ! Covariances (resolu + sous-maille) moyennees en y pour le fichier l :
-     ! les *xkl contiennent ici les sommes sur y (moyennes par periode calculees plus loin)
-     i = txtraces(Nxtraces) ; k = 12
-     fcov(1) = (uwxkl(i,k,l)  - uxkl(i,k,l)*wxkl(i,k,l)*rden  + uwsousxkl(i,k,l))*rden
-     fcov(2) = (wptxkl(i,k,l) - ptxkl(i,k,l)*wxkl(i,k,l)*rden + wptsousxkl(i,k,l))*rden
-     fcov(3) = (wqvxkl(i,k,l) - qvxkl(i,k,l)*wxkl(i,k,l)*rden + wqvsousxkl(i,k,l))*rden
-     fcov(4) = (wpolxkl(i,k,l)- polxkl(i,k,l)*wxkl(i,k,l)*rden+ wpolsousxkl(i,k,l))*rden
-     i = txtraces(1) ; k = 3
-     fcov(5) = (uwxkl(i,k,l)  - uxkl(i,k,l)*wxkl(i,k,l)*rden  + uwsousxkl(i,k,l))*rden
-     fcov(6) = (wptxkl(i,k,l) - ptxkl(i,k,l)*wxkl(i,k,l)*rden + wptsousxkl(i,k,l))*rden
-     fcov(7) = (wqvxkl(i,k,l) - qvxkl(i,k,l)*wxkl(i,k,l)*rden + wqvsousxkl(i,k,l))*rden
-     fcov(8) = (wpolxkl(i,k,l)- polxkl(i,k,l)*wxkl(i,k,l)*rden+ wpolsousxkl(i,k,l))*rden
-     WRITE(95,*)time_arps(l),&
-              rnflxmoytp(1,l,2),shflxmoytp(1,l,2),latflxmoytp(1,l,2),co2flxmoytp(1,l,2),&
-              rnflxmoytp(1,l,3),shflxmoytp(1,l,3),latflxmoytp(1,l,3),co2flxmoytp(1,l,3),&
-              rnflxmoytp_can(l,2),shflxmoytp_can(l,2),latflxmoytp_can(l,2),co2flxmoytp_can(l,2),&
-              rnflxmoytp_can(l,3),shflxmoytp_can(l,3),latflxmoytp_can(l,3),co2flxmoytp_can(l,3),&
-              co2flxmoytp(2,l,2),co2flxmoytp(3,l,2),&
-              rnflxmoytp_can(l,2)+rnflxmoytp(1,l,2),shflxmoytp_can(l,2)+shflxmoytp(1,l,2),&
-              latflxmoytp_can(l,2)+latflxmoytp(1,l,2),co2flxmoytp_can(l,2)+co2flxmoytp(1,l,2),&
-              rnflxmoytp_can(l,3)+rnflxmoytp(1,l,3),shflxmoytp_can(l,3)+shflxmoytp(1,l,3),&
-              latflxmoytp_can(l,3)+latflxmoytp(1,l,3),co2flxmoytp_can(l,3)+co2flxmoytp(1,l,3),&
-              fcov(1),rhobar(5,5,12)*cpair*fcov(2),rhobar(5,5,12)*Lvapr*fcov(3),fcov(4),&
-              fcov(5),rhobar(5,5,3)*cpair*fcov(6),rhobar(5,5,3)*Lvapr*fcov(7),fcov(8),&
-              radsw_musica(l),radlwin_musica(l),&
-              tsoil_musica(3,l),qsoil_musica(3,l),&
-              TsCmoytp(2,l,2), TsCmoytp(2,l,3), TsCmoytp(6,l,4), TsCmoytp(11,l,4), TsCmoytp(2,l,5),&
-              rnflxmoytp(1,l,4),rnflxmoytp(1,l,5),rnflxmoytp(6,l,4),rnflxmoytp(2,l,5)
-    ENDDO
 
-  CLOSE(95)
+          WRITE(95,*) 'ZONE T="CHATS_ARPS", I=',nb_fil
 
-ENDIF
+          rden = 1./(ny-2)
+          DO l=1,nb_fil
+            ! Covariances (resolu + sous-maille) moyennees en y pour le fichier l :
+            ! les *xkl contiennent ici les sommes sur y (moyennes par periode calculees plus loin)
+            i = txtraces(Nxtraces) ; k = 12
+            fcov(1) = (uwxkl(i,k,l)  - uxkl(i,k,l)*wxkl(i,k,l)*rden  + uwsousxkl(i,k,l))*rden
+            fcov(2) = (wptxkl(i,k,l) - ptxkl(i,k,l)*wxkl(i,k,l)*rden + wptsousxkl(i,k,l))*rden
+            fcov(3) = (wqvxkl(i,k,l) - qvxkl(i,k,l)*wxkl(i,k,l)*rden + wqvsousxkl(i,k,l))*rden
+            fcov(4) = (wpolxkl(i,k,l)- polxkl(i,k,l)*wxkl(i,k,l)*rden+ wpolsousxkl(i,k,l))*rden
+            i = txtraces(1) ; k = 3
+            fcov(5) = (uwxkl(i,k,l)  - uxkl(i,k,l)*wxkl(i,k,l)*rden  + uwsousxkl(i,k,l))*rden
+            fcov(6) = (wptxkl(i,k,l) - ptxkl(i,k,l)*wxkl(i,k,l)*rden + wptsousxkl(i,k,l))*rden
+            fcov(7) = (wqvxkl(i,k,l) - qvxkl(i,k,l)*wxkl(i,k,l)*rden + wqvsousxkl(i,k,l))*rden
+            fcov(8) = (wpolxkl(i,k,l)- polxkl(i,k,l)*wxkl(i,k,l)*rden+ wpolsousxkl(i,k,l))*rden
+            WRITE(95,*)time_arps(l),&
+                     rnflxmoytp(1,l,2),shflxmoytp(1,l,2),latflxmoytp(1,l,2),co2flxmoytp(1,l,2),&
+                     rnflxmoytp(1,l,3),shflxmoytp(1,l,3),latflxmoytp(1,l,3),co2flxmoytp(1,l,3),&
+                     rnflxmoytp_can(l,2),shflxmoytp_can(l,2),latflxmoytp_can(l,2),co2flxmoytp_can(l,2),&
+                     rnflxmoytp_can(l,3),shflxmoytp_can(l,3),latflxmoytp_can(l,3),co2flxmoytp_can(l,3),&
+                     co2flxmoytp(2,l,2),co2flxmoytp(3,l,2),&
+                     rnflxmoytp_can(l,2)+rnflxmoytp(1,l,2),shflxmoytp_can(l,2)+shflxmoytp(1,l,2),&
+                     latflxmoytp_can(l,2)+latflxmoytp(1,l,2),co2flxmoytp_can(l,2)+co2flxmoytp(1,l,2),&
+                     rnflxmoytp_can(l,3)+rnflxmoytp(1,l,3),shflxmoytp_can(l,3)+shflxmoytp(1,l,3),&
+                     latflxmoytp_can(l,3)+latflxmoytp(1,l,3),co2flxmoytp_can(l,3)+co2flxmoytp(1,l,3),&
+                     fcov(1),rhobar(5,5,12)*cpair*fcov(2),rhobar(5,5,12)*Lvapr*fcov(3),fcov(4),&
+                     fcov(5),rhobar(5,5,3)*cpair*fcov(6),rhobar(5,5,3)*Lvapr*fcov(7),fcov(8),&
+                     radsw_musica(l),radlwin_musica(l),&
+                     tsoil_musica(3,l),qsoil_musica(3,l),&
+                     TsCmoytp(2,l,2), TsCmoytp(2,l,3), TsCmoytp(6,l,4), TsCmoytp(11,l,4), TsCmoytp(2,l,5),&
+                     rnflxmoytp(1,l,4),rnflxmoytp(1,l,5),rnflxmoytp(6,l,4),rnflxmoytp(2,l,5)
+          ENDDO
 
-       DEALLOCATE(radsw_musica,radlwin_musica)
-       DEALLOCATE(tsoil_musica,qsoil_musica)
+          CLOSE(95)
 
-    ENDIF !MUSICA
+        ENDIF
+
+        DEALLOCATE(radsw_musica,radlwin_musica)
+        DEALLOCATE(tsoil_musica,qsoil_musica)
+
+      ENDIF !MUSICA
 
       !-------------------------------------------------
       OPEN(95,file='Profil_correlation.plt',form='formatted')
@@ -3398,112 +3398,112 @@ ENDIF
       WRITE(95,*)' TITLE="TITLE"'
       WRITE(95,'(a)')'VARIABLES= "z" "flux_vent_moytp" "flux_w_moytp" "flux_pt_moytp" "flux_qv_moytp" "flux_pol_moytp"&
 	           "flux_TsC_moytp" "flux_tsoil_moytp" "flux_qsoil_moytp"'
-     
+
       WRITE(95,*) 'ZONE T="Hsens", I=',nz-1,'J=',nb_fil
-	   
+
       DO l=1,nb_fil
-      k=1
-	     WRITE(95,*)0.,&
-		        shflx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(vent2moytp(2,l)))),&
-		        shflx_w_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(w2moytp(2,l)))),&
-				shflx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(pt2moytp(2,l)))),&
-				shflx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(qv2moytp(2,l)))),&
-				shflx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(pol2moytp(2,l)))),&
-	            shflx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(TsC2moytp(2,l)))),&
-				shflx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(tsoil2moytp(k,l)))),&
-				shflx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(qsoil2moytp(k,l))))
-	  DO k=2,nz-1
-	     WRITE(95,*)zpscal(1,1,k),&
-		        shflx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(vent2moytp(k,l)))),&
-		        shflx_w_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(w2moytp(k,l)))),&
-				shflx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(pt2moytp(k,l)))),&
-				shflx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(qv2moytp(k,l)))),&
-				shflx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(pol2moytp(k,l)))),&
-	            shflx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(TsC2moytp(k,l)))),&
-				shflx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(tsoil2moytp(1,l)))),&
-				shflx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(qsoil2moytp(1,l))))
+        k=1
+        WRITE(95,*)0.,&
+                   shflx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(vent2moytp(2,l)))),&
+                   shflx_w_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(w2moytp(2,l)))),&
+                           shflx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(pt2moytp(2,l)))),&
+                           shflx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(qv2moytp(2,l)))),&
+                           shflx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(pol2moytp(2,l)))),&
+               shflx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(TsC2moytp(2,l)))),&
+                           shflx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(tsoil2moytp(k,l)))),&
+                           shflx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(qsoil2moytp(k,l))))
+        DO k=2,nz-1
+          WRITE(95,*)zpscal(1,1,k),&
+                     shflx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(vent2moytp(k,l)))),&
+                     shflx_w_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(w2moytp(k,l)))),&
+                             shflx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(pt2moytp(k,l)))),&
+                             shflx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(qv2moytp(k,l)))),&
+                             shflx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(pol2moytp(k,l)))),&
+                 shflx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(TsC2moytp(k,l)))),&
+                             shflx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(tsoil2moytp(1,l)))),&
+                             shflx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(shflx2moytp(k,l))*SQRT(qsoil2moytp(1,l))))
+        ENDDO
       ENDDO
-      ENDDO
-	
+
       WRITE(95,*) 'ZONE T="Latente", I=',nz-2,'J=',nb_fil
 
       DO l=1,nb_fil
-      k=1
-	     WRITE(95,*)0.,&
-		        latflx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(vent2moytp(2,l)))),&
-		        latflx_w_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(w2moytp(2,l)))),&
-				latflx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(pt2moytp(2,l)))),&
-				latflx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(qv2moytp(2,l)))),&
-				latflx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(pol2moytp(2,l)))),&
-	            latflx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(TsC2moytp(2,l)))),&
-				latflx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(tsoil2moytp(k,l)))),&
-				latflx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(qsoil2moytp(k,l))))
-	  DO k=2,nz-1
-	     WRITE(95,*)zpscal(1,1,k),&
-		        latflx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(vent2moytp(k,l)))),&
-		        latflx_w_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(w2moytp(k,l)))),&
-				latflx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(pt2moytp(k,l)))),&
-				latflx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(qv2moytp(k,l)))),&
-				latflx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(pol2moytp(k,l)))),&
-	            latflx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(TsC2moytp(k,l)))),&
-				latflx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(tsoil2moytp(1,l)))),&
-				latflx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(qsoil2moytp(1,l))))
+        k=1
+        WRITE(95,*)0.,&
+                   latflx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(vent2moytp(2,l)))),&
+                   latflx_w_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(w2moytp(2,l)))),&
+                           latflx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(pt2moytp(2,l)))),&
+                           latflx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(qv2moytp(2,l)))),&
+                           latflx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(pol2moytp(2,l)))),&
+               latflx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(TsC2moytp(2,l)))),&
+                           latflx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(tsoil2moytp(k,l)))),&
+                           latflx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(qsoil2moytp(k,l))))
+        DO k=2,nz-1
+          WRITE(95,*)zpscal(1,1,k),&
+                     latflx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(vent2moytp(k,l)))),&
+                     latflx_w_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(w2moytp(k,l)))),&
+                             latflx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(pt2moytp(k,l)))),&
+                             latflx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(qv2moytp(k,l)))),&
+                             latflx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(pol2moytp(k,l)))),&
+                 latflx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(TsC2moytp(k,l)))),&
+                             latflx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(tsoil2moytp(1,l)))),&
+                             latflx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(latflx2moytp(k,l))*SQRT(qsoil2moytp(1,l))))
+        ENDDO
       ENDDO
-      ENDDO
-	
+
       WRITE(95,*) 'ZONE T="CO2flux", I=',nz-2,'J=',nb_fil
 
-      DO l=1,nb_fil      
-      k=1
-	     WRITE(95,*)0.,&
-		        co2flx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(vent2moytp(2,l)))),&
-		        co2flx_w_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(w2moytp(2,l)))),&
-				co2flx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(pt2moytp(2,l)))),&
-				co2flx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(qv2moytp(2,l)))),&
-				co2flx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(pol2moytp(2,l)))),&
-	            co2flx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(TsC2moytp(2,l)))),&
-				co2flx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(tsoil2moytp(k,l)))),&
-				co2flx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(qsoil2moytp(k,l))))
-	  DO k=2,nz-1
-	     WRITE(95,*)zpscal(1,1,k),&
-		        co2flx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(vent2moytp(k,l)))),&
-		        co2flx_w_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(w2moytp(k,l)))),&
-				co2flx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(pt2moytp(k,l)))),&
-				co2flx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(qv2moytp(k,l)))),&
-				co2flx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(pol2moytp(k,l)))),&
-	            co2flx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(TsC2moytp(k,l)))),&
-				co2flx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(tsoil2moytp(1,l)))),&
-				co2flx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(qsoil2moytp(1,l))))
+      DO l=1,nb_fil
+        k=1
+        WRITE(95,*)0.,&
+                   co2flx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(vent2moytp(2,l)))),&
+                   co2flx_w_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(w2moytp(2,l)))),&
+                           co2flx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(pt2moytp(2,l)))),&
+                           co2flx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(qv2moytp(2,l)))),&
+                           co2flx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(pol2moytp(2,l)))),&
+               co2flx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(TsC2moytp(2,l)))),&
+                           co2flx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(tsoil2moytp(k,l)))),&
+                           co2flx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(qsoil2moytp(k,l))))
+        DO k=2,nz-1
+          WRITE(95,*)zpscal(1,1,k),&
+                     co2flx_vent_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(vent2moytp(k,l)))),&
+                     co2flx_w_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(w2moytp(k,l)))),&
+                             co2flx_pt_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(pt2moytp(k,l)))),&
+                             co2flx_qv_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(qv2moytp(k,l)))),&
+                             co2flx_pol_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(pol2moytp(k,l)))),&
+                 co2flx_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(TsC2moytp(k,l)))),&
+                             co2flx_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(tsoil2moytp(1,l)))),&
+                             co2flx_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(co2flx2moytp(k,l))*SQRT(qsoil2moytp(1,l))))
+        ENDDO
       ENDDO
-      ENDDO
-	
+
       WRITE(95,*) 'ZONE T="TsC", I=',nz-2,'J=',nb_fil
 
       DO l=1,nb_fil
-      k=1
-	     WRITE(95,*)0.,&
-		        TsC_vent_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(vent2moytp(2,l)))),&
-		        TsC_w_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(w2moytp(2,l)))),&
-				TsC_pt_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(pt2moytp(2,l)))),&
-				TsC_qv_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(qv2moytp(2,l)))),&
-				TsC_pol_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(pol2moytp(2,l)))),&
-	            TsC_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(TsC2moytp(2,l)))),&
-				TsC_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(tsoil2moytp(k,l)))),&
-				TsC_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(qsoil2moytp(k,l))))
-	  DO k=2,nz-1
-	     WRITE(95,*)zpscal(1,1,k),&
-		        TsC_vent_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(vent2moytp(k,l)))),&
-		        TsC_w_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(w2moytp(k,l)))),&
-				TsC_pt_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(pt2moytp(k,l)))),&
-				TsC_qv_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(qv2moytp(k,l)))),&
-				TsC_pol_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(pol2moytp(k,l)))),&
-	            TsC_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(TsC2moytp(k,l)))),&
-				TsC_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(tsoil2moytp(1,l)))),&
-				TsC_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(qsoil2moytp(1,l))))
+        k=1
+        WRITE(95,*)0.,&
+                   TsC_vent_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(vent2moytp(2,l)))),&
+                   TsC_w_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(w2moytp(2,l)))),&
+                           TsC_pt_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(pt2moytp(2,l)))),&
+                           TsC_qv_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(qv2moytp(2,l)))),&
+                           TsC_pol_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(pol2moytp(2,l)))),&
+               TsC_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(TsC2moytp(2,l)))),&
+                           TsC_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(tsoil2moytp(k,l)))),&
+                           TsC_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(tsoil2moytp(k,l))*SQRT(qsoil2moytp(k,l))))
+        DO k=2,nz-1
+          WRITE(95,*)zpscal(1,1,k),&
+                     TsC_vent_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(vent2moytp(k,l)))),&
+                     TsC_w_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(w2moytp(k,l)))),&
+                             TsC_pt_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(pt2moytp(k,l)))),&
+                             TsC_qv_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(qv2moytp(k,l)))),&
+                             TsC_pol_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(pol2moytp(k,l)))),&
+                 TsC_TsC_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(TsC2moytp(k,l)))),&
+                             TsC_tsoil_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(tsoil2moytp(1,l)))),&
+                             TsC_qsoil_moytp(k,l)/MAX(0.000000001,(SQRT(TsC2moytp(k,l))*SQRT(qsoil2moytp(1,l))))
+        ENDDO
       ENDDO
-      ENDDO
-	
-	  CLOSE(95)
+
+      CLOSE(95)
 
 !-----------------------------------------------------------------------
 !  6.3 HETEROGENY : moyennes par periode, Champs_y, Champs_y_soil, Profil_moy_y
@@ -3511,168 +3511,168 @@ ENDIF
 
 ! paramètres utilisés : Cpair = 1010, Lvapr = 2.50078E6, rho00 = rhobar(5,5,kref)
 
-IF (HETEROGENY.EQ.1) THEN
-    
-    !=================================================================
-    ! MOYENNES PAR PERIODE des champs moyennes en y (cf. moy_temps)
-    ! Avant : *xkl(i,k,l) = sommes sur y (2:ny-1) pour le fichier l
-    ! (moments bruts). Apres : *xkl(i,k,iper) = moyennes sur y et sur les
-    ! fichiers per_deb(iper)..per_fin(iper) ; variances et covariances
-    ! centrees sur la moyenne de la periode, skewness normalisees.
-    ! Calcul en place : iper <= per_deb(iper), les periodes suivantes ne
-    ! sont pas encore lues quand on ecrit l'indice iper.
-    !=================================================================
-    WRITE(*,*)"Moyennes temporelles par periode : Nper =",Nper
-    DO iper=1,Nper
-      lper1 = per_deb(iper)
-      lper2 = per_fin(iper)
-      fper  = 1./REAL((ny-2)*(lper2-lper1+1))
-      DO i=2,nx-1
-        DO k=1,nz-1
-          ! moyennes et moments bruts d'ordre 2
-          uxkl(i,k,iper) = SUM(uxkl(i,k,lper1:lper2))*fper
-          ucartxkl(i,k,iper) = SUM(ucartxkl(i,k,lper1:lper2))*fper
-          vcartxkl(i,k,iper) = SUM(vcartxkl(i,k,lper1:lper2))*fper
-          vxkl(i,k,iper) = SUM(vxkl(i,k,lper1:lper2))*fper
-          wxkl(i,k,iper) = SUM(wxkl(i,k,lper1:lper2))*fper
-          pxkl(i,k,iper) = SUM(pxkl(i,k,lper1:lper2))*fper
-          ptxkl(i,k,iper) = SUM(ptxkl(i,k,lper1:lper2))*fper
-          qvxkl(i,k,iper) = SUM(qvxkl(i,k,lper1:lper2))*fper
-          txkl(i,k,iper) = SUM(txkl(i,k,lper1:lper2))*fper
-          rhxkl(i,k,iper) = SUM(rhxkl(i,k,lper1:lper2))*fper
-          vpdxkl(i,k,iper) = SUM(vpdxkl(i,k,lper1:lper2))*fper
-          polxkl(i,k,iper) = SUM(polxkl(i,k,lper1:lper2))*fper
-          uwsousxkl(i,k,iper) = SUM(uwsousxkl(i,k,lper1:lper2))*fper
-          vwsousxkl(i,k,iper) = SUM(vwsousxkl(i,k,lper1:lper2))*fper
-          wptsousxkl(i,k,iper) = SUM(wptsousxkl(i,k,lper1:lper2))*fper
-          wqvsousxkl(i,k,iper) = SUM(wqvsousxkl(i,k,lper1:lper2))*fper
-          wpolsousxkl(i,k,iper) = SUM(wpolsousxkl(i,k,lper1:lper2))*fper
-          shflxmoyxkl(i,k,iper) = SUM(shflxmoyxkl(i,k,lper1:lper2))*fper
-          latflxmoyxkl(i,k,iper) = SUM(latflxmoyxkl(i,k,lper1:lper2))*fper
-          co2flxmoyxkl(i,k,iper) = SUM(co2flxmoyxkl(i,k,lper1:lper2))*fper
-          rnflxmoyxkl(i,k,iper) = SUM(rnflxmoyxkl(i,k,lper1:lper2))*fper
-          dragflxmoyxkl(i,k,iper) = SUM(dragflxmoyxkl(i,k,lper1:lper2))*fper
-          tkemoyxkl(i,k,iper) = SUM(tkemoyxkl(i,k,lper1:lper2))*fper
-          TsCxkl(i,k,iper) = SUM(TsCxkl(i,k,lper1:lper2))*fper
-          TsCsunxkl(i,k,iper) = SUM(TsCsunxkl(i,k,lper1:lper2))*fper
-          TsCshadexkl(i,k,iper) = SUM(TsCshadexkl(i,k,lper1:lper2))*fper
-          u2xkl(i,k,iper) = SUM(u2xkl(i,k,lper1:lper2))*fper
-          v2xkl(i,k,iper) = SUM(v2xkl(i,k,lper1:lper2))*fper
-          w2xkl(i,k,iper) = SUM(w2xkl(i,k,lper1:lper2))*fper
-          pt2xkl(i,k,iper) = SUM(pt2xkl(i,k,lper1:lper2))*fper
-          qv2xkl(i,k,iper) = SUM(qv2xkl(i,k,lper1:lper2))*fper
-          pol2xkl(i,k,iper) = SUM(pol2xkl(i,k,lper1:lper2))*fper
-          t2xkl(i,k,iper) = SUM(t2xkl(i,k,lper1:lper2))*fper
-          rh2xkl(i,k,iper) = SUM(rh2xkl(i,k,lper1:lper2))*fper
-          uwxkl(i,k,iper) = SUM(uwxkl(i,k,lper1:lper2))*fper
-          vwxkl(i,k,iper) = SUM(vwxkl(i,k,lper1:lper2))*fper
-          wptxkl(i,k,iper) = SUM(wptxkl(i,k,lper1:lper2))*fper
-          wqvxkl(i,k,iper) = SUM(wqvxkl(i,k,lper1:lper2))*fper
-          wpolxkl(i,k,iper) = SUM(wpolxkl(i,k,lper1:lper2))*fper
-          ! moments d'ordre 3 centres : <x'^3> = <x^3> - 3 xm <x^2> + 2 xm^3
-          u3xkl(i,k,iper) = SUM(u3xkl(i,k,lper1:lper2))*fper + 2*uxkl(i,k,iper)**3 - 3*uxkl(i,k,iper)*u2xkl(i,k,iper)
-          v3xkl(i,k,iper) = SUM(v3xkl(i,k,lper1:lper2))*fper + 2*vxkl(i,k,iper)**3 - 3*vxkl(i,k,iper)*v2xkl(i,k,iper)
-          w3xkl(i,k,iper) = SUM(w3xkl(i,k,lper1:lper2))*fper + 2*wxkl(i,k,iper)**3 - 3*wxkl(i,k,iper)*w2xkl(i,k,iper)
-          pt3xkl(i,k,iper) = SUM(pt3xkl(i,k,lper1:lper2))*fper + 2*ptxkl(i,k,iper)**3 - 3*ptxkl(i,k,iper)*pt2xkl(i,k,iper)
-          qv3xkl(i,k,iper) = SUM(qv3xkl(i,k,lper1:lper2))*fper + 2*qvxkl(i,k,iper)**3 - 3*qvxkl(i,k,iper)*qv2xkl(i,k,iper)
-          pol3xkl(i,k,iper) = SUM(pol3xkl(i,k,lper1:lper2))*fper + 2*polxkl(i,k,iper)**3 - 3*polxkl(i,k,iper)*pol2xkl(i,k,iper)
-          ! variances et covariances centrees
-          u2xkl(i,k,iper) = u2xkl(i,k,iper) - uxkl(i,k,iper)**2
-          v2xkl(i,k,iper) = v2xkl(i,k,iper) - vxkl(i,k,iper)**2
-          w2xkl(i,k,iper) = w2xkl(i,k,iper) - wxkl(i,k,iper)**2
-          pt2xkl(i,k,iper) = pt2xkl(i,k,iper) - ptxkl(i,k,iper)**2
-          qv2xkl(i,k,iper) = qv2xkl(i,k,iper) - qvxkl(i,k,iper)**2
-          pol2xkl(i,k,iper) = pol2xkl(i,k,iper) - polxkl(i,k,iper)**2
-          t2xkl(i,k,iper) = t2xkl(i,k,iper) - txkl(i,k,iper)**2
-          rh2xkl(i,k,iper) = rh2xkl(i,k,iper) - rhxkl(i,k,iper)**2
-          uwxkl(i,k,iper) = uwxkl(i,k,iper) - uxkl(i,k,iper)*wxkl(i,k,iper)
-          vwxkl(i,k,iper) = vwxkl(i,k,iper) - vxkl(i,k,iper)*wxkl(i,k,iper)
-          wptxkl(i,k,iper) = wptxkl(i,k,iper) - ptxkl(i,k,iper)*wxkl(i,k,iper)
-          wqvxkl(i,k,iper) = wqvxkl(i,k,iper) - qvxkl(i,k,iper)*wxkl(i,k,iper)
-          wpolxkl(i,k,iper) = wpolxkl(i,k,iper) - polxkl(i,k,iper)*wxkl(i,k,iper)
-          ! skewness
-          IF (u2xkl(i,k,iper) /= 0.) THEN
-            u3xkl(i,k,iper) = u3xkl(i,k,iper)/ABS(u2xkl(i,k,iper))**1.5
-          ELSE
-            u3xkl(i,k,iper) = -999.
-          ENDIF
-          IF (v2xkl(i,k,iper) /= 0.) THEN
-            v3xkl(i,k,iper) = v3xkl(i,k,iper)/ABS(v2xkl(i,k,iper))**1.5
-          ELSE
-            v3xkl(i,k,iper) = -999.
-          ENDIF
-          IF (w2xkl(i,k,iper) /= 0.) THEN
-            w3xkl(i,k,iper) = w3xkl(i,k,iper)/ABS(w2xkl(i,k,iper))**1.5
-          ELSE
-            w3xkl(i,k,iper) = -999.
-          ENDIF
-          IF (pt2xkl(i,k,iper) /= 0.) THEN
-            pt3xkl(i,k,iper) = pt3xkl(i,k,iper)/ABS(pt2xkl(i,k,iper))**1.5
-          ELSE
-            pt3xkl(i,k,iper) = -999.
-          ENDIF
-          IF (qv2xkl(i,k,iper) /= 0.) THEN
-            qv3xkl(i,k,iper) = qv3xkl(i,k,iper)/ABS(qv2xkl(i,k,iper))**1.5
-          ELSE
-            qv3xkl(i,k,iper) = -999.
-          ENDIF
-          IF (pol2xkl(i,k,iper) /= 0.) THEN
-            pol3xkl(i,k,iper) = pol3xkl(i,k,iper)/ABS(pol2xkl(i,k,iper))**1.5
-          ELSE
-            pol3xkl(i,k,iper) = -999.
-          ENDIF
-          ! coefficients de correlation
-          rden = SQRT(ABS(u2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
-          IF (rden > 0.) THEN
-            ruwxkl(i,k,iper) = (uwxkl(i,k,iper)+uwsousxkl(i,k,iper))/rden
-          ELSE
-            ruwxkl(i,k,iper) = -999.
-          ENDIF
-          rden = SQRT(ABS(pt2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
-          IF (rden > 0.) THEN
-            rwptxkl(i,k,iper) = (wptxkl(i,k,iper)+wptsousxkl(i,k,iper))/rden
-          ELSE
-            rwptxkl(i,k,iper) = -999.
-          ENDIF
-          rden = SQRT(ABS(qv2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
-          IF (rden > 0.) THEN
-            rwqvxkl(i,k,iper) = (wqvxkl(i,k,iper)+wqvsousxkl(i,k,iper))/rden
-          ELSE
-            rwqvxkl(i,k,iper) = -999.
-          ENDIF
-          rden = SQRT(ABS(pol2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
-          IF (rden > 0.) THEN
-            rwpolxkl(i,k,iper) = (wpolxkl(i,k,iper)+wpolsousxkl(i,k,iper))/rden
-          ELSE
-            rwpolxkl(i,k,iper) = -999.
-          ENDIF
-          ! z/L
-          zsurlxkl(i,k,iper) = (zpscal(1,1,k)-0.7*Hcanopee)/(-SQRT(SQRT((uwxkl(i,k,iper)+uwsousxkl(i,k,iper))**2+(vwxkl(i,k,iper)+vwsousxkl(i,k,iper))**2))**3*(ptbar(1,1,k)+ptxkl(i,k,iper))*(1+0.608*qvxkl(i,k,iper))/(0.40*9.81*(wptxkl(i,k,iper)+wptsousxkl(i,k,iper)+0.608*wqvxkl(i,k,iper)+0.608*wqvsousxkl(i,k,iper))))
-          ! direction du vent : moyenne des angles de chaque fichier
-          thetaxkl(i,k,iper) = ATAN(SUM(SIN(thetaxkl(i,k,lper1:lper2)))/SUM(COS(thetaxkl(i,k,lper1:lper2))))
-        ENDDO
-        DO k=1,nzsoil
-          tsoilxkl(i,k,iper) = SUM(tsoilxkl(i,k,lper1:lper2))*fper
-          qsoilxkl(i,k,iper) = SUM(qsoilxkl(i,k,lper1:lper2))*fper
-        ENDDO
-      ENDDO
-      ! echelles : moyennes sur les fichiers de la periode
-      rden = 1./REAL(lper2-lper1+1)
-      time_per(iper)       = SUM(time_arps(lper1:lper2))*rden
-      ustar_per(iper)      = SUM(ustar(lper1:lper2))*rden
-      wstar_per(iper)      = SUM(wstar(lper1:lper2))*rden
-      wstarm_per(iper)     = SUM(wstarm(lper1:lper2))*rden
-      thetastar_per(iper)  = SUM(thetastar(lper1:lper2))*rden
-      thetavstar_per(iper) = SUM(thetavstar(lper1:lper2))*rden
-      qvstar_per(iper)     = SUM(qvstar(lper1:lper2))*rden
-      polstar_per(iper)    = SUM(polstar(lper1:lper2))*rden
-    ENDDO
+      IF (HETEROGENY.EQ.1) THEN
 
-    WRITE(*,*)"Beginning of writing Champs"
+        !=================================================================
+        ! MOYENNES PAR PERIODE des champs moyennes en y (cf. moy_temps)
+        ! Avant : *xkl(i,k,l) = sommes sur y (2:ny-1) pour le fichier l
+        ! (moments bruts). Apres : *xkl(i,k,iper) = moyennes sur y et sur les
+        ! fichiers per_deb(iper)..per_fin(iper) ; variances et covariances
+        ! centrees sur la moyenne de la periode, skewness normalisees.
+        ! Calcul en place : iper <= per_deb(iper), les periodes suivantes ne
+        ! sont pas encore lues quand on ecrit l'indice iper.
+        !=================================================================
+        WRITE(*,*)"Moyennes temporelles par periode : Nper =",Nper
+        DO iper=1,Nper
+          lper1 = per_deb(iper)
+          lper2 = per_fin(iper)
+          fper  = 1./REAL((ny-2)*(lper2-lper1+1))
+          DO i=2,nx-1
+            DO k=1,nz-1
+              ! moyennes et moments bruts d'ordre 2
+              uxkl(i,k,iper) = SUM(uxkl(i,k,lper1:lper2))*fper
+              ucartxkl(i,k,iper) = SUM(ucartxkl(i,k,lper1:lper2))*fper
+              vcartxkl(i,k,iper) = SUM(vcartxkl(i,k,lper1:lper2))*fper
+              vxkl(i,k,iper) = SUM(vxkl(i,k,lper1:lper2))*fper
+              wxkl(i,k,iper) = SUM(wxkl(i,k,lper1:lper2))*fper
+              pxkl(i,k,iper) = SUM(pxkl(i,k,lper1:lper2))*fper
+              ptxkl(i,k,iper) = SUM(ptxkl(i,k,lper1:lper2))*fper
+              qvxkl(i,k,iper) = SUM(qvxkl(i,k,lper1:lper2))*fper
+              txkl(i,k,iper) = SUM(txkl(i,k,lper1:lper2))*fper
+              rhxkl(i,k,iper) = SUM(rhxkl(i,k,lper1:lper2))*fper
+              vpdxkl(i,k,iper) = SUM(vpdxkl(i,k,lper1:lper2))*fper
+              polxkl(i,k,iper) = SUM(polxkl(i,k,lper1:lper2))*fper
+              uwsousxkl(i,k,iper) = SUM(uwsousxkl(i,k,lper1:lper2))*fper
+              vwsousxkl(i,k,iper) = SUM(vwsousxkl(i,k,lper1:lper2))*fper
+              wptsousxkl(i,k,iper) = SUM(wptsousxkl(i,k,lper1:lper2))*fper
+              wqvsousxkl(i,k,iper) = SUM(wqvsousxkl(i,k,lper1:lper2))*fper
+              wpolsousxkl(i,k,iper) = SUM(wpolsousxkl(i,k,lper1:lper2))*fper
+              shflxmoyxkl(i,k,iper) = SUM(shflxmoyxkl(i,k,lper1:lper2))*fper
+              latflxmoyxkl(i,k,iper) = SUM(latflxmoyxkl(i,k,lper1:lper2))*fper
+              co2flxmoyxkl(i,k,iper) = SUM(co2flxmoyxkl(i,k,lper1:lper2))*fper
+              rnflxmoyxkl(i,k,iper) = SUM(rnflxmoyxkl(i,k,lper1:lper2))*fper
+              dragflxmoyxkl(i,k,iper) = SUM(dragflxmoyxkl(i,k,lper1:lper2))*fper
+              tkemoyxkl(i,k,iper) = SUM(tkemoyxkl(i,k,lper1:lper2))*fper
+              TsCxkl(i,k,iper) = SUM(TsCxkl(i,k,lper1:lper2))*fper
+              TsCsunxkl(i,k,iper) = SUM(TsCsunxkl(i,k,lper1:lper2))*fper
+              TsCshadexkl(i,k,iper) = SUM(TsCshadexkl(i,k,lper1:lper2))*fper
+              u2xkl(i,k,iper) = SUM(u2xkl(i,k,lper1:lper2))*fper
+              v2xkl(i,k,iper) = SUM(v2xkl(i,k,lper1:lper2))*fper
+              w2xkl(i,k,iper) = SUM(w2xkl(i,k,lper1:lper2))*fper
+              pt2xkl(i,k,iper) = SUM(pt2xkl(i,k,lper1:lper2))*fper
+              qv2xkl(i,k,iper) = SUM(qv2xkl(i,k,lper1:lper2))*fper
+              pol2xkl(i,k,iper) = SUM(pol2xkl(i,k,lper1:lper2))*fper
+              t2xkl(i,k,iper) = SUM(t2xkl(i,k,lper1:lper2))*fper
+              rh2xkl(i,k,iper) = SUM(rh2xkl(i,k,lper1:lper2))*fper
+              uwxkl(i,k,iper) = SUM(uwxkl(i,k,lper1:lper2))*fper
+              vwxkl(i,k,iper) = SUM(vwxkl(i,k,lper1:lper2))*fper
+              wptxkl(i,k,iper) = SUM(wptxkl(i,k,lper1:lper2))*fper
+              wqvxkl(i,k,iper) = SUM(wqvxkl(i,k,lper1:lper2))*fper
+              wpolxkl(i,k,iper) = SUM(wpolxkl(i,k,lper1:lper2))*fper
+              ! moments d'ordre 3 centres : <x'^3> = <x^3> - 3 xm <x^2> + 2 xm^3
+              u3xkl(i,k,iper) = SUM(u3xkl(i,k,lper1:lper2))*fper + 2*uxkl(i,k,iper)**3 - 3*uxkl(i,k,iper)*u2xkl(i,k,iper)
+              v3xkl(i,k,iper) = SUM(v3xkl(i,k,lper1:lper2))*fper + 2*vxkl(i,k,iper)**3 - 3*vxkl(i,k,iper)*v2xkl(i,k,iper)
+              w3xkl(i,k,iper) = SUM(w3xkl(i,k,lper1:lper2))*fper + 2*wxkl(i,k,iper)**3 - 3*wxkl(i,k,iper)*w2xkl(i,k,iper)
+              pt3xkl(i,k,iper) = SUM(pt3xkl(i,k,lper1:lper2))*fper + 2*ptxkl(i,k,iper)**3 - 3*ptxkl(i,k,iper)*pt2xkl(i,k,iper)
+              qv3xkl(i,k,iper) = SUM(qv3xkl(i,k,lper1:lper2))*fper + 2*qvxkl(i,k,iper)**3 - 3*qvxkl(i,k,iper)*qv2xkl(i,k,iper)
+              pol3xkl(i,k,iper) = SUM(pol3xkl(i,k,lper1:lper2))*fper + 2*polxkl(i,k,iper)**3 - 3*polxkl(i,k,iper)*pol2xkl(i,k,iper)
+              ! variances et covariances centrees
+              u2xkl(i,k,iper) = u2xkl(i,k,iper) - uxkl(i,k,iper)**2
+              v2xkl(i,k,iper) = v2xkl(i,k,iper) - vxkl(i,k,iper)**2
+              w2xkl(i,k,iper) = w2xkl(i,k,iper) - wxkl(i,k,iper)**2
+              pt2xkl(i,k,iper) = pt2xkl(i,k,iper) - ptxkl(i,k,iper)**2
+              qv2xkl(i,k,iper) = qv2xkl(i,k,iper) - qvxkl(i,k,iper)**2
+              pol2xkl(i,k,iper) = pol2xkl(i,k,iper) - polxkl(i,k,iper)**2
+              t2xkl(i,k,iper) = t2xkl(i,k,iper) - txkl(i,k,iper)**2
+              rh2xkl(i,k,iper) = rh2xkl(i,k,iper) - rhxkl(i,k,iper)**2
+              uwxkl(i,k,iper) = uwxkl(i,k,iper) - uxkl(i,k,iper)*wxkl(i,k,iper)
+              vwxkl(i,k,iper) = vwxkl(i,k,iper) - vxkl(i,k,iper)*wxkl(i,k,iper)
+              wptxkl(i,k,iper) = wptxkl(i,k,iper) - ptxkl(i,k,iper)*wxkl(i,k,iper)
+              wqvxkl(i,k,iper) = wqvxkl(i,k,iper) - qvxkl(i,k,iper)*wxkl(i,k,iper)
+              wpolxkl(i,k,iper) = wpolxkl(i,k,iper) - polxkl(i,k,iper)*wxkl(i,k,iper)
+              ! skewness
+              IF (u2xkl(i,k,iper) /= 0.) THEN
+                u3xkl(i,k,iper) = u3xkl(i,k,iper)/ABS(u2xkl(i,k,iper))**1.5
+              ELSE
+                u3xkl(i,k,iper) = -999.
+              ENDIF
+              IF (v2xkl(i,k,iper) /= 0.) THEN
+                v3xkl(i,k,iper) = v3xkl(i,k,iper)/ABS(v2xkl(i,k,iper))**1.5
+              ELSE
+                v3xkl(i,k,iper) = -999.
+              ENDIF
+              IF (w2xkl(i,k,iper) /= 0.) THEN
+                w3xkl(i,k,iper) = w3xkl(i,k,iper)/ABS(w2xkl(i,k,iper))**1.5
+              ELSE
+                w3xkl(i,k,iper) = -999.
+              ENDIF
+              IF (pt2xkl(i,k,iper) /= 0.) THEN
+                pt3xkl(i,k,iper) = pt3xkl(i,k,iper)/ABS(pt2xkl(i,k,iper))**1.5
+              ELSE
+                pt3xkl(i,k,iper) = -999.
+              ENDIF
+              IF (qv2xkl(i,k,iper) /= 0.) THEN
+                qv3xkl(i,k,iper) = qv3xkl(i,k,iper)/ABS(qv2xkl(i,k,iper))**1.5
+              ELSE
+                qv3xkl(i,k,iper) = -999.
+              ENDIF
+              IF (pol2xkl(i,k,iper) /= 0.) THEN
+                pol3xkl(i,k,iper) = pol3xkl(i,k,iper)/ABS(pol2xkl(i,k,iper))**1.5
+              ELSE
+                pol3xkl(i,k,iper) = -999.
+              ENDIF
+              ! coefficients de correlation
+              rden = SQRT(ABS(u2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
+              IF (rden > 0.) THEN
+                ruwxkl(i,k,iper) = (uwxkl(i,k,iper)+uwsousxkl(i,k,iper))/rden
+              ELSE
+                ruwxkl(i,k,iper) = -999.
+              ENDIF
+              rden = SQRT(ABS(pt2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
+              IF (rden > 0.) THEN
+                rwptxkl(i,k,iper) = (wptxkl(i,k,iper)+wptsousxkl(i,k,iper))/rden
+              ELSE
+                rwptxkl(i,k,iper) = -999.
+              ENDIF
+              rden = SQRT(ABS(qv2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
+              IF (rden > 0.) THEN
+                rwqvxkl(i,k,iper) = (wqvxkl(i,k,iper)+wqvsousxkl(i,k,iper))/rden
+              ELSE
+                rwqvxkl(i,k,iper) = -999.
+              ENDIF
+              rden = SQRT(ABS(pol2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
+              IF (rden > 0.) THEN
+                rwpolxkl(i,k,iper) = (wpolxkl(i,k,iper)+wpolsousxkl(i,k,iper))/rden
+              ELSE
+                rwpolxkl(i,k,iper) = -999.
+              ENDIF
+              ! z/L
+              zsurlxkl(i,k,iper) = (zpscal(1,1,k)-0.7*Hcanopee)/(-SQRT(SQRT((uwxkl(i,k,iper)+uwsousxkl(i,k,iper))**2+(vwxkl(i,k,iper)+vwsousxkl(i,k,iper))**2))**3*(ptbar(1,1,k)+ptxkl(i,k,iper))*(1+0.608*qvxkl(i,k,iper))/(0.40*9.81*(wptxkl(i,k,iper)+wptsousxkl(i,k,iper)+0.608*wqvxkl(i,k,iper)+0.608*wqvsousxkl(i,k,iper))))
+              ! direction du vent : moyenne des angles de chaque fichier
+              thetaxkl(i,k,iper) = ATAN(SUM(SIN(thetaxkl(i,k,lper1:lper2)))/SUM(COS(thetaxkl(i,k,lper1:lper2))))
+            ENDDO
+            DO k=1,nzsoil
+              tsoilxkl(i,k,iper) = SUM(tsoilxkl(i,k,lper1:lper2))*fper
+              qsoilxkl(i,k,iper) = SUM(qsoilxkl(i,k,lper1:lper2))*fper
+            ENDDO
+          ENDDO
+          ! echelles : moyennes sur les fichiers de la periode
+          rden = 1./REAL(lper2-lper1+1)
+          time_per(iper)       = SUM(time_arps(lper1:lper2))*rden
+          ustar_per(iper)      = SUM(ustar(lper1:lper2))*rden
+          wstar_per(iper)      = SUM(wstar(lper1:lper2))*rden
+          wstarm_per(iper)     = SUM(wstarm(lper1:lper2))*rden
+          thetastar_per(iper)  = SUM(thetastar(lper1:lper2))*rden
+          thetavstar_per(iper) = SUM(thetavstar(lper1:lper2))*rden
+          qvstar_per(iper)     = SUM(qvstar(lper1:lper2))*rden
+          polstar_per(iper)    = SUM(polstar(lper1:lper2))*rden
+        ENDDO
 
-    OPEN(95, FILE='Champs_y.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
-    WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les champs 2D"'
-    WRITE(95,'(a)')'VARIABLES= "x" "z" "u" "v" "w" &
+        WRITE(*,*)"Beginning of writing Champs"
+
+        OPEN(95, FILE='Champs_y.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+        WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les champs 2D"'
+        WRITE(95,'(a)')'VARIABLES= "x" "z" "u" "v" "w" &
                     "unorm" "vnorm" "wnorm" &
                     "p" "pt" "qv" "pol" &
                     "ucart" "vcart" "zLobuk" "zi" "z_zi" &
@@ -3693,170 +3693,170 @@ IF (HETEROGENY.EQ.1) THEN
                     "CO2flxmus" "LEflxmus" "Hflxmus" "Rnflxmus" "Dragflxmus" &
                     "TsC" "TsCsun" "TsCshade" "w_u"'
 
-    DO iper=1,Nper !une zone par periode de moyenne
-        l = iper !indice des tableaux moyennes par periode
-        lper1 = per_deb(iper)
-        lper2 = per_fin(iper)
-        WRITE(95,*) 'ZONE T="temps=',time_per(iper),'", I=',nx-3,'J=',nz-2
-        DO k=2, nz-1
-          DO i=2, nx-2
-          
-            if (uxkl(i,k,l).ne.0.) then
-               wuratio=wxkl(i,k,l)/uxkl(i,k,l)
-            else
-               wuratio=-999.
-            endif
-            !ici, on écrit les résultats de la moyenne en y pour chaque t d’intérêt défini dans ttttraces
-            !Recalcul de xscal au vol puisqu’il a été deallocate avant
-            !TKE: 1/2(u2+v2+w2), la tke de sous-maille est déjà inclue pour un tiers à chaque fois dans chacune des variances.
-            WRITE(95,*)0.5*(x(i)+x(i+1)),0.5*(zpscal(i,1,k)+zpscal(i+1,1,k)),&
-            
-            uxkl(i,k,l),vxkl(i,k,l),wxkl(i,k,l),&
-            uxkl(i,k,l)/wstarm_per(l),vxkl(i,k,l)/wstarm_per(l),(wxkl(i,k,l)+wbar(1,1,k))/wstarm_per(l),&
-            (pxkl(i,k,l)+pbar(1,1,k)-pbar(1,1,kref)-SUM(pmoytp(kref,lper1:lper2))/nfper),&            
-            (ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper)/thetastar_per(l),&
-            (qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper)/qvstar_per(l),&
-            (polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper)/polstar_per(l),&
-            
-            ucartxkl(i,k,l),vcartxkl(i,k,l),&
-            SUM(zLobuk(k,lper1:lper2))/nfper,SUM(pbldpth_moytp(lper1:lper2))/nfper,SUM(zpscal(1,1,k)/pbldpth_moytp(lper1:lper2))/nfper,&
+        DO iper=1,Nper !une zone par periode de moyenne
+          l = iper !indice des tableaux moyennes par periode
+          lper1 = per_deb(iper)
+          lper2 = per_fin(iper)
+          WRITE(95,*) 'ZONE T="temps=',time_per(iper),'", I=',nx-3,'J=',nz-2
+          DO k=2, nz-1
+            DO i=2, nx-2
 
-            ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper,&
-            qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper,&
-            polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper,&
-            
-            pxkl(i,k,l)+pbar(1,1,k),&
-            ptxkl(i,k,l)+ptbar(1,1,k),&
-            qvxkl(i,k,l)+qvbar(1,1,k),&
-            polxkl(i,k,l)+polbar(1,1,k),&
-            
-            txkl(i,k,l),rhxkl(i,k,l),vpdxkl(i,k,l),&
-            t2xkl(i,k,l),rh2xkl(i,k,l),&
-            ubar(1,1,k)/wstarm_per(l),wbar(1,1,k)/wstarm_per(l),pbar(1,1,k),ptbar(1,1,k)/thetastar_per(l),qvbar(1,1,k)/qvstar_per(l),polbar(1,1,k)/polstar_per(l),&
-            
-            (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l))/wstarm_per(l)**2,&
-            (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l)),&
-            thetaxkl(i,k,l),ustar_per(l),wstar_per(l),wstarm_per(l),&
-            thetavstar_per(l),qvstar_per(l),polstar_per(l),&
-            SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
-            SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
-            SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
-            SQRT(pt2xkl(i,k,l))/thetastar_per(l),&
-            SQRT(qv2xkl(i,k,l))/qvstar_per(l),&
-            SQRT(pol2xkl(i,k,l))/polstar_per(l),&
-            
-            SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
-            SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
-            SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
-            SQRT(pt2xkl(i,k,l)),SQRT(qv2xkl(i,k,l)),SQRT(pol2xkl(i,k,l)),&
-            
-            u3xkl(i,k,l),v3xkl(i,k,l),w3xkl(i,k,l),&
-            pt3xkl(i,k,l),qv3xkl(i,k,l),pol3xkl(i,k,l),&
-            
-            (uwxkl(i,k,l)+uwsousxkl(i,k,l))/wstarm_per(l)/wstarm_per(l),&
-            (wptxkl(i,k,l)+wptsousxkl(i,k,l))/wstarm_per(l)/thetastar_per(l),&
-            (wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/wstarm_per(l)/qvstar_per(l),&
-            (wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/wstarm_per(l)/polstar_per(l),&
-            
-            uwxkl(i,k,l)+uwsousxkl(i,k,l),&
-            wptxkl(i,k,l)+wptsousxkl(i,k,l),&
-            wqvxkl(i,k,l)+wqvsousxkl(i,k,l),&
-            wpolxkl(i,k,l)+wpolsousxkl(i,k,l),&
-            
-            ruwxkl(i,k,l),rwptxkl(i,k,l),rwqvxkl(i,k,l),rwpolxkl(i,k,l),&
-            co2flxmoyxkl(i,k,l),latflxmoyxkl(i,k,l),shflxmoyxkl(i,k,l),rnflxmoyxkl(i,k,l),dragflxmoyxkl(i,k,l),&
-            TsCxkl(i,k,l),TsCsunxkl(i,k,l),TsCshadexkl(i,k,l),&
-            wuratio
+              if (uxkl(i,k,l).ne.0.) then
+                wuratio=wxkl(i,k,l)/uxkl(i,k,l)
+              else
+                wuratio=-999.
+              endif
+              !ici, on écrit les résultats de la moyenne en y pour chaque t d’intérêt défini dans ttttraces
+              !Recalcul de xscal au vol puisqu’il a été deallocate avant
+              !TKE: 1/2(u2+v2+w2), la tke de sous-maille est déjà inclue pour un tiers à chaque fois dans chacune des variances.
+              WRITE(95,*)0.5*(x(i)+x(i+1)),0.5*(zpscal(i,1,k)+zpscal(i+1,1,k)),&
+
+                  uxkl(i,k,l),vxkl(i,k,l),wxkl(i,k,l),&
+                  uxkl(i,k,l)/wstarm_per(l),vxkl(i,k,l)/wstarm_per(l),(wxkl(i,k,l)+wbar(1,1,k))/wstarm_per(l),&
+                  (pxkl(i,k,l)+pbar(1,1,k)-pbar(1,1,kref)-SUM(pmoytp(kref,lper1:lper2))/nfper),&
+                  (ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper)/thetastar_per(l),&
+                  (qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper)/qvstar_per(l),&
+                  (polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper)/polstar_per(l),&
+
+                  ucartxkl(i,k,l),vcartxkl(i,k,l),&
+                  SUM(zLobuk(k,lper1:lper2))/nfper,SUM(pbldpth_moytp(lper1:lper2))/nfper,SUM(zpscal(1,1,k)/pbldpth_moytp(lper1:lper2))/nfper,&
+
+                  ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper,&
+                  qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper,&
+                  polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper,&
+
+                  pxkl(i,k,l)+pbar(1,1,k),&
+                  ptxkl(i,k,l)+ptbar(1,1,k),&
+                  qvxkl(i,k,l)+qvbar(1,1,k),&
+                  polxkl(i,k,l)+polbar(1,1,k),&
+
+                  txkl(i,k,l),rhxkl(i,k,l),vpdxkl(i,k,l),&
+                  t2xkl(i,k,l),rh2xkl(i,k,l),&
+                  ubar(1,1,k)/wstarm_per(l),wbar(1,1,k)/wstarm_per(l),pbar(1,1,k),ptbar(1,1,k)/thetastar_per(l),qvbar(1,1,k)/qvstar_per(l),polbar(1,1,k)/polstar_per(l),&
+
+                  (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l))/wstarm_per(l)**2,&
+                  (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l)),&
+                  thetaxkl(i,k,l),ustar_per(l),wstar_per(l),wstarm_per(l),&
+                  thetavstar_per(l),qvstar_per(l),polstar_per(l),&
+                  SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
+                  SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
+                  SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
+                  SQRT(pt2xkl(i,k,l))/thetastar_per(l),&
+                  SQRT(qv2xkl(i,k,l))/qvstar_per(l),&
+                  SQRT(pol2xkl(i,k,l))/polstar_per(l),&
+
+                  SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
+                  SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
+                  SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
+                  SQRT(pt2xkl(i,k,l)),SQRT(qv2xkl(i,k,l)),SQRT(pol2xkl(i,k,l)),&
+
+                  u3xkl(i,k,l),v3xkl(i,k,l),w3xkl(i,k,l),&
+                  pt3xkl(i,k,l),qv3xkl(i,k,l),pol3xkl(i,k,l),&
+
+                  (uwxkl(i,k,l)+uwsousxkl(i,k,l))/wstarm_per(l)/wstarm_per(l),&
+                  (wptxkl(i,k,l)+wptsousxkl(i,k,l))/wstarm_per(l)/thetastar_per(l),&
+                  (wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/wstarm_per(l)/qvstar_per(l),&
+                  (wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/wstarm_per(l)/polstar_per(l),&
+
+                  uwxkl(i,k,l)+uwsousxkl(i,k,l),&
+                  wptxkl(i,k,l)+wptsousxkl(i,k,l),&
+                  wqvxkl(i,k,l)+wqvsousxkl(i,k,l),&
+                  wpolxkl(i,k,l)+wpolsousxkl(i,k,l),&
+
+                  ruwxkl(i,k,l),rwptxkl(i,k,l),rwqvxkl(i,k,l),rwpolxkl(i,k,l),&
+                  co2flxmoyxkl(i,k,l),latflxmoyxkl(i,k,l),shflxmoyxkl(i,k,l),rnflxmoyxkl(i,k,l),dragflxmoyxkl(i,k,l),&
+                  TsCxkl(i,k,l),TsCsunxkl(i,k,l),TsCshadexkl(i,k,l),&
+                  wuratio
             ENDDO
-        ENDDO
-    ENDDO !iper
+          ENDDO
+        ENDDO !iper
 
-    CLOSE(95)
+        CLOSE(95)
 
-    write(*,*) 'Écriture du fichier champs_y.plt réussie'
+        write(*,*) 'Écriture du fichier champs_y.plt réussie'
 
-    OPEN(95, FILE='Champs_y_soil.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
-    WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
-    WRITE(95,'(a)')'VARIABLES= "x" "z" "tsoil" "qsoil"'
+        OPEN(95, FILE='Champs_y_soil.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+        WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
+        WRITE(95,'(a)')'VARIABLES= "x" "z" "tsoil" "qsoil"'
 
-    DO l = 1, Nper !une zone par periode de moyenne
-        WRITE(95,*) 'ZONE T="temps=',time_per(l),'", I=',nx-2,'J=',nzsoil
-        DO k=1, nzsoil
-          DO i=2, nx-1
-            WRITE(95,*)0.5*(x(i)+x(i+1)),zpsoil(i,1,k),&
-                    tsoilxkl(i,k,l),qsoilxkl(i,k,l)
+        DO l = 1, Nper !une zone par periode de moyenne
+          WRITE(95,*) 'ZONE T="temps=',time_per(l),'", I=',nx-2,'J=',nzsoil
+          DO k=1, nzsoil
+            DO i=2, nx-1
+              WRITE(95,*)0.5*(x(i)+x(i+1)),zpsoil(i,1,k),&
+                      tsoilxkl(i,k,l),qsoilxkl(i,k,l)
+            ENDDO
           ENDDO
         ENDDO
-    ENDDO
-    CLOSE(95)
+        CLOSE(95)
 
-    OPEN(95, FILE='Profil_moy_y.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
-    WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
-    WRITE(95,'(a)')'VARIABLES= "z" "time" "u" "w" "pt" "qv" "pol" &
+        OPEN(95, FILE='Profil_moy_y.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+        WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
+        WRITE(95,'(a)')'VARIABLES= "z" "time" "u" "w" "pt" "qv" "pol" &
                     "ubar" "wbar" "ptbar" "qvbar" "polbar" &
                     "winddir" &
                     "ustar" "wstarm" "thetastar" "qvstar" "polstar" &
                     "u2" "w2" "pt2" "qv2" "pol2" &
                     "u3norm" "w3norm" "pt3norm" "qv3norm" "pol3norm" &
                     "uw" "wpt" "wqv" "wpol" "zsurl"'
-                    
-      DO i=1, Nxtraces
-        !uxkl contient tous les indices de x. Ici, on consulte seulement les indices contenus dans txtraces.
-        WRITE(95,*) 'ZONE T="x=',txtraces(i),'", I=',nz-1,'J=',Nper
-        DO l=1, Nper
-          DO k=1, nz-1
-            WRITE(95,*)zpscal(txtraces(i),1,k),time_per(l),&
-            uxkl(txtraces(i),k,l),wxkl(txtraces(i),k,l),&
-            ptxkl(txtraces(i),k,l),qvxkl(txtraces(i),k,l),polxkl(txtraces(i),k,l),&
-            ubar(1,1,k),wbar(1,1,k),ptbar(1,1,k),qvbar(1,1,k),polbar(1,1,k),&
-            thetaxkl(txtraces(i),k,l),&
-            ustar_per(l),wstarm_per(l),thetastar_per(l),qvstar_per(l),polstar_per(l),&
-            u2xkl(txtraces(i),k,l),w2xkl(txtraces(i),k,l),&
-            pt2xkl(txtraces(i),k,l),qv2xkl(txtraces(i),k,l),pol2xkl(txtraces(i),k,l),&
-            u3xkl(txtraces(i),k,l),w3xkl(txtraces(i),k,l),&
-            pt3xkl(txtraces(i),k,l),qv3xkl(txtraces(i),k,l),pol3xkl(txtraces(i),k,l),&
-            uwxkl(txtraces(i),k,l)+uwsousxkl(txtraces(i),k,l),wptxkl(txtraces(i),k,l)+wptsousxkl(txtraces(i),k,l),&
-            wqvxkl(txtraces(i),k,l)+wqvsousxkl(txtraces(i),k,l),wpolxkl(txtraces(i),k,l)+wpolsousxkl(txtraces(i),k,l),zsurlxkl(txtraces(i),k,l)
+
+        DO i=1, Nxtraces
+          !uxkl contient tous les indices de x. Ici, on consulte seulement les indices contenus dans txtraces.
+          WRITE(95,*) 'ZONE T="x=',txtraces(i),'", I=',nz-1,'J=',Nper
+          DO l=1, Nper
+            DO k=1, nz-1
+              WRITE(95,*)zpscal(txtraces(i),1,k),time_per(l),&
+                  uxkl(txtraces(i),k,l),wxkl(txtraces(i),k,l),&
+                  ptxkl(txtraces(i),k,l),qvxkl(txtraces(i),k,l),polxkl(txtraces(i),k,l),&
+                  ubar(1,1,k),wbar(1,1,k),ptbar(1,1,k),qvbar(1,1,k),polbar(1,1,k),&
+                  thetaxkl(txtraces(i),k,l),&
+                  ustar_per(l),wstarm_per(l),thetastar_per(l),qvstar_per(l),polstar_per(l),&
+                  u2xkl(txtraces(i),k,l),w2xkl(txtraces(i),k,l),&
+                  pt2xkl(txtraces(i),k,l),qv2xkl(txtraces(i),k,l),pol2xkl(txtraces(i),k,l),&
+                  u3xkl(txtraces(i),k,l),w3xkl(txtraces(i),k,l),&
+                  pt3xkl(txtraces(i),k,l),qv3xkl(txtraces(i),k,l),pol3xkl(txtraces(i),k,l),&
+                  uwxkl(txtraces(i),k,l)+uwsousxkl(txtraces(i),k,l),wptxkl(txtraces(i),k,l)+wptsousxkl(txtraces(i),k,l),&
+                  wqvxkl(txtraces(i),k,l)+wqvsousxkl(txtraces(i),k,l),wpolxkl(txtraces(i),k,l)+wpolsousxkl(txtraces(i),k,l),zsurlxkl(txtraces(i),k,l)
+            ENDDO
           ENDDO
         ENDDO
-      ENDDO
 
-      CLOSE(95)
-      
-      write(*,*) 'Écriture du fichier profil_moy_y.plt réussie'
-ENDIF !HETEROGENY
+        CLOSE(95)
+
+        write(*,*) 'Écriture du fichier profil_moy_y.plt réussie'
+      ENDIF !HETEROGENY
 
 !-----------------------------------------------------------------------
 !  6.4 Autocorrelation.plt
 !-----------------------------------------------------------------------
 
-IF (AUTOCORREL.EQ.1) THEN
-    nyinv = 1./(ny-2)
-    OPEN(95, FILE='Autocorrelation.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
-    WRITE(95,*)' TITLE="Autocorrel moy sur y et t attention recentrage"'
-    WRITE(95,'(a)')'VARIABLES= "x" "z" "center" "itcorrel" "ktcorrel" "Ruu" "Rww"'! "Rpp" "Rwu" "Rtt" "Rwt"'! "Ruul" "Rwwl" "Rttl"'
-      DO center=1,Ncenters
-        WRITE(*,*)"center",center,centers(center)
-        DO it=1,Nxcorrel
-          itcorrel = centers(center)+txcorrel(it)
-          IF (itcorrel.lt.0) THEN
-            itcorrel=nx-3-itcorrel
-          ENDIF
-          DO kt=1,Nkcorrel
-            ktcorrel = kkcorrel(kt)
-            WRITE(95,*) 'ZONE T="itcorrel=',itcorrel,'", I=',(2*demi_largeur_zone+1),'J=',height_max-1
-            DO k=2, height_max
+      IF (AUTOCORREL.EQ.1) THEN
+        nyinv = 1./(ny-2)
+        OPEN(95, FILE='Autocorrelation.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+        WRITE(95,*)' TITLE="Autocorrel moy sur y et t attention recentrage"'
+        WRITE(95,'(a)')'VARIABLES= "x" "z" "center" "itcorrel" "ktcorrel" "Ruu" "Rww"'! "Rpp" "Rwu" "Rtt" "Rwt"'! "Ruul" "Rwwl" "Rttl"'
+        DO center=1,Ncenters
+          WRITE(*,*)"center",center,centers(center)
+          DO it=1,Nxcorrel
+            itcorrel = centers(center)+txcorrel(it)
+            IF (itcorrel.lt.0) THEN
+              itcorrel=nx-3-itcorrel
+            ENDIF
+            DO kt=1,Nkcorrel
+              ktcorrel = kkcorrel(kt)
+              WRITE(95,*) 'ZONE T="itcorrel=',itcorrel,'", I=',(2*demi_largeur_zone+1),'J=',height_max-1
+              DO k=2, height_max
                 DO i=centers(center)-demi_largeur_zone,centers(center)+demi_largeur_zone
-                    WRITE(95,*)0.5*(x(i)+x(i+1)),zpscal(i,1,k),centers(center),itcorrel,ktcorrel,&
-                    SUM(Ruu2d(i,2:ny-1,k,center,it,kt))*nyinv,SUM(Rww2d(i,2:ny-1,k,center,it,kt))*nyinv
-                    !SUM(Rttl(i,1:ny-1,k,center,it,kt))*nyinv
+                  WRITE(95,*)0.5*(x(i)+x(i+1)),zpscal(i,1,k),centers(center),itcorrel,ktcorrel,&
+                      SUM(Ruu2d(i,2:ny-1,k,center,it,kt))*nyinv,SUM(Rww2d(i,2:ny-1,k,center,it,kt))*nyinv
+                  !SUM(Rttl(i,1:ny-1,k,center,it,kt))*nyinv
                 ENDDO
               ENDDO
             ENDDO
           ENDDO
         ENDDO
-    CLOSE(95)
-ENDIF
+        CLOSE(95)
+      ENDIF
 
 !=======================================================================
 !  7. LIBERATION DE LA MEMOIRE
@@ -3874,91 +3874,91 @@ ENDIF
       deallocate(max_polgrad)
       deallocate(ptgrad)
 
-	  DEALLOCATE ( zpscal)
+      DEALLOCATE ( zpscal)
       deallocate ( x)
       deallocate ( y)
       deallocate ( zp )
-      deallocate ( ubar )	! Base state u-velocity (m/s))
-      deallocate ( vbar )	! Base state v-velocity (m/s))
-      deallocate ( ptbar )	! Base state potential temperature (K))
-      deallocate ( pbar )	! Base state pressure (Pascal))
-      deallocate ( qvbar )	! Base state water vapor specific humidity (kg/kg))
-      deallocate ( polbar )	! Base state water vapor specific humidity (kg/kg))
-      deallocate ( u )	! Total u-velocity (m/s))
-      deallocate ( v )	! Total v-velocity (m/s))
-      deallocate ( w )	! Total w-velocity (m/s))
-      deallocate ( ptprt )	! Perturbation potential temperature (K))
-      deallocate ( pprt )	! Perturbation pressure (Pascal))
-      deallocate ( uscal )	! Total u-velocity (m/s))
-      deallocate ( vscal )	! Total v-velocity (m/s))
-      deallocate ( wscal )	! Total w-velocity (m/s))
-      deallocate ( V_total )	! Total horizontal-velocity (m/s))
-      deallocate ( ventmoytp)		! 
-      deallocate ( vent2moytp)		! 
-      deallocate ( umoytp)		! 
-      deallocate ( vmoytp)		! 
-      deallocate ( wmoytp)		!
-      deallocate ( u2moytp)		! 
-      deallocate ( v2moytp)		! 
-      deallocate ( w2moytp)		!
-      deallocate ( p2moytp)		! 
-      deallocate ( pt2moytp)		! 
-      deallocate ( qv2moytp)		! 
-      deallocate ( pol2moytp)		! 
-      deallocate ( wpmoytp)		! 
-      deallocate ( u3moytp)		! 
-      deallocate ( v3moytp)		! 
-      deallocate ( w3moytp)		!
-      deallocate ( pt3moytp)		!
-      deallocate ( qv3moytp)		!
-      deallocate ( pol3moytp)		!
-      deallocate ( u4moytp)		! 
-      deallocate ( v4moytp)		! 
-      deallocate ( w4moytp)		!
-      deallocate ( pt4moytp)		!
-      deallocate ( qv4moytp)		!
-      deallocate ( pol4moytp)		!
-      deallocate ( uvmoytp)		! 
-      deallocate ( uwmoytp)		! 
-      deallocate ( vwmoytp)		!
-      deallocate ( wptmoytp)		!       
-      deallocate ( wqvmoytp)		!       
-      deallocate ( wpolmoytp)		!       
-      deallocate ( tkemoytp)		!       
-      deallocate ( qvmoytp)		!       
-      deallocate ( polmoytp)		!       
-      deallocate ( uwsousmoytp)		!       
-      deallocate ( vwsousmoytp)		!       
-      deallocate ( wptsousmoytp)		!       
-      deallocate ( wqvsousmoytp)		!       
-      deallocate ( wpolsousmoytp)		!       
-      deallocate ( rnflxmoytp)		!       
-      deallocate ( shflxmoytp)		!       
-      deallocate ( latflxmoytp)		!       
-      deallocate ( co2flxmoytp)		!       
-      deallocate ( TsCmoytp,TsCsunmoytp,TsCshademoytp)		!       
-      deallocate ( rnflx2moytp)		!       
-      deallocate ( shflx2moytp)		!       
-      deallocate ( latflx2moytp)		!       
-      deallocate ( co2flx2moytp)		!       
-      deallocate ( TsC2moytp,TsCsun2moytp,TsCshade2moytp)		!       
-      deallocate ( tsoil2moytp)		!       
-      deallocate ( qsoil2moytp)		!       
-      deallocate ( qv )	! Water vapor specific humidity (kg/kg))
-      deallocate ( pol )	
-      deallocate ( pol_source )	
-      deallocate ( pol_sed )	
-      deallocate ( pol_imp )	
-      deallocate ( pol_surf )	
-      deallocate ( tke )	! Turbulent Kinetic Energy ((m/s))**2))
+      deallocate ( ubar )       ! Base state u-velocity (m/s))
+      deallocate ( vbar )       ! Base state v-velocity (m/s))
+      deallocate ( ptbar )      ! Base state potential temperature (K))
+      deallocate ( pbar )       ! Base state pressure (Pascal))
+      deallocate ( qvbar )      ! Base state water vapor specific humidity (kg/kg))
+      deallocate ( polbar )     ! Base state water vapor specific humidity (kg/kg))
+      deallocate ( u )  ! Total u-velocity (m/s))
+      deallocate ( v )  ! Total v-velocity (m/s))
+      deallocate ( w )  ! Total w-velocity (m/s))
+      deallocate ( ptprt )      ! Perturbation potential temperature (K))
+      deallocate ( pprt )       ! Perturbation pressure (Pascal))
+      deallocate ( uscal )      ! Total u-velocity (m/s))
+      deallocate ( vscal )      ! Total v-velocity (m/s))
+      deallocate ( wscal )      ! Total w-velocity (m/s))
+      deallocate ( V_total )    ! Total horizontal-velocity (m/s))
+      deallocate ( ventmoytp)           !
+      deallocate ( vent2moytp)          !
+      deallocate ( umoytp)              !
+      deallocate ( vmoytp)              !
+      deallocate ( wmoytp)              !
+      deallocate ( u2moytp)             !
+      deallocate ( v2moytp)             !
+      deallocate ( w2moytp)             !
+      deallocate ( p2moytp)             !
+      deallocate ( pt2moytp)            !
+      deallocate ( qv2moytp)            !
+      deallocate ( pol2moytp)           !
+      deallocate ( wpmoytp)             !
+      deallocate ( u3moytp)             !
+      deallocate ( v3moytp)             !
+      deallocate ( w3moytp)             !
+      deallocate ( pt3moytp)            !
+      deallocate ( qv3moytp)            !
+      deallocate ( pol3moytp)           !
+      deallocate ( u4moytp)             !
+      deallocate ( v4moytp)             !
+      deallocate ( w4moytp)             !
+      deallocate ( pt4moytp)            !
+      deallocate ( qv4moytp)            !
+      deallocate ( pol4moytp)           !
+      deallocate ( uvmoytp)             !
+      deallocate ( uwmoytp)             !
+      deallocate ( vwmoytp)             !
+      deallocate ( wptmoytp)            !
+      deallocate ( wqvmoytp)            !
+      deallocate ( wpolmoytp)           !
+      deallocate ( tkemoytp)            !
+      deallocate ( qvmoytp)             !
+      deallocate ( polmoytp)            !
+      deallocate ( uwsousmoytp)         !
+      deallocate ( vwsousmoytp)         !
+      deallocate ( wptsousmoytp)                !
+      deallocate ( wqvsousmoytp)                !
+      deallocate ( wpolsousmoytp)               !
+      deallocate ( rnflxmoytp)          !
+      deallocate ( shflxmoytp)          !
+      deallocate ( latflxmoytp)         !
+      deallocate ( co2flxmoytp)         !
+      deallocate ( TsCmoytp,TsCsunmoytp,TsCshademoytp)          !
+      deallocate ( rnflx2moytp)         !
+      deallocate ( shflx2moytp)         !
+      deallocate ( latflx2moytp)                !
+      deallocate ( co2flx2moytp)                !
+      deallocate ( TsC2moytp,TsCsun2moytp,TsCshade2moytp)               !
+      deallocate ( tsoil2moytp)         !
+      deallocate ( qsoil2moytp)         !
+      deallocate ( qv ) ! Water vapor specific humidity (kg/kg))
+      deallocate ( pol )
+      deallocate ( pol_source )
+      deallocate ( pol_sed )
+      deallocate ( pol_imp )
+      deallocate ( pol_surf )
+      deallocate ( tke )        ! Turbulent Kinetic Energy ((m/s))**2))
       deallocate ( kmv)
-      deallocate ( kmh)	
+      deallocate ( kmh)
       deallocate ( soiltyp )  ! Soil type
-      deallocate ( vegtyp )	! Vegetation type
-      deallocate ( roufns )	! Surface roughness
-      deallocate ( veg )	        ! vegetation fraction
-      deallocate ( qvsfc )	! Effective S. H. at the surface (kg/kg))
-      deallocate ( wetcanp )	! Canopy water amount
+      deallocate ( vegtyp )     ! Vegetation type
+      deallocate ( roufns )     ! Surface roughness
+      deallocate ( veg )                ! vegetation fraction
+      deallocate ( qvsfc )      ! Effective S. H. at the surface (kg/kg))
+      deallocate ( wetcanp )    ! Canopy water amount
       deallocate ( usflx )
       deallocate ( vsflx )
       deallocate ( ptsflx )
@@ -3967,74 +3967,74 @@ ENDIF
       deallocate ( polsflx_3d )
       deallocate ( zpsoil )
 
-IF (HETEROGENY.EQ.1) THEN
-      deallocate ( uxkl )
-      deallocate (ucartxkl)
-      deallocate (vcartxkl)
-      deallocate ( vxkl )
-      deallocate ( wxkl )
-      deallocate ( pxkl )
-      deallocate ( ptxkl )
-      deallocate ( qvxkl )
-      deallocate ( txkl )
-      deallocate ( rhxkl )
-      deallocate ( vpdxkl )
-      deallocate ( t_3dmyr )
-      deallocate ( rh_3dmyr )
-      deallocate ( polxkl )
-      deallocate ( thetaxkl )
-      deallocate ( pt2xkl )
-      deallocate ( qv2xkl )
-      deallocate ( pol2xkl )
-      deallocate ( u2xkl )
-      deallocate ( v2xkl )
-      deallocate ( w2xkl )
-      deallocate ( u3xkl )
-      deallocate ( v3xkl )
-      deallocate ( w3xkl )
-      deallocate ( pt3xkl )
-      deallocate ( qv3xkl )
-      deallocate ( pol3xkl )
-      deallocate ( uwsousxkl )
-      deallocate ( wptsousxkl )
-      deallocate ( wqvsousxkl )
-      deallocate ( wpolsousxkl )
-      deallocate ( uwxkl )
-      deallocate ( wptxkl )
-      deallocate ( wqvxkl )
-      deallocate ( wpolxkl )
-      deallocate ( ruwxkl )
-      deallocate ( rwptxkl )
-      deallocate ( rwqvxkl )
-      deallocate ( rwpolxkl )
-      deallocate ( shflxmoyxkl )
-      deallocate ( latflxmoyxkl )
-      deallocate ( co2flxmoyxkl )
-      deallocate ( rnflxmoyxkl )
-      deallocate ( dragflxmoyxkl )
-      deallocate ( tkemoyxkl )
-      deallocate ( zsurlxkl )
-      deallocate ( TsCxkl )
-      deallocate ( TsCsunxkl )
-      deallocate ( TsCshadexkl )
-      deallocate ( tsoilxkl )
-      deallocate ( qsoilxkl )
-      deallocate ( txtraces )
-      deallocate ( txcorrel )
-      deallocate ( per_deb, per_fin, time_per )
-      deallocate ( ustar_per, wstar_per, wstarm_per, thetastar_per, thetavstar_per, qvstar_per, polstar_per )
-ENDIF
+      IF (HETEROGENY.EQ.1) THEN
+        deallocate ( uxkl )
+        deallocate (ucartxkl)
+        deallocate (vcartxkl)
+        deallocate ( vxkl )
+        deallocate ( wxkl )
+        deallocate ( pxkl )
+        deallocate ( ptxkl )
+        deallocate ( qvxkl )
+        deallocate ( txkl )
+        deallocate ( rhxkl )
+        deallocate ( vpdxkl )
+        deallocate ( t_3dmyr )
+        deallocate ( rh_3dmyr )
+        deallocate ( polxkl )
+        deallocate ( thetaxkl )
+        deallocate ( pt2xkl )
+        deallocate ( qv2xkl )
+        deallocate ( pol2xkl )
+        deallocate ( u2xkl )
+        deallocate ( v2xkl )
+        deallocate ( w2xkl )
+        deallocate ( u3xkl )
+        deallocate ( v3xkl )
+        deallocate ( w3xkl )
+        deallocate ( pt3xkl )
+        deallocate ( qv3xkl )
+        deallocate ( pol3xkl )
+        deallocate ( uwsousxkl )
+        deallocate ( wptsousxkl )
+        deallocate ( wqvsousxkl )
+        deallocate ( wpolsousxkl )
+        deallocate ( uwxkl )
+        deallocate ( wptxkl )
+        deallocate ( wqvxkl )
+        deallocate ( wpolxkl )
+        deallocate ( ruwxkl )
+        deallocate ( rwptxkl )
+        deallocate ( rwqvxkl )
+        deallocate ( rwpolxkl )
+        deallocate ( shflxmoyxkl )
+        deallocate ( latflxmoyxkl )
+        deallocate ( co2flxmoyxkl )
+        deallocate ( rnflxmoyxkl )
+        deallocate ( dragflxmoyxkl )
+        deallocate ( tkemoyxkl )
+        deallocate ( zsurlxkl )
+        deallocate ( TsCxkl )
+        deallocate ( TsCsunxkl )
+        deallocate ( TsCshadexkl )
+        deallocate ( tsoilxkl )
+        deallocate ( qsoilxkl )
+        deallocate ( txtraces )
+        deallocate ( txcorrel )
+        deallocate ( per_deb, per_fin, time_per )
+        deallocate ( ustar_per, wstar_per, wstarm_per, thetastar_per, thetavstar_per, qvstar_per, polstar_per )
+      ENDIF
 
-IF (AUTOCORREL.EQ.1) THEN
-      deallocate(Ruu2d)
-      deallocate(Rww2d)
-      deallocate(ufull)
-      deallocate(wfull)
-      deallocate(umoyt)
-      deallocate(wmoyt)
-      deallocate(uprime2)
-      deallocate(wprime2)
-ENDIF
+      IF (AUTOCORREL.EQ.1) THEN
+        deallocate(Ruu2d)
+        deallocate(Rww2d)
+        deallocate(ufull)
+        deallocate(wfull)
+        deallocate(umoyt)
+        deallocate(wmoyt)
+        deallocate(uprime2)
+        deallocate(wprime2)
+      ENDIF
 
 !-----------------------------------------------------------------------
       deallocate(uprt)
@@ -4055,16 +4055,16 @@ ENDIF
 !-----------------------------------------------------------------------
 
       deallocate (shflx_vent_moytp,shflx_w_moytp,shflx_pt_moytp,shflx_qv_moytp,shflx_pol_moytp,&
-	            shflx_TsC_moytp,shflx_tsoil_moytp,shflx_qsoil_moytp)
+                    shflx_TsC_moytp,shflx_tsoil_moytp,shflx_qsoil_moytp)
 
       deallocate (latflx_vent_moytp,latflx_w_moytp,latflx_pt_moytp,latflx_qv_moytp,latflx_pol_moytp,&
-	            latflx_TsC_moytp,latflx_tsoil_moytp,latflx_qsoil_moytp)
+                    latflx_TsC_moytp,latflx_tsoil_moytp,latflx_qsoil_moytp)
 
       deallocate (co2flx_vent_moytp,co2flx_w_moytp,co2flx_pt_moytp,co2flx_qv_moytp,co2flx_pol_moytp,&
-	            co2flx_TsC_moytp,co2flx_tsoil_moytp,co2flx_qsoil_moytp)
+                    co2flx_TsC_moytp,co2flx_tsoil_moytp,co2flx_qsoil_moytp)
 
       deallocate (TsC_vent_moytp,TsC_w_moytp,TsC_pt_moytp,TsC_qv_moytp,TsC_pol_moytp,&
-	            TsC_TsC_moytp,TsC_tsoil_moytp,TsC_qsoil_moytp)
+                    TsC_TsC_moytp,TsC_tsoil_moytp,TsC_qsoil_moytp)
 
       deallocate (uwI,uwII,uwIII,uwIV,uwInb,uwIInb,uwIIInb,uwIVnb,&
                uwIm,uwIIm,uwIIIm,uwIVm,uwInbm,uwIInbm,uwIIInbm,uwIVnbm,&
@@ -4075,7 +4075,7 @@ ENDIF
                wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
                wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm)
 
-        STOP
+      STOP
 
 !=======================================================================
 !  8. SOUS-PROGRAMMES INTERNES
@@ -4094,193 +4094,193 @@ ENDIF
 !  Les valeurs retenues sont ecrites dans parametres_utilises.nml.
 !-----------------------------------------------------------------------
       SUBROUTINE lire_parametres()
-      IMPLICIT NONE
-      INTEGER, PARAMETER :: nmax = 500, absent = -999999
-      CHARACTER(LEN=666) :: namelist_file, prefix, env
-      INTEGER :: u, ios, n, lnf
-      LOGICAL :: existe, dir_env
+        IMPLICIT NONE
+        INTEGER, PARAMETER :: nmax = 500, absent = -999999
+        CHARACTER(LEN=666) :: namelist_file, prefix, env
+        INTEGER :: u, ios, n, lnf
+        LOGICAL :: existe, dir_env
 
-      NAMELIST /fichiers/ directory_input, prefix, tbgn_dmpin, tend_dmpin, tintv_dmpin, nb_fil
-      NAMELIST /moyenne/ moy_temps, duree_moy
-      NAMELIST /site/ Hcanopee, dz, kcanopee, kref, n_veg_layer, n_species_max
-      NAMELIST /sous_maille/ dtbig, prantl, trbisotp
-      NAMELIST /options/ spectre, wavelet, autocorrel, heterogeny, animation, rotation, coupe, musica
-      NAMELIST /ondelettes/ MMM, wavname, nv
-      NAMELIST /autocorrelation/ kkcorrel, txcorrel, centers, demi_largeur_zone, height_max
-      NAMELIST /heterogeny_par/ txtraces
+        NAMELIST /fichiers/ directory_input, prefix, tbgn_dmpin, tend_dmpin, tintv_dmpin, nb_fil
+        NAMELIST /moyenne/ moy_temps, duree_moy
+        NAMELIST /site/ Hcanopee, dz, kcanopee, kref, n_veg_layer, n_species_max
+        NAMELIST /sous_maille/ dtbig, prantl, trbisotp
+        NAMELIST /options/ spectre, wavelet, autocorrel, heterogeny, animation, rotation, coupe, musica
+        NAMELIST /ondelettes/ MMM, wavname, nv
+        NAMELIST /autocorrelation/ kkcorrel, txcorrel, centers, demi_largeur_zone, height_max
+        NAMELIST /heterogeny_par/ txtraces
 
-      ! 1. Valeurs par defaut
-      directory_input = ''
-      prefix      = 'BRfoc'
-      tbgn_dmpin  = 0.
-      tend_dmpin  = 300.
-      tintv_dmpin = 300.
-      nb_fil      = 0
-      moy_temps   = 1
-      duree_moy   = 1800.
-      Hcanopee    = 30.
-      dz          = 14.3
-      kcanopee    = 12
-      kref        = 13
-      n_veg_layer = 10
-      n_species_max = 3
-      dtbig       = 0.3
-      prantl      = 1.
-      trbisotp    = 0
-      spectre     = 0
-      wavelet     = 0
-      autocorrel  = 0
-      heterogeny  = 1
-      animation   = 0
-      rotation    = 1
-      coupe       = 0
-      musica      = 1
-      MMM         = 800
-      wavname     = 'MORLET'
-      nv          = 10
-      demi_largeur_zone = 110
-      height_max  = 36
-      ! tableaux : remplis de 'absent' ; defaut applique si la namelist ne les donne pas
-      ALLOCATE(kkcorrel(nmax), txcorrel(nmax), centers(nmax), txtraces(nmax))
-      kkcorrel = absent ; txcorrel = absent ; centers = absent ; txtraces = absent
+        ! 1. Valeurs par defaut
+        directory_input = ''
+        prefix      = 'BRfoc'
+        tbgn_dmpin  = 0.
+        tend_dmpin  = 300.
+        tintv_dmpin = 300.
+        nb_fil      = 0
+        moy_temps   = 1
+        duree_moy   = 1800.
+        Hcanopee    = 30.
+        dz          = 14.3
+        kcanopee    = 12
+        kref        = 13
+        n_veg_layer = 10
+        n_species_max = 3
+        dtbig       = 0.3
+        prantl      = 1.
+        trbisotp    = 0
+        spectre     = 0
+        wavelet     = 0
+        autocorrel  = 0
+        heterogeny  = 1
+        animation   = 0
+        rotation    = 1
+        coupe       = 0
+        musica      = 1
+        MMM         = 800
+        wavname     = 'MORLET'
+        nv          = 10
+        demi_largeur_zone = 110
+        height_max  = 36
+        ! tableaux : remplis de 'absent' ; defaut applique si la namelist ne les donne pas
+        ALLOCATE(kkcorrel(nmax), txcorrel(nmax), centers(nmax), txtraces(nmax))
+        kkcorrel = absent ; txcorrel = absent ; centers = absent ; txtraces = absent
 
-      ! 2. Namelist
-      namelist_file = 'stat_arps.nml'
-      CALL GET_ENVIRONMENT_VARIABLE('namelist_file',env)
-      IF (len_trim(env) > 0) namelist_file = adjustl(env)
-      INQUIRE(FILE=trim(namelist_file), EXIST=existe)
-      IF (.NOT. existe) THEN
-        print *,'ERREUR : fichier namelist introuvable : ',trim(namelist_file)
-        STOP 'namelist absente (variable namelist_file)'
-      ENDIF
-      print *,'### namelist = ',trim(namelist_file)
-      OPEN(NEWUNIT=u, FILE=trim(namelist_file), STATUS='old', ACTION='read')
-      READ(u, NML=fichiers, IOSTAT=ios)        ; CALL verif_nml(ios,'fichiers',namelist_file)
-      REWIND(u) ; READ(u, NML=moyenne, IOSTAT=ios)      ; CALL verif_nml(ios,'moyenne',namelist_file)
-      REWIND(u) ; READ(u, NML=site, IOSTAT=ios)         ; CALL verif_nml(ios,'site',namelist_file)
-      REWIND(u) ; READ(u, NML=sous_maille, IOSTAT=ios)  ; CALL verif_nml(ios,'sous_maille',namelist_file)
-      REWIND(u) ; READ(u, NML=options, IOSTAT=ios)      ; CALL verif_nml(ios,'options',namelist_file)
-      REWIND(u) ; READ(u, NML=ondelettes, IOSTAT=ios)   ; CALL verif_nml(ios,'ondelettes',namelist_file)
-      REWIND(u) ; READ(u, NML=autocorrelation, IOSTAT=ios) ; CALL verif_nml(ios,'autocorrelation',namelist_file)
-      REWIND(u) ; READ(u, NML=heterogeny_par, IOSTAT=ios)  ; CALL verif_nml(ios,'heterogeny_par',namelist_file)
-      CLOSE(u)
+        ! 2. Namelist
+        namelist_file = 'stat_arps.nml'
+        CALL GET_ENVIRONMENT_VARIABLE('namelist_file',env)
+        IF (len_trim(env) > 0) namelist_file = adjustl(env)
+        INQUIRE(FILE=trim(namelist_file), EXIST=existe)
+        IF (.NOT. existe) THEN
+          print *,'ERREUR : fichier namelist introuvable : ',trim(namelist_file)
+          STOP 'namelist absente (variable namelist_file)'
+        ENDIF
+        print *,'### namelist = ',trim(namelist_file)
+        OPEN(NEWUNIT=u, FILE=trim(namelist_file), STATUS='old', ACTION='read')
+        READ(u, NML=fichiers, IOSTAT=ios)        ; CALL verif_nml(ios,'fichiers',namelist_file)
+        REWIND(u) ; READ(u, NML=moyenne, IOSTAT=ios)      ; CALL verif_nml(ios,'moyenne',namelist_file)
+        REWIND(u) ; READ(u, NML=site, IOSTAT=ios)         ; CALL verif_nml(ios,'site',namelist_file)
+        REWIND(u) ; READ(u, NML=sous_maille, IOSTAT=ios)  ; CALL verif_nml(ios,'sous_maille',namelist_file)
+        REWIND(u) ; READ(u, NML=options, IOSTAT=ios)      ; CALL verif_nml(ios,'options',namelist_file)
+        REWIND(u) ; READ(u, NML=ondelettes, IOSTAT=ios)   ; CALL verif_nml(ios,'ondelettes',namelist_file)
+        REWIND(u) ; READ(u, NML=autocorrelation, IOSTAT=ios) ; CALL verif_nml(ios,'autocorrelation',namelist_file)
+        REWIND(u) ; READ(u, NML=heterogeny_par, IOSTAT=ios)  ; CALL verif_nml(ios,'heterogeny_par',namelist_file)
+        CLOSE(u)
 
-      ! tableaux : garder les valeurs donnees (jusqu'a la premiere absente)
-      n = nb_donnes(kkcorrel,absent) ; IF (n == 0) THEN ; kkcorrel = (/ 12 /) ; ELSE ; kkcorrel = kkcorrel(1:n) ; ENDIF
-      n = nb_donnes(txcorrel,absent) ; IF (n == 0) THEN ; txcorrel = (/ 0 /)  ; ELSE ; txcorrel = txcorrel(1:n) ; ENDIF
-      n = nb_donnes(centers,absent)
-      IF (n == 0) THEN
-        centers = (/ 310, 350, 390, 550, 842, 1035, 1135, 1235, 1295, 1335, 1375 /)
-      ELSE
-        centers = centers(1:n)
-      ENDIF
-      n = nb_donnes(txtraces,absent) ; IF (n == 0) THEN ; txtraces = (/ 76, 108, 159 /) ; ELSE ; txtraces = txtraces(1:n) ; ENDIF
-      Nkcorrel = SIZE(kkcorrel)
-      Nxcorrel = SIZE(txcorrel)
-      Ncenters = SIZE(centers)
-      Nxtraces = SIZE(txtraces)
+        ! tableaux : garder les valeurs donnees (jusqu'a la premiere absente)
+        n = nb_donnes(kkcorrel,absent) ; IF (n == 0) THEN ; kkcorrel = (/ 12 /) ; ELSE ; kkcorrel = kkcorrel(1:n) ; ENDIF
+        n = nb_donnes(txcorrel,absent) ; IF (n == 0) THEN ; txcorrel = (/ 0 /)  ; ELSE ; txcorrel = txcorrel(1:n) ; ENDIF
+        n = nb_donnes(centers,absent)
+        IF (n == 0) THEN
+          centers = (/ 310, 350, 390, 550, 842, 1035, 1135, 1235, 1295, 1335, 1375 /)
+        ELSE
+          centers = centers(1:n)
+        ENDIF
+        n = nb_donnes(txtraces,absent) ; IF (n == 0) THEN ; txtraces = (/ 76, 108, 159 /) ; ELSE ; txtraces = txtraces(1:n) ; ENDIF
+        Nkcorrel = SIZE(kkcorrel)
+        Nxcorrel = SIZE(txcorrel)
+        Ncenters = SIZE(centers)
+        Nxtraces = SIZE(txtraces)
 
-      ! 3. Variables d'environnement (prioritaires)
-      CALL GET_ENVIRONMENT_VARIABLE('directory_input',env)
-      dir_env = len_trim(env) > 0
-      IF (dir_env) directory_input = adjustl(env)
-      CALL GET_ENVIRONMENT_VARIABLE('prefix_string',env)
-      IF (len_trim(env) > 0) prefix = adjustl(env)
-      CALL env_reel  ('tintv_dmpin_string', tintv_dmpin)
-      CALL env_reel  ('tbgn_dmpin_string',  tbgn_dmpin)
-      CALL env_reel  ('tend_dmpin_string',  tend_dmpin)
-      CALL env_entier('nb_fil_string',      nb_fil)
-      CALL env_entier('moy_temps_string',   moy_temps)
-      CALL env_reel  ('duree_moy_string',   duree_moy)
+        ! 3. Variables d'environnement (prioritaires)
+        CALL GET_ENVIRONMENT_VARIABLE('directory_input',env)
+        dir_env = len_trim(env) > 0
+        IF (dir_env) directory_input = adjustl(env)
+        CALL GET_ENVIRONMENT_VARIABLE('prefix_string',env)
+        IF (len_trim(env) > 0) prefix = adjustl(env)
+        CALL env_reel  ('tintv_dmpin_string', tintv_dmpin)
+        CALL env_reel  ('tbgn_dmpin_string',  tbgn_dmpin)
+        CALL env_reel  ('tend_dmpin_string',  tend_dmpin)
+        CALL env_entier('nb_fil_string',      nb_fil)
+        CALL env_entier('moy_temps_string',   moy_temps)
+        CALL env_reel  ('duree_moy_string',   duree_moy)
 
-      ! Repertoire des donnees : chemin relatif de la namelist = relatif au
-      ! repertoire de la namelist ; termine par '/'
-      IF (.NOT. dir_env .AND. len_trim(directory_input) > 0 .AND. directory_input(1:1) /= '/') THEN
-        lnf = INDEX(namelist_file, '/', BACK=.TRUE.)
-        IF (lnf > 0) directory_input = namelist_file(1:lnf)//trim(directory_input)
-      ENDIF
-      n = len_trim(directory_input)
-      IF (n > 0) THEN
-        IF (directory_input(n:n) /= '/') directory_input = trim(directory_input)//'/'
-      ENDIF
+        ! Repertoire des donnees : chemin relatif de la namelist = relatif au
+        ! repertoire de la namelist ; termine par '/'
+        IF (.NOT. dir_env .AND. len_trim(directory_input) > 0 .AND. directory_input(1:1) /= '/') THEN
+          lnf = INDEX(namelist_file, '/', BACK=.TRUE.)
+          IF (lnf > 0) directory_input = namelist_file(1:lnf)//trim(directory_input)
+        ENDIF
+        n = len_trim(directory_input)
+        IF (n > 0) THEN
+          IF (directory_input(n:n) /= '/') directory_input = trim(directory_input)//'/'
+        ENDIF
 
-      ! Fichiers ARPS : <prefix>.bingrdbas, <prefix>.binNNNNNN (temps constants)
-      hdmpfheader  = trim(prefix)
-      grdbasfn     = trim(prefix)//'.bingrdbas'
-      hdmpinopt    = 1     ! fichiers a intervalle de temps constant (2 = liste lue au clavier)
-      hdmpftrailer = ''    ! suffixe apres le temps dans le nom des fichiers
+        ! Fichiers ARPS : <prefix>.bingrdbas, <prefix>.binNNNNNN (temps constants)
+        hdmpfheader  = trim(prefix)
+        grdbasfn     = trim(prefix)//'.bingrdbas'
+        hdmpinopt    = 1     ! fichiers a intervalle de temps constant (2 = liste lue au clavier)
+        hdmpftrailer = ''    ! suffixe apres le temps dans le nom des fichiers
 
-      ! Coherence des temps et du nombre de fichiers (meme regle que GTHINFNS)
-      IF (tintv_dmpin <= 0. .OR. tend_dmpin < tbgn_dmpin) &
-        STOP 'Il faut tintv_dmpin > 0 et tend_dmpin >= tbgn_dmpin'
-      nb_fil_temps = floor((tend_dmpin + 0.01*tintv_dmpin - tbgn_dmpin)/tintv_dmpin) + 1
-      IF (nb_fil == 0) nb_fil = nb_fil_temps
-      IF (nb_fil /= nb_fil_temps) THEN
-        print *,'ERREUR : nb_fil =',nb_fil,' mais (tend-tbgn)/tintv+1 =',nb_fil_temps
-        STOP 'nb_fil incoherent avec tbgn_dmpin, tend_dmpin, tintv_dmpin'
-      ENDIF
-      nt = nb_fil
+        ! Coherence des temps et du nombre de fichiers (meme regle que GTHINFNS)
+        IF (tintv_dmpin <= 0. .OR. tend_dmpin < tbgn_dmpin) &
+            STOP 'Il faut tintv_dmpin > 0 et tend_dmpin >= tbgn_dmpin'
+        nb_fil_temps = floor((tend_dmpin + 0.01*tintv_dmpin - tbgn_dmpin)/tintv_dmpin) + 1
+        IF (nb_fil == 0) nb_fil = nb_fil_temps
+        IF (nb_fil /= nb_fil_temps) THEN
+          print *,'ERREUR : nb_fil =',nb_fil,' mais (tend-tbgn)/tintv+1 =',nb_fil_temps
+          STOP 'nb_fil incoherent avec tbgn_dmpin, tend_dmpin, tintv_dmpin'
+        ENDIF
+        nt = nb_fil
 
-      print *,'###directory_input=',trim(directory_input)
-      print *,'### prefix=',trim(hdmpfheader),'  nb_fil=',nb_fil,'  tbgn_dmpin=',tbgn_dmpin, &
-              '  tend_dmpin=',tend_dmpin,'  tintv_dmpin=',tintv_dmpin
-      print *,'### moy_temps=',moy_temps,'  duree_moy=',duree_moy
+        print *,'###directory_input=',trim(directory_input)
+        print *,'### prefix=',trim(hdmpfheader),'  nb_fil=',nb_fil,'  tbgn_dmpin=',tbgn_dmpin, &
+                '  tend_dmpin=',tend_dmpin,'  tintv_dmpin=',tintv_dmpin
+        print *,'### moy_temps=',moy_temps,'  duree_moy=',duree_moy
 
-      ! Trace des parametres utilises (repertoire courant = repertoire des sorties)
-      ! (format namelist relisible : namelist_file=parametres_utilises.nml)
-      OPEN(NEWUNIT=u, FILE='parametres_utilises.nml', STATUS='replace', ACTION='write')
-      WRITE(u,'(a)') '! Parametres utilises par statistic_arps_full (namelist : '//trim(namelist_file)//')'
-      WRITE(u,'(a)') '&fichiers'
-      WRITE(u,'(a)')    "  directory_input = '"//trim(directory_input)//"'"
-      WRITE(u,'(a)')    "  prefix          = '"//trim(prefix)//"'"
-      WRITE(u,'(a,g0)') '  tbgn_dmpin      = ',tbgn_dmpin
-      WRITE(u,'(a,g0)') '  tend_dmpin      = ',tend_dmpin
-      WRITE(u,'(a,g0)') '  tintv_dmpin     = ',tintv_dmpin
-      WRITE(u,'(a,g0)') '  nb_fil          = ',nb_fil
-      WRITE(u,'(a)') '/'
-      WRITE(u,'(a)') '&moyenne'
-      WRITE(u,'(a,g0)') '  moy_temps = ',moy_temps
-      WRITE(u,'(a,g0)') '  duree_moy = ',duree_moy
-      WRITE(u,'(a)') '/'
-      WRITE(u,'(a)') '&site'
-      WRITE(u,'(a,g0)') '  Hcanopee      = ',Hcanopee
-      WRITE(u,'(a,g0)') '  dz            = ',dz
-      WRITE(u,'(a,g0)') '  kcanopee      = ',kcanopee
-      WRITE(u,'(a,g0)') '  kref          = ',kref
-      WRITE(u,'(a,g0)') '  n_veg_layer   = ',n_veg_layer
-      WRITE(u,'(a,g0)') '  n_species_max = ',n_species_max
-      WRITE(u,'(a)') '/'
-      WRITE(u,'(a)') '&sous_maille'
-      WRITE(u,'(a,g0)') '  dtbig    = ',dtbig
-      WRITE(u,'(a,g0)') '  prantl   = ',prantl
-      WRITE(u,'(a,g0)') '  trbisotp = ',trbisotp
-      WRITE(u,'(a)') '/'
-      WRITE(u,'(a)') '&options'
-      WRITE(u,'(a,g0)') '  spectre    = ',spectre
-      WRITE(u,'(a,g0)') '  wavelet    = ',wavelet
-      WRITE(u,'(a,g0)') '  autocorrel = ',autocorrel
-      WRITE(u,'(a,g0)') '  heterogeny = ',heterogeny
-      WRITE(u,'(a,g0)') '  animation  = ',animation
-      WRITE(u,'(a,g0)') '  rotation   = ',rotation
-      WRITE(u,'(a,g0)') '  coupe      = ',coupe
-      WRITE(u,'(a,g0)') '  musica     = ',musica
-      WRITE(u,'(a)') '/'
-      WRITE(u,'(a)') '&ondelettes'
-      WRITE(u,'(a,g0)') '  MMM     = ',MMM
-      WRITE(u,'(a)')    "  wavname = '"//trim(wavname)//"'"
-      WRITE(u,'(a,g0)') '  nv      = ',nv
-      WRITE(u,'(a)') '/'
-      WRITE(u,'(a)') '&autocorrelation'
-      WRITE(u,'(a,*(g0,:,", "))') '  kkcorrel = ',kkcorrel
-      WRITE(u,'(a,*(g0,:,", "))') '  txcorrel = ',txcorrel
-      WRITE(u,'(a,*(g0,:,", "))') '  centers  = ',centers
-      WRITE(u,'(a,g0)') '  demi_largeur_zone = ',demi_largeur_zone
-      WRITE(u,'(a,g0)') '  height_max        = ',height_max
-      WRITE(u,'(a)') '/'
-      WRITE(u,'(a)') '&heterogeny_par'
-      WRITE(u,'(a,*(g0,:,", "))') '  txtraces = ',txtraces
-      WRITE(u,'(a)') '/'
-      CLOSE(u)
+        ! Trace des parametres utilises (repertoire courant = repertoire des sorties)
+        ! (format namelist relisible : namelist_file=parametres_utilises.nml)
+        OPEN(NEWUNIT=u, FILE='parametres_utilises.nml', STATUS='replace', ACTION='write')
+        WRITE(u,'(a)') '! Parametres utilises par statistic_arps_full (namelist : '//trim(namelist_file)//')'
+        WRITE(u,'(a)') '&fichiers'
+        WRITE(u,'(a)')    "  directory_input = '"//trim(directory_input)//"'"
+        WRITE(u,'(a)')    "  prefix          = '"//trim(prefix)//"'"
+        WRITE(u,'(a,g0)') '  tbgn_dmpin      = ',tbgn_dmpin
+        WRITE(u,'(a,g0)') '  tend_dmpin      = ',tend_dmpin
+        WRITE(u,'(a,g0)') '  tintv_dmpin     = ',tintv_dmpin
+        WRITE(u,'(a,g0)') '  nb_fil          = ',nb_fil
+        WRITE(u,'(a)') '/'
+        WRITE(u,'(a)') '&moyenne'
+        WRITE(u,'(a,g0)') '  moy_temps = ',moy_temps
+        WRITE(u,'(a,g0)') '  duree_moy = ',duree_moy
+        WRITE(u,'(a)') '/'
+        WRITE(u,'(a)') '&site'
+        WRITE(u,'(a,g0)') '  Hcanopee      = ',Hcanopee
+        WRITE(u,'(a,g0)') '  dz            = ',dz
+        WRITE(u,'(a,g0)') '  kcanopee      = ',kcanopee
+        WRITE(u,'(a,g0)') '  kref          = ',kref
+        WRITE(u,'(a,g0)') '  n_veg_layer   = ',n_veg_layer
+        WRITE(u,'(a,g0)') '  n_species_max = ',n_species_max
+        WRITE(u,'(a)') '/'
+        WRITE(u,'(a)') '&sous_maille'
+        WRITE(u,'(a,g0)') '  dtbig    = ',dtbig
+        WRITE(u,'(a,g0)') '  prantl   = ',prantl
+        WRITE(u,'(a,g0)') '  trbisotp = ',trbisotp
+        WRITE(u,'(a)') '/'
+        WRITE(u,'(a)') '&options'
+        WRITE(u,'(a,g0)') '  spectre    = ',spectre
+        WRITE(u,'(a,g0)') '  wavelet    = ',wavelet
+        WRITE(u,'(a,g0)') '  autocorrel = ',autocorrel
+        WRITE(u,'(a,g0)') '  heterogeny = ',heterogeny
+        WRITE(u,'(a,g0)') '  animation  = ',animation
+        WRITE(u,'(a,g0)') '  rotation   = ',rotation
+        WRITE(u,'(a,g0)') '  coupe      = ',coupe
+        WRITE(u,'(a,g0)') '  musica     = ',musica
+        WRITE(u,'(a)') '/'
+        WRITE(u,'(a)') '&ondelettes'
+        WRITE(u,'(a,g0)') '  MMM     = ',MMM
+        WRITE(u,'(a)')    "  wavname = '"//trim(wavname)//"'"
+        WRITE(u,'(a,g0)') '  nv      = ',nv
+        WRITE(u,'(a)') '/'
+        WRITE(u,'(a)') '&autocorrelation'
+        WRITE(u,'(a,*(g0,:,", "))') '  kkcorrel = ',kkcorrel
+        WRITE(u,'(a,*(g0,:,", "))') '  txcorrel = ',txcorrel
+        WRITE(u,'(a,*(g0,:,", "))') '  centers  = ',centers
+        WRITE(u,'(a,g0)') '  demi_largeur_zone = ',demi_largeur_zone
+        WRITE(u,'(a,g0)') '  height_max        = ',height_max
+        WRITE(u,'(a)') '/'
+        WRITE(u,'(a)') '&heterogeny_par'
+        WRITE(u,'(a,*(g0,:,", "))') '  txtraces = ',txtraces
+        WRITE(u,'(a)') '/'
+        CLOSE(u)
 
       END SUBROUTINE lire_parametres
 
@@ -4288,15 +4288,15 @@ ENDIF
 !  VERIF_NML : arret si un groupe de la namelist est illisible
 !-----------------------------------------------------------------------
       SUBROUTINE verif_nml(ios, groupe, fichier)
-      IMPLICIT NONE
-      INTEGER, INTENT(IN) :: ios
-      CHARACTER(LEN=*), INTENT(IN) :: groupe, fichier
-      IF (ios > 0) THEN
-        print *,'ERREUR de lecture du groupe &',groupe,' de ',trim(fichier),' (iostat=',ios,')'
-        STOP 'namelist illisible'
-      ELSEIF (ios < 0) THEN
-        print *,'Groupe &',groupe,' absent de la namelist : valeurs par defaut'
-      ENDIF
+        IMPLICIT NONE
+        INTEGER, INTENT(IN) :: ios
+        CHARACTER(LEN=*), INTENT(IN) :: groupe, fichier
+        IF (ios > 0) THEN
+          print *,'ERREUR de lecture du groupe &',groupe,' de ',trim(fichier),' (iostat=',ios,')'
+          STOP 'namelist illisible'
+        ELSEIF (ios < 0) THEN
+          print *,'Groupe &',groupe,' absent de la namelist : valeurs par defaut'
+        ENDIF
       END SUBROUTINE verif_nml
 
 !-----------------------------------------------------------------------
@@ -4304,13 +4304,13 @@ ENDIF
 !  premiere valeur egale a absent)
 !-----------------------------------------------------------------------
       INTEGER FUNCTION nb_donnes(t, absent)
-      IMPLICIT NONE
-      INTEGER, INTENT(IN) :: t(:), absent
-      nb_donnes = 0
-      DO WHILE (nb_donnes < SIZE(t))
-        IF (t(nb_donnes+1) == absent) EXIT
-        nb_donnes = nb_donnes + 1
-      ENDDO
+        IMPLICIT NONE
+        INTEGER, INTENT(IN) :: t(:), absent
+        nb_donnes = 0
+        DO WHILE (nb_donnes < SIZE(t))
+          IF (t(nb_donnes+1) == absent) EXIT
+          nb_donnes = nb_donnes + 1
+        ENDDO
       END FUNCTION nb_donnes
 
 !-----------------------------------------------------------------------
@@ -4318,38 +4318,38 @@ ENDIF
 !  d'environnement nom si elle est definie et non vide
 !-----------------------------------------------------------------------
       SUBROUTINE env_reel(nom, x)
-      IMPLICIT NONE
-      CHARACTER(LEN=*), INTENT(IN) :: nom
-      REAL, INTENT(INOUT) :: x
-      CHARACTER(LEN=256) :: v
-      INTEGER :: st
-      CALL GET_ENVIRONMENT_VARIABLE(nom, v, status=st)
-      IF (st == 0 .AND. len_trim(v) > 0) THEN
-        READ(v,*,iostat=st) x
-        IF (st /= 0) THEN
-          print *,'ERREUR : variable d''environnement ',nom,' illisible : ',trim(v)
-          STOP 'variable d''environnement illisible'
+        IMPLICIT NONE
+        CHARACTER(LEN=*), INTENT(IN) :: nom
+        REAL, INTENT(INOUT) :: x
+        CHARACTER(LEN=256) :: v
+        INTEGER :: st
+        CALL GET_ENVIRONMENT_VARIABLE(nom, v, status=st)
+        IF (st == 0 .AND. len_trim(v) > 0) THEN
+          READ(v,*,iostat=st) x
+          IF (st /= 0) THEN
+            print *,'ERREUR : variable d''environnement ',nom,' illisible : ',trim(v)
+            STOP 'variable d''environnement illisible'
+          ENDIF
         ENDIF
-      ENDIF
       END SUBROUTINE env_reel
 
       SUBROUTINE env_entier(nom, i)
-      IMPLICIT NONE
-      CHARACTER(LEN=*), INTENT(IN) :: nom
-      INTEGER, INTENT(INOUT) :: i
-      CHARACTER(LEN=256) :: v
-      INTEGER :: st
-      CALL GET_ENVIRONMENT_VARIABLE(nom, v, status=st)
-      IF (st == 0 .AND. len_trim(v) > 0) THEN
-        READ(v,*,iostat=st) i
-        IF (st /= 0) THEN
-          print *,'ERREUR : variable d''environnement ',nom,' illisible : ',trim(v)
-          STOP 'variable d''environnement illisible'
+        IMPLICIT NONE
+        CHARACTER(LEN=*), INTENT(IN) :: nom
+        INTEGER, INTENT(INOUT) :: i
+        CHARACTER(LEN=256) :: v
+        INTEGER :: st
+        CALL GET_ENVIRONMENT_VARIABLE(nom, v, status=st)
+        IF (st == 0 .AND. len_trim(v) > 0) THEN
+          READ(v,*,iostat=st) i
+          IF (st /= 0) THEN
+            print *,'ERREUR : variable d''environnement ',nom,' illisible : ',trim(v)
+            STOP 'variable d''environnement illisible'
+          ENDIF
         ENDIF
-      ENDIF
       END SUBROUTINE env_entier
 
-	END PROGRAM moyenne
+      END PROGRAM moyenne
 
 !*****************************************************************************
 !

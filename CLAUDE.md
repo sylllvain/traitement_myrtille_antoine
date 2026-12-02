@@ -71,4 +71,4 @@ No test suite. Verification = rebuild, run `./run.sh` on the sample data in `dat
 
 ## Conventions
 
-ARPS grid: Arakawa C staggering, terrain-following `zp(nx,ny,nz)`, base state (`*bar`) + perturbation (`*prt`); physical interior is typically `2..nx-1`, `2..ny-1`, `2..nz-1`. The source file is UTF-8 with mixed tabs/spaces and free-form Fortran; keep edits minimal and in the surrounding style.
+ARPS grid: Arakawa C staggering, terrain-following `zp(nx,ny,nz)`, base state (`*bar`) + perturbation (`*prt`); physical interior is typically `2..nx-1`, `2..ny-1`, `2..nz-1`. The source file is UTF-8, free-form Fortran. `Program moyenne` (including its internal subroutines) is indented with spaces only: statements at column 7, +2 per nesting level (`DO`, `IF … THEN`, `WHERE`, `SELECT CASE`/`CASE`), banners and section comments at column 1, continuation lines aligned under their statement (lines continuing a character string are left untouched: their leading blanks are part of the string). The other subroutines keep their original mixed tabs/spaces style; keep edits there minimal.
