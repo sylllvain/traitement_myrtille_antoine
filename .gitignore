@@ -1,0 +1,19 @@
+# Compilation
+build/
+build_debug*/
+statistic_arps_full
+statistic_arps_full_debug*
+*.o
+*.mod
+# Anciens .mod / __genmod de l'ancien Makefile ifort (non utilises)
+module/
+
+# Donnees d'entree (fichiers ARPS/MuSICA binaires) et sorties
+data/
+sorties*/
+*.log
+.debut_calcul.*
+
+# Divers
+*:Zone.Identifier
+*.code-workspace
