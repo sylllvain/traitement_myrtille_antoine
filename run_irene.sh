@@ -16,7 +16,8 @@
 #
 #  Variables lues par le programme : directory_input (termine par '/'),
 #  prefix_string, tintv_dmpin_string, tbgn_dmpin_string, tend_dmpin_string,
-#  nb_fil_string (vide = calcule ; sinon doit valoir (tend-tbgn)/tintv+1).
+#  nb_fil_string (vide = calcule ; sinon doit valoir (tend-tbgn)/tintv+1),
+#  moy_temps_string (0/1/2, defaut 1) et duree_moy_string (s, defaut 1800).
 #  Les autres options restent codees en dur dans le programme principal.
 #  Les sorties sont ecrites dans OUTDIR (par defaut le repertoire de soumission) ;
 #  NaN/Inf y sont ecrits -999. (nan2m999.sh et TECDAT_M999).
@@ -47,6 +48,11 @@ export tintv_dmpin_string=${tintv_dmpin_string:-300}
 export tbgn_dmpin_string=${tbgn_dmpin_string:-0}
 export tend_dmpin_string=${tend_dmpin_string:-300}
 export nb_fil_string=${nb_fil_string:-}
+# Moyenne temporelle des sorties HETEROGENY (Champs_y, Champs_y_soil, Profil_moy_y) :
+#   0 = pas de moyenne (une zone par fichier), 1 = moyenne sur tous les fichiers,
+#   2 = moyenne par periodes de duree_moy_string secondes (periode incomplete ignoree)
+export moy_temps_string=${moy_temps_string:-1}
+export duree_moy_string=${duree_moy_string:-1800}
 
 OUTDIR="${OUTDIR:-$SUBMIT_DIR}"
 mkdir -p "$OUTDIR" || exit 1

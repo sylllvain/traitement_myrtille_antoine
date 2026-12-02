@@ -11,6 +11,9 @@
 #    tend_dmpin_string  : temps du dernier fichier (s)
 #    nb_fil_string      : nombre de fichiers ; vide = calcule par le programme,
 #                         sinon doit valoir (tend-tbgn)/tintv+1 (arret sinon)
+#    moy_temps_string   : moyenne temporelle des sorties HETEROGENY (0 aucune,
+#                         1 tous les fichiers [defaut], 2 par periodes de duree_moy)
+#    duree_moy_string   : duree des periodes pour moy_temps_string=2 (s, 1800)
 #  Les autres options (spectre/wavelet/...) restent codees en dur dans le
 #  programme principal : les modifier impose de recompiler.
 #
@@ -36,6 +39,11 @@ export tintv_dmpin_string=${tintv_dmpin_string:-300}
 export tbgn_dmpin_string=${tbgn_dmpin_string:-0}
 export tend_dmpin_string=${tend_dmpin_string:-300}
 export nb_fil_string=${nb_fil_string:-}
+# Moyenne temporelle des sorties HETEROGENY (Champs_y, Champs_y_soil, Profil_moy_y) :
+#   0 = pas de moyenne (une zone par fichier), 1 = moyenne sur tous les fichiers,
+#   2 = moyenne par periodes de duree_moy_string secondes (periode incomplete ignoree)
+export moy_temps_string=${moy_temps_string:-1}
+export duree_moy_string=${duree_moy_string:-1800}
 
 OUTDIR="${OUTDIR:-$SCRIPT_DIR}"
 mkdir -p "$OUTDIR" || exit 1

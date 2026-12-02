@@ -406,10 +406,14 @@
       REAL :: theta0my,rho00my,wstarmy,ustarmy,wstarmmy,thetastarmy,qvstarmy,polstarmy,pbldepthmy,wscalmeanmy,uscalmeanmy,vscalmeanmy
       REAL, ALLOCATABLE :: ptmoymy(:),qvmoymy(:)
 
-      INTEGER :: Nttraces, Ncenters
-      INTEGER, allocatable :: tttraces(:)
+      INTEGER :: Ncenters
       INTEGER, allocatable :: centers(:)
-      INTEGER :: Nfichiersmoy !sur combien de fichiers est-ce que la moyenne doit être faite
+      ! Periodes de moyenne temporelle des sorties HETEROGENY (cf. moy_temps)
+      INTEGER :: moy_temps, Nper, iper, lper1, lper2, nfper
+      INTEGER, allocatable :: per_deb(:), per_fin(:)
+      REAL :: duree_moy, fper, rden, fcov(8)
+      REAL, allocatable :: time_per(:), ustar_per(:), wstar_per(:), wstarm_per(:), &
+                           thetastar_per(:), thetavstar_per(:), qvstar_per(:), polstar_per(:)
 
       INTEGER :: fph
 
@@ -513,7 +517,6 @@
 
 
   CHARACTER ficdyn*6
-  INTEGER N30min, N5min
 
 !-----------------------------------------------------------------------
 !
@@ -648,14 +651,26 @@
       ENDIF
       nt = nb_fil
 
+      ! moy_temps_string : moyenne temporelle des sorties HETEROGENY (1)
+      !   0 = pas de moyenne (chaque fichier), 1 = tous les fichiers,
+      !   2 = par periodes de duree_moy secondes
+      moy_temps = 1
+      CALL GET_ENVIRONMENT_VARIABLE('moy_temps_string',env_string,status=env_stat)
+      IF (env_stat == 0 .AND. len_trim(env_string) > 0) THEN
+        read(env_string,*,iostat=env_stat) moy_temps
+        IF (env_stat /= 0) STOP 'moy_temps_string illisible'
+      ENDIF
+      ! duree_moy_string : duree des periodes de moyenne pour moy_temps = 2, s (1800)
+      duree_moy = 1800.
+      CALL GET_ENVIRONMENT_VARIABLE('duree_moy_string',env_string,status=env_stat)
+      IF (env_stat == 0 .AND. len_trim(env_string) > 0) THEN
+        read(env_string,*,iostat=env_stat) duree_moy
+        IF (env_stat /= 0) STOP 'duree_moy_string illisible'
+      ENDIF
+
       print *,'### prefix=',trim(hdmpfheader),'  nb_fil=',nb_fil,'  tbgn_dmpin=',tbgn_dmpin, &
               '  tend_dmpin=',tend_dmpin,'  tintv_dmpin=',tintv_dmpin
-
-       N5min=6
-       !N5min=nb_fil !neutre
-       N30min=nb_fil/N5min
-       
-       print *,'N30min, N5min',N30min,N5min
+      print *,'### moy_temps=',moy_temps,'  duree_moy=',duree_moy
        
 	    dz=14.3!21.4
 	    kcanopee = 12
@@ -723,25 +738,49 @@
       txtraces(2)=108!770!80!770!80!97 !première maille forêt
       txtraces(3)=159!860!89 !milieu bois
         
-      ! Pour fichier de sortie avec les profils moyennés sur y uniquement
-        ! Sortir les profils à tous les x et toutes les hauteurs, pour les t choisis.
-      !Nfichiersmoy=24!pour une demi-heure, en prenant toutes les 5’ de ..H00 à ..H25 inclus
-      !Nttraces=24!3*Nfichiersmoy!8h, à raison de 6 fichiers par heure
-      Nfichiersmoy=nb_fil!pour une demi-heure, en prenant toutes les 5’ de ..H00 à ..H25 inclus
-      Nttraces=nb_fil!3*Nfichiersmoy!8h, à raison de 6 fichiers par heure
-
-     ALLOCATE(tttraces(Nttraces))
-      OPEN(63, FILE='arps.txt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
-      tttraces(1)=1!73!84!13!73!313!86400s, donner le n° fichier J1, 5h UTC (7h LST)
-      !tttraces(2)=372!97!361
-      !tttraces(3)=289!121!421
-      WRITE(63,*)'Initialisation tttraces ok'
-      DO i=1,Nfichiersmoy-1
-        DO j=1,Nttraces/Nfichiersmoy
-          tttraces(j+i*Nttraces/Nfichiersmoy)=tttraces(j)+i
-        ENDDO
+      !-----------------------------------------------------------------
+      ! Periodes de moyenne temporelle des sorties HETEROGENY (Champs_y,
+      ! Champs_y_soil, Profil_moy_y ; coupes_xz et coupes_xy_* : 1er fichier de chaque
+      ! periode). Periode iper = fichiers per_deb(iper)..per_fin(iper).
+      !   moy_temps = 0 : une periode par fichier (pas de moyenne)
+      !   moy_temps = 1 : une seule periode, tous les fichiers
+      !   moy_temps = 2 : periodes de nint(duree_moy/tintv_dmpin) fichiers ;
+      !                   une periode incomplete en fin de serie est ignoree
+      !-----------------------------------------------------------------
+      SELECT CASE (moy_temps)
+      CASE (0)
+        nfper = 1
+      CASE (1)
+        nfper = nb_fil
+      CASE (2)
+        nfper = NINT(duree_moy/tintv_dmpin)
+        IF (nfper < 1) STOP 'duree_moy doit etre >= tintv_dmpin'
+        IF (ABS(nfper*tintv_dmpin - duree_moy) > 0.01*tintv_dmpin) &
+          print *,'ATTENTION : duree_moy n''est pas un multiple de tintv_dmpin : periodes de', &
+                  nfper,' fichiers (',nfper*tintv_dmpin,' s)'
+      CASE DEFAULT
+        STOP 'moy_temps doit valoir 0, 1 ou 2'
+      END SELECT
+      Nper = nb_fil / nfper
+      IF (Nper < 1) THEN
+        print *,'ERREUR : ',nb_fil,' fichier(s), moins qu''une periode de moyenne (',nfper,' fichiers)'
+        IF (HETEROGENY.EQ.1) STOP 'pas assez de fichiers pour moy_temps = 2 : reduire duree_moy'
+      ENDIF
+      IF (MOD(nb_fil,nfper) /= 0) print *,'ATTENTION : ',MOD(nb_fil,nfper), &
+          ' dernier(s) fichier(s) ignore(s) dans les moyennes HETEROGENY (periode incomplete)'
+      ALLOCATE(per_deb(Nper),per_fin(Nper),time_per(Nper))
+      ALLOCATE(ustar_per(Nper),wstar_per(Nper),wstarm_per(Nper),thetastar_per(Nper), &
+               thetavstar_per(Nper),qvstar_per(Nper),polstar_per(Nper))
+      DO iper=1,Nper
+        per_deb(iper) = (iper-1)*nfper + 1
+        per_fin(iper) = iper*nfper
       ENDDO
-      WRITE(63,*)tttraces
+      print *,'### periodes de moyenne : Nper=',Nper,'  fichiers par periode=',nfper
+
+      OPEN(63, FILE='arps.txt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
+      WRITE(63,*)'moy_temps, duree_moy, Nper, fichiers par periode :',moy_temps,duree_moy,Nper,nfper
+      WRITE(63,*)'premier fichier de chaque periode :',per_deb
+      WRITE(63,*)'dernier fichier de chaque periode :',per_fin
       CLOSE(63)
 
 !@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -2628,7 +2667,7 @@ ENDDO
         !vpd = esat * (1-RH/100)
         txkl(i,k,l) = SUM(t_3dmyr(i,2:ny-1,k))
         rhxkl(i,k,l) = SUM(rh_3dmyr(i,2:ny-1,k))
-        vpdxkl(i,k,l) = SUM((610.70 * 10**(7.5 * t_3dmyr(i,j,k) / (237.3 + t_3dmyr(i,j,k))))*(1-rh_3dmyr(i,2:ny-1,k)/100))
+        vpdxkl(i,k,l) = SUM((610.70 * 10**(7.5 * t_3dmyr(i,2:ny-1,k) / (237.3 + t_3dmyr(i,2:ny-1,k))))*(1-rh_3dmyr(i,2:ny-1,k)/100))
         t2xkl(i,k,l) = SUM(t_3dmyr(i,2:ny-1,k)**2)
         rh2xkl(i,k,l) = SUM(rh_3dmyr(i,2:ny-1,k)**2)
         polxkl(i,k,l) = SUM(pol(i,2:ny-1,k))
@@ -2769,7 +2808,7 @@ IF (HETEROGENY.EQ.1) THEN
 
   nxnyinv = 1./ (((nx-2)*(ny-2)))
 
-  IF (ANY(tttraces(1:Nttraces/Nfichiersmoy)==l)) THEN !pour instantanés aux temps principaux de tttraces
+  IF (ANY(per_deb(1:Nper)==l)) THEN !instantanes au premier fichier de chaque periode de moyenne
 !  IF (ANY(tttraces(1:Nttraces)==l)) THEN !pour moyenne temporelle en python par la suite, sur tous les pas de temps de tttraces
 
   WRITE(96,*) 'ZONE T="t=',time_arps(l),'", I=',nx-2,'J=',nz
@@ -3419,252 +3458,7 @@ ENDIF
 	    !wqvmoytp	= wqvmoytp	- wmoytp*qvmoytp
 	    !wpolmoytp	= wpolmoytp	- wmoytp*polmoytp
        
-WRITE(*,*)"Debut des calculs pour moyenne spatio-temporelle"
-    !l=tttraces(Nttraces)  
-    DO i=2,nx-1
-        DO k=1,nz-1
-        DO l=1,N30min
-          !Calcul des moyennes spatio-temporelles, seules les val en l=tttraces(Nttraces)
-          !sont correctes, les autres indices ne servent à rien et il faudrait vraiment que je prenne
-          !le temps de nettoyer le code (Myrtille, sept 2025)
-          uxkl(i,k,l) = SUM(uxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          ucartxkl(i,k,l) = SUM(ucartxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          vcartxkl(i,k,l) = SUM(vcartxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          vxkl(i,k,l) = SUM(vxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          wxkl(i,k,l) = SUM(wxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          pxkl(i,k,l) = SUM(pxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          ptxkl(i,k,l) = SUM(ptxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          qvxkl(i,k,l) = SUM(qvxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          txkl(i,k,l) = SUM(txkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          rhxkl(i,k,l) = SUM(rhxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          vpdxkl(i,k,l) = SUM(vpdxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          polxkl(i,k,l) = SUM(polxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          uwsousxkl(i,k,l) = SUM(uwsousxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          vwsousxkl(i,k,l) = SUM(vwsousxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          wptsousxkl(i,k,l) = SUM(wptsousxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          wqvsousxkl(i,k,l) = SUM(wqvsousxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          wpolsousxkl(i,k,l) = SUM(wpolsousxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          shflxmoyxkl(i,k,l) = SUM(shflxmoyxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          latflxmoyxkl(i,k,l) = SUM(latflxmoyxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          co2flxmoyxkl(i,k,l) = SUM(co2flxmoyxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          rnflxmoyxkl(i,k,l) = SUM(rnflxmoyxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          dragflxmoyxkl(i,k,l) = SUM(dragflxmoyxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          tkemoyxkl(i,k,l) = SUM(tkemoyxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          TsCxkl(i,k,l) = SUM(TsCxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          TsCsunxkl(i,k,l) = SUM(TsCsunxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          TsCshadexkl(i,k,l) = SUM(TsCshadexkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          ustar(l) = SUM(ustar(6*(l-1)+1:6*l)) / N5min
-          wstar(l) = SUM(wstar(6*(l-1)+1:6*l)) / N5min
-          wstarm(l) = SUM(wstarm(6*(l-1)+1:6*l)) / N5min
-          thetavstar(l) = SUM(thetavstar(6*(l-1)+1:6*l)) / N5min
-          qvstar(l) = SUM(qvstar(6*(l-1)+1:6*l)) / N5min
-          polstar(l) = SUM(polstar(6*(l-1)+1:6*l)) / N5min
-
-
-          !c'est pas encore les variances/flux mais j'ai besoin de ca pour le calcul des skewness
-          u2xkl(i,k,l) = SUM(u2xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          v2xkl(i,k,l) = SUM(v2xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          w2xkl(i,k,l) = SUM(w2xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          pt2xkl(i,k,l) = SUM(pt2xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          qv2xkl(i,k,l) = SUM(qv2xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          pol2xkl(i,k,l) = SUM(pol2xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          t2xkl(i,k,l) = SUM(t2xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          rh2xkl(i,k,l) = SUM(rh2xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          uwxkl(i,k,l) = SUM(uwxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          vwxkl(i,k,l) = SUM(vwxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          wptxkl(i,k,l) = SUM(wptxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          wqvxkl(i,k,l) = SUM(wqvxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          wpolxkl(i,k,l) = SUM(wpolxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-
-          !Les skewness sont bonnes apres etre passees par la
-          u3xkl(i,k,l) = SUM(u3xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min + 2 * uxkl(i,k,l)**3 - 3 * uxkl(i,k,l) * u2xkl(i,k,l)
-          v3xkl(i,k,l) = SUM(v3xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min + 2 * vxkl(i,k,l)**3 - 3 * vxkl(i,k,l) * v2xkl(i,k,l)
-          w3xkl(i,k,l) = SUM(w3xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min + 2 * wxkl(i,k,l)**3 - 3 * wxkl(i,k,l) * w2xkl(i,k,l)
-          pt3xkl(i,k,l) = SUM(pt3xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min + 2 * ptxkl(i,k,l)**3 - 3 * ptxkl(i,k,l) * pt2xkl(i,k,l)
-          qv3xkl(i,k,l) = SUM(qv3xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min + 2 * qvxkl(i,k,l)**3 - 3 * qvxkl(i,k,l) * qv2xkl(i,k,l)
-          pol3xkl(i,k,l) = SUM(pol3xkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min + 2 * polxkl(i,k,l)**3 - 3 * polxkl(i,k,l) * pol2xkl(i,k,l)
-
-          !avec cette facon de calculer et ce choix d'indices, seules les variances en l=Nttraces sont correctes, les autres indices
-          !temporels correspondent seulement a la somme des carres.
-          u2xkl(i,k,l) = u2xkl(i,k,l) - uxkl(i,k,l)**2
-          v2xkl(i,k,l) = v2xkl(i,k,l) - vxkl(i,k,l)**2
-          w2xkl(i,k,l) = w2xkl(i,k,l) - wxkl(i,k,l)**2
-          pt2xkl(i,k,l) = pt2xkl(i,k,l) - ptxkl(i,k,l)**2
-          qv2xkl(i,k,l) = qv2xkl(i,k,l) - qvxkl(i,k,l)**2
-          pol2xkl(i,k,l) = pol2xkl(i,k,l) - polxkl(i,k,l)**2
-          t2xkl(i,k,l) = t2xkl(i,k,l) - txkl(i,k,l)**2
-          rh2xkl(i,k,l) = rh2xkl(i,k,l) - rhxkl(i,k,l)**2
-          !idem pour les flux evidemment
-          uwxkl(i,k,l) = uwxkl(i,k,l) - uxkl(i,k,l)*wxkl(i,k,l)
-          vwxkl(i,k,l) = vwxkl(i,k,l) - vxkl(i,k,l)*wxkl(i,k,l)
-          wptxkl(i,k,l) = wptxkl(i,k,l) - ptxkl(i,k,l)*wxkl(i,k,l)
-          wqvxkl(i,k,l) = wqvxkl(i,k,l) - qvxkl(i,k,l)*wxkl(i,k,l)
-          wpolxkl(i,k,l) = wpolxkl(i,k,l) - polxkl(i,k,l)*wxkl(i,k,l)
-
-        ENDDO
-        ENDDO
-      ENDDO
-      
-        where (u2xkl.ne.0.) 
-            u3xkl=u3xkl/(ABS(u2xkl)**(3/2.))
-     		!u4xkl=u4xkl/(ABS(u2xkl)**(4/2.))
-        elsewhere
-            u3xkl=-999.
-            !u4xkl=-999.
-        end where
-     	where (v2xkl.ne.0.) 
-			v3xkl=v3xkl/(ABS(v2xkl)**(3/2.))
-			!v4xkl=v4xkl/(ABS(v2xkl)**(4/2.))
-        elsewhere
-            v3xkl=-999.
-            !v4xkl=-999.
-        end where
-
-     	where (w2xkl.ne.0.) 
-			w3xkl=w3xkl/(ABS(w2xkl)**(3/2.))
-			!w4xkl=w4xkl/(ABS(w2xkl)**(4/2.))
-        elsewhere
-            w3xkl=-999.
-            !w4xkl=-999.
-        end where
-
-        !print *,'pt3,pt2,skt=',pt3xkl(1:7,1),pt2xkl(1:7,1),pt3xkl(1:7,1)/(ABS(pt2xkl(1:7,1))**(3/2.))
-
-     	where (pt2xkl.ne.0.) 
-			pt3xkl=pt3xkl/(ABS(pt2xkl)**(3/2.))
-			!pt4xkl=pt4xkl/(ABS(pt2xkl)**(4/2.))
-        elsewhere
-            pt3xkl=-999.
-            !pt4xkl=-999.
-        end where
-        
-     	where (qv2xkl.ne.0.) 
-			qv3xkl=qv3xkl/(ABS(qv2xkl)**(3/2.))
-			!qv4xkl=qv4xkl/(ABS(qv2xkl)**(4/2.))
-        elsewhere
-            qv3xkl=-999.
-            !qv4xkl=-999.
-        end where
-
-     	where (pol2xkl.ne.0.) 
-			pol3xkl=pol3xkl/(ABS(pol2xkl)**(3/2.))
-			!pol4xkl=pol4xkl/(ABS(pol2xkl)**(4/2.))
-        elsewhere
-            pol3xkl=-999.
-            !pol4xkl=-999.
-        end where
-        
-        ! Replace Infinity values
-        where (abs(u3xkl)>HUGE(abs(u3xkl))) u3xkl=-999.
-        where (abs(v3xkl)>HUGE(abs(v3xkl))) v3xkl=-999.
-        where (abs(w3xkl)>HUGE(abs(w3xkl))) w3xkl=-999.
-        where (abs(pt3xkl)>HUGE(abs(pt3xkl))) pt3xkl=-999.
-        where (abs(qv3xkl)>HUGE(abs(qv3xkl))) qv3xkl=-999.
-        where (abs(pol3xkl)>HUGE(abs(pol3xkl))) pol3xkl=-999.
-
-        !where (abs(u4xkl)>HUGE(abs(u4xkl))) u4xkl=-999.
-        !where (abs(v4xkl)>HUGE(abs(v4xkl))) v4xkl=-999.
-        !where (abs(w4xkl)>HUGE(abs(w4xkl))) w4xkl=-999.
-        !where (abs(pt4xkl)>HUGE(abs(pt4xkl))) pt4xkl=-999.
-        !where (abs(qv4xkl)>HUGE(abs(qv4xkl))) qv4xkl=-999.
-        !where (abs(pol4xkl)>HUGE(abs(pol4xkl))) pol4xkl=-999.
-
-        ! Replace nan values
-        where (ieee_is_nan(u3xkl)) u3xkl=-999.
-        where (ieee_is_nan(v3xkl)) v3xkl=-999.
-        where (ieee_is_nan(w3xkl)) w3xkl=-999.
-        where (ieee_is_nan(pt3xkl)) pt3xkl=-999.
-        where (ieee_is_nan(qv3xkl)) qv3xkl=-999.
-        where (ieee_is_nan(pol3xkl)) pol3xkl=-999.
-
-        !where (ieee_is_nan(u4xkl)) u4xkl=-999.
-        !where (ieee_is_nan(v4xkl)) v4xkl=-999.
-        !where (ieee_is_nan(w4xkl)) w4xkl=-999.
-        !where (ieee_is_nan(pt4xkl)) pt4xkl=-999.
-        !where (ieee_is_nan(qv4xkl)) qv4xkl=-999.
-        !where (ieee_is_nan(pol4xkl)) pol4xkl=-999.
-        
-          WRITE(*,*)"Last step variances and fluxes ok"
-
-DO i=2,nx-1
-DO k=1,nzsoil-1
-DO l=1,N30min
-          tsoilxkl(i,k,l) = SUM(tsoilxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-          qsoilxkl(i,k,l) = SUM(qsoilxkl(i,k,6*(l-1)+1:6*l)) / (ny-2) / N5min
-ENDDO
-ENDDO
-ENDDO
-
-    l=tttraces(Nttraces)  
-    DO i=2,nx-1
-        DO k=1,nz-1
-          uxkl(i,k,l) = SUM(uxkl(i,k,1:N30min)) / N30min
-          ucartxkl(i,k,l) = SUM(ucartxkl(i,k,1:N30min)) / N30min
-          vcartxkl(i,k,l) = SUM(vcartxkl(i,k,1:N30min)) / N30min
-          vxkl(i,k,l) = SUM(vxkl(i,k,1:N30min)) / N30min
-          wxkl(i,k,l) = SUM(wxkl(i,k,1:N30min)) / N30min
-          pxkl(i,k,l) = SUM(pxkl(i,k,1:N30min)) / N30min
-          ptxkl(i,k,l) = SUM(ptxkl(i,k,1:N30min)) / N30min
-          qvxkl(i,k,l) = SUM(qvxkl(i,k,1:N30min)) / N30min
-          txkl(i,k,l) = SUM(txkl(i,k,1:N30min)) / N30min
-          rhxkl(i,k,l) = SUM(rhxkl(i,k,1:N30min)) / N30min
-          vpdxkl(i,k,l) = SUM(vpdxkl(i,k,1:N30min)) / N30min
-          polxkl(i,k,l) = SUM(polxkl(i,k,1:N30min)) / N30min
-          uwsousxkl(i,k,l) = SUM(uwsousxkl(i,k,1:N30min)) / N30min
-          vwsousxkl(i,k,l) = SUM(vwsousxkl(i,k,1:N30min)) / N30min
-          wptsousxkl(i,k,l) = SUM(wptsousxkl(i,k,1:N30min)) / N30min
-          wqvsousxkl(i,k,l) = SUM(wqvsousxkl(i,k,1:N30min)) / N30min
-          wpolsousxkl(i,k,l) = SUM(wpolsousxkl(i,k,1:N30min)) / N30min
-          shflxmoyxkl(i,k,l) = SUM(shflxmoyxkl(i,k,1:N30min)) / N30min
-          latflxmoyxkl(i,k,l) = SUM(latflxmoyxkl(i,k,1:N30min)) / N30min
-          co2flxmoyxkl(i,k,l) = SUM(co2flxmoyxkl(i,k,1:N30min)) / N30min
-          rnflxmoyxkl(i,k,l) = SUM(rnflxmoyxkl(i,k,1:N30min)) / N30min
-          dragflxmoyxkl(i,k,l) = SUM(dragflxmoyxkl(i,k,1:N30min)) / N30min
-          tkemoyxkl(i,k,l) = SUM(tkemoyxkl(i,k,1:N30min)) / N30min
-          TsCxkl(i,k,l) = SUM(TsCxkl(i,k,1:N30min)) / N30min
-          TsCsunxkl(i,k,l) = SUM(TsCsunxkl(i,k,1:N30min)) / N30min
-          TsCshadexkl(i,k,l) = SUM(TsCshadexkl(i,k,1:N30min)) / N30min
-          ustar(l) = SUM(ustar(1:N30min)) / N30min
-          wstar(l) = SUM(wstar(1:N30min)) / N30min
-          wstarm(l) = SUM(wstarm(1:N30min)) / N30min
-          thetavstar(l) = SUM(thetavstar(1:N30min)) / N30min
-          qvstar(l) = SUM(qvstar(1:N30min)) / N30min
-          polstar(l) = SUM(polstar(1:N30min)) / N30min
-
-
-          u2xkl(i,k,l) = SUM(u2xkl(i,k,1:N30min)) / N30min
-          v2xkl(i,k,l) = SUM(v2xkl(i,k,1:N30min)) / N30min
-          w2xkl(i,k,l) = SUM(w2xkl(i,k,1:N30min)) / N30min
-          pt2xkl(i,k,l) = SUM(pt2xkl(i,k,1:N30min)) / N30min
-          qv2xkl(i,k,l) = SUM(qv2xkl(i,k,1:N30min)) / N30min
-          pol2xkl(i,k,l) = SUM(pol2xkl(i,k,1:N30min)) / N30min
-          t2xkl(i,k,l) = SUM(t2xkl(i,k,1:N30min)) / N30min
-          rh2xkl(i,k,l) = SUM(rh2xkl(i,k,1:N30min)) / N30min
-          uwxkl(i,k,l) = SUM(uwxkl(i,k,1:N30min)) / N30min
-          vwxkl(i,k,l) = SUM(vwxkl(i,k,1:N30min)) / N30min
-          wptxkl(i,k,l) = SUM(wptxkl(i,k,1:N30min)) / N30min
-          wqvxkl(i,k,l) = SUM(wqvxkl(i,k,1:N30min)) / N30min
-          wpolxkl(i,k,l) = SUM(wpolxkl(i,k,1:N30min)) / N30min
-
-          u3xkl(i,k,l) = SUM(u3xkl(i,k,1:N30min)) / N30min
-          v3xkl(i,k,l) = SUM(v3xkl(i,k,1:N30min)) / N30min
-          w3xkl(i,k,l) = SUM(w3xkl(i,k,1:N30min)) / N30min
-          pt3xkl(i,k,l) = SUM(pt3xkl(i,k,1:N30min)) / N30min
-          qv3xkl(i,k,l) = SUM(qv3xkl(i,k,1:N30min)) / N30min
-          pol3xkl(i,k,l) = SUM(pol3xkl(i,k,1:N30min)) / N30min
-
-        ENDDO
-      ENDDO
-      
-          WRITE(*,*)"Last step variances and fluxes ok"
-
-DO i=2,nx-1
-DO k=1,nzsoil-1
-          tsoilxkl(i,k,l) = SUM(tsoilxkl(i,k,1:N30min)) / N30min
-          qsoilxkl(i,k,l) = SUM(qsoilxkl(i,k,1:N30min)) / N30min
-ENDDO
-ENDDO
-          WRITE(*,*)"Soil variables ok"
+! Moyennes temporelles des champs moyennes en y : voir MOYENNES PAR PERIODE (avant Champs_y)
 
      	where (u2moytp.ne.0.) 
             u3moytp=u3moytp/(ABS(u2moytp)**(3/2.))
@@ -4008,7 +3802,20 @@ IF (HETEROGENY.EQ.1) THEN
    
     WRITE(95,*) 'ZONE T="CHATS_ARPS", I=',nb_fil
    
+    rden = 1./(ny-2)
     DO l=1,nb_fil
+     ! Covariances (resolu + sous-maille) moyennees en y pour le fichier l :
+     ! les *xkl contiennent ici les sommes sur y (moyennes par periode calculees plus loin)
+     i = txtraces(Nxtraces) ; k = 12
+     fcov(1) = (uwxkl(i,k,l)  - uxkl(i,k,l)*wxkl(i,k,l)*rden  + uwsousxkl(i,k,l))*rden
+     fcov(2) = (wptxkl(i,k,l) - ptxkl(i,k,l)*wxkl(i,k,l)*rden + wptsousxkl(i,k,l))*rden
+     fcov(3) = (wqvxkl(i,k,l) - qvxkl(i,k,l)*wxkl(i,k,l)*rden + wqvsousxkl(i,k,l))*rden
+     fcov(4) = (wpolxkl(i,k,l)- polxkl(i,k,l)*wxkl(i,k,l)*rden+ wpolsousxkl(i,k,l))*rden
+     i = txtraces(1) ; k = 3
+     fcov(5) = (uwxkl(i,k,l)  - uxkl(i,k,l)*wxkl(i,k,l)*rden  + uwsousxkl(i,k,l))*rden
+     fcov(6) = (wptxkl(i,k,l) - ptxkl(i,k,l)*wxkl(i,k,l)*rden + wptsousxkl(i,k,l))*rden
+     fcov(7) = (wqvxkl(i,k,l) - qvxkl(i,k,l)*wxkl(i,k,l)*rden + wqvsousxkl(i,k,l))*rden
+     fcov(8) = (wpolxkl(i,k,l)- polxkl(i,k,l)*wxkl(i,k,l)*rden+ wpolsousxkl(i,k,l))*rden
      WRITE(95,*)time_arps(l),&
               rnflxmoytp(1,l,2),shflxmoytp(1,l,2),latflxmoytp(1,l,2),co2flxmoytp(1,l,2),&
               rnflxmoytp(1,l,3),shflxmoytp(1,l,3),latflxmoytp(1,l,3),co2flxmoytp(1,l,3),&
@@ -4019,14 +3826,8 @@ IF (HETEROGENY.EQ.1) THEN
               latflxmoytp_can(l,2)+latflxmoytp(1,l,2),co2flxmoytp_can(l,2)+co2flxmoytp(1,l,2),&
               rnflxmoytp_can(l,3)+rnflxmoytp(1,l,3),shflxmoytp_can(l,3)+shflxmoytp(1,l,3),&
               latflxmoytp_can(l,3)+latflxmoytp(1,l,3),co2flxmoytp_can(l,3)+co2flxmoytp(1,l,3),&
-              uwxkl(txtraces(Nxtraces),12,l)+uwsousxkl(txtraces(Nxtraces),12,l),&
-              rhobar(5,5,12)*cpair*(wptxkl(txtraces(Nxtraces),12,l)+wptsousxkl(txtraces(Nxtraces),12,l)),&
-              rhobar(5,5,12)*Lvapr*(wqvxkl(txtraces(Nxtraces),12,l)+wqvsousxkl(txtraces(Nxtraces),12,l)),&
-              wpolxkl(txtraces(Nxtraces),12,l)+wpolsousxkl(txtraces(Nxtraces),12,l),&
-              uwxkl(txtraces(1),3,l)+uwsousxkl(txtraces(1),3,l),&
-              rhobar(5,5,3)*cpair*(wptxkl(txtraces(1),3,l)+wptsousxkl(txtraces(1),3,l)),&
-              rhobar(5,5,3)*Lvapr*(wqvxkl(txtraces(1),3,l)+wqvsousxkl(txtraces(1),3,l)),&
-              wpolxkl(txtraces(1),3,l)+wpolsousxkl(txtraces(1),3,l),&
+              fcov(1),rhobar(5,5,12)*cpair*fcov(2),rhobar(5,5,12)*Lvapr*fcov(3),fcov(4),&
+              fcov(5),rhobar(5,5,3)*cpair*fcov(6),rhobar(5,5,3)*Lvapr*fcov(7),fcov(8),&
               radsw_musica(l),radlwin_musica(l),&
               tsoil_musica(3,l),qsoil_musica(3,l),&
               TsCmoytp(2,l,2), TsCmoytp(2,l,3), TsCmoytp(6,l,4), TsCmoytp(11,l,4), TsCmoytp(2,l,5),&
@@ -4171,6 +3972,161 @@ IF (HETEROGENY.EQ.1) THEN
 
         
         
+    !=================================================================
+    ! MOYENNES PAR PERIODE des champs moyennes en y (cf. moy_temps)
+    ! Avant : *xkl(i,k,l) = sommes sur y (2:ny-1) pour le fichier l
+    ! (moments bruts). Apres : *xkl(i,k,iper) = moyennes sur y et sur les
+    ! fichiers per_deb(iper)..per_fin(iper) ; variances et covariances
+    ! centrees sur la moyenne de la periode, skewness normalisees.
+    ! Calcul en place : iper <= per_deb(iper), les periodes suivantes ne
+    ! sont pas encore lues quand on ecrit l'indice iper.
+    !=================================================================
+    WRITE(*,*)"Moyennes temporelles par periode : Nper =",Nper
+    DO iper=1,Nper
+      lper1 = per_deb(iper)
+      lper2 = per_fin(iper)
+      fper  = 1./REAL((ny-2)*(lper2-lper1+1))
+      DO i=2,nx-1
+        DO k=1,nz-1
+          ! moyennes et moments bruts d'ordre 2
+          uxkl(i,k,iper) = SUM(uxkl(i,k,lper1:lper2))*fper
+          ucartxkl(i,k,iper) = SUM(ucartxkl(i,k,lper1:lper2))*fper
+          vcartxkl(i,k,iper) = SUM(vcartxkl(i,k,lper1:lper2))*fper
+          vxkl(i,k,iper) = SUM(vxkl(i,k,lper1:lper2))*fper
+          wxkl(i,k,iper) = SUM(wxkl(i,k,lper1:lper2))*fper
+          pxkl(i,k,iper) = SUM(pxkl(i,k,lper1:lper2))*fper
+          ptxkl(i,k,iper) = SUM(ptxkl(i,k,lper1:lper2))*fper
+          qvxkl(i,k,iper) = SUM(qvxkl(i,k,lper1:lper2))*fper
+          txkl(i,k,iper) = SUM(txkl(i,k,lper1:lper2))*fper
+          rhxkl(i,k,iper) = SUM(rhxkl(i,k,lper1:lper2))*fper
+          vpdxkl(i,k,iper) = SUM(vpdxkl(i,k,lper1:lper2))*fper
+          polxkl(i,k,iper) = SUM(polxkl(i,k,lper1:lper2))*fper
+          uwsousxkl(i,k,iper) = SUM(uwsousxkl(i,k,lper1:lper2))*fper
+          vwsousxkl(i,k,iper) = SUM(vwsousxkl(i,k,lper1:lper2))*fper
+          wptsousxkl(i,k,iper) = SUM(wptsousxkl(i,k,lper1:lper2))*fper
+          wqvsousxkl(i,k,iper) = SUM(wqvsousxkl(i,k,lper1:lper2))*fper
+          wpolsousxkl(i,k,iper) = SUM(wpolsousxkl(i,k,lper1:lper2))*fper
+          shflxmoyxkl(i,k,iper) = SUM(shflxmoyxkl(i,k,lper1:lper2))*fper
+          latflxmoyxkl(i,k,iper) = SUM(latflxmoyxkl(i,k,lper1:lper2))*fper
+          co2flxmoyxkl(i,k,iper) = SUM(co2flxmoyxkl(i,k,lper1:lper2))*fper
+          rnflxmoyxkl(i,k,iper) = SUM(rnflxmoyxkl(i,k,lper1:lper2))*fper
+          dragflxmoyxkl(i,k,iper) = SUM(dragflxmoyxkl(i,k,lper1:lper2))*fper
+          tkemoyxkl(i,k,iper) = SUM(tkemoyxkl(i,k,lper1:lper2))*fper
+          TsCxkl(i,k,iper) = SUM(TsCxkl(i,k,lper1:lper2))*fper
+          TsCsunxkl(i,k,iper) = SUM(TsCsunxkl(i,k,lper1:lper2))*fper
+          TsCshadexkl(i,k,iper) = SUM(TsCshadexkl(i,k,lper1:lper2))*fper
+          u2xkl(i,k,iper) = SUM(u2xkl(i,k,lper1:lper2))*fper
+          v2xkl(i,k,iper) = SUM(v2xkl(i,k,lper1:lper2))*fper
+          w2xkl(i,k,iper) = SUM(w2xkl(i,k,lper1:lper2))*fper
+          pt2xkl(i,k,iper) = SUM(pt2xkl(i,k,lper1:lper2))*fper
+          qv2xkl(i,k,iper) = SUM(qv2xkl(i,k,lper1:lper2))*fper
+          pol2xkl(i,k,iper) = SUM(pol2xkl(i,k,lper1:lper2))*fper
+          t2xkl(i,k,iper) = SUM(t2xkl(i,k,lper1:lper2))*fper
+          rh2xkl(i,k,iper) = SUM(rh2xkl(i,k,lper1:lper2))*fper
+          uwxkl(i,k,iper) = SUM(uwxkl(i,k,lper1:lper2))*fper
+          vwxkl(i,k,iper) = SUM(vwxkl(i,k,lper1:lper2))*fper
+          wptxkl(i,k,iper) = SUM(wptxkl(i,k,lper1:lper2))*fper
+          wqvxkl(i,k,iper) = SUM(wqvxkl(i,k,lper1:lper2))*fper
+          wpolxkl(i,k,iper) = SUM(wpolxkl(i,k,lper1:lper2))*fper
+          ! moments d'ordre 3 centres : <x'^3> = <x^3> - 3 xm <x^2> + 2 xm^3
+          u3xkl(i,k,iper) = SUM(u3xkl(i,k,lper1:lper2))*fper + 2*uxkl(i,k,iper)**3 - 3*uxkl(i,k,iper)*u2xkl(i,k,iper)
+          v3xkl(i,k,iper) = SUM(v3xkl(i,k,lper1:lper2))*fper + 2*vxkl(i,k,iper)**3 - 3*vxkl(i,k,iper)*v2xkl(i,k,iper)
+          w3xkl(i,k,iper) = SUM(w3xkl(i,k,lper1:lper2))*fper + 2*wxkl(i,k,iper)**3 - 3*wxkl(i,k,iper)*w2xkl(i,k,iper)
+          pt3xkl(i,k,iper) = SUM(pt3xkl(i,k,lper1:lper2))*fper + 2*ptxkl(i,k,iper)**3 - 3*ptxkl(i,k,iper)*pt2xkl(i,k,iper)
+          qv3xkl(i,k,iper) = SUM(qv3xkl(i,k,lper1:lper2))*fper + 2*qvxkl(i,k,iper)**3 - 3*qvxkl(i,k,iper)*qv2xkl(i,k,iper)
+          pol3xkl(i,k,iper) = SUM(pol3xkl(i,k,lper1:lper2))*fper + 2*polxkl(i,k,iper)**3 - 3*polxkl(i,k,iper)*pol2xkl(i,k,iper)
+          ! variances et covariances centrees
+          u2xkl(i,k,iper) = u2xkl(i,k,iper) - uxkl(i,k,iper)**2
+          v2xkl(i,k,iper) = v2xkl(i,k,iper) - vxkl(i,k,iper)**2
+          w2xkl(i,k,iper) = w2xkl(i,k,iper) - wxkl(i,k,iper)**2
+          pt2xkl(i,k,iper) = pt2xkl(i,k,iper) - ptxkl(i,k,iper)**2
+          qv2xkl(i,k,iper) = qv2xkl(i,k,iper) - qvxkl(i,k,iper)**2
+          pol2xkl(i,k,iper) = pol2xkl(i,k,iper) - polxkl(i,k,iper)**2
+          t2xkl(i,k,iper) = t2xkl(i,k,iper) - txkl(i,k,iper)**2
+          rh2xkl(i,k,iper) = rh2xkl(i,k,iper) - rhxkl(i,k,iper)**2
+          uwxkl(i,k,iper) = uwxkl(i,k,iper) - uxkl(i,k,iper)*wxkl(i,k,iper)
+          vwxkl(i,k,iper) = vwxkl(i,k,iper) - vxkl(i,k,iper)*wxkl(i,k,iper)
+          wptxkl(i,k,iper) = wptxkl(i,k,iper) - ptxkl(i,k,iper)*wxkl(i,k,iper)
+          wqvxkl(i,k,iper) = wqvxkl(i,k,iper) - qvxkl(i,k,iper)*wxkl(i,k,iper)
+          wpolxkl(i,k,iper) = wpolxkl(i,k,iper) - polxkl(i,k,iper)*wxkl(i,k,iper)
+          ! skewness
+          IF (u2xkl(i,k,iper) /= 0.) THEN
+            u3xkl(i,k,iper) = u3xkl(i,k,iper)/ABS(u2xkl(i,k,iper))**1.5
+          ELSE
+            u3xkl(i,k,iper) = -999.
+          ENDIF
+          IF (v2xkl(i,k,iper) /= 0.) THEN
+            v3xkl(i,k,iper) = v3xkl(i,k,iper)/ABS(v2xkl(i,k,iper))**1.5
+          ELSE
+            v3xkl(i,k,iper) = -999.
+          ENDIF
+          IF (w2xkl(i,k,iper) /= 0.) THEN
+            w3xkl(i,k,iper) = w3xkl(i,k,iper)/ABS(w2xkl(i,k,iper))**1.5
+          ELSE
+            w3xkl(i,k,iper) = -999.
+          ENDIF
+          IF (pt2xkl(i,k,iper) /= 0.) THEN
+            pt3xkl(i,k,iper) = pt3xkl(i,k,iper)/ABS(pt2xkl(i,k,iper))**1.5
+          ELSE
+            pt3xkl(i,k,iper) = -999.
+          ENDIF
+          IF (qv2xkl(i,k,iper) /= 0.) THEN
+            qv3xkl(i,k,iper) = qv3xkl(i,k,iper)/ABS(qv2xkl(i,k,iper))**1.5
+          ELSE
+            qv3xkl(i,k,iper) = -999.
+          ENDIF
+          IF (pol2xkl(i,k,iper) /= 0.) THEN
+            pol3xkl(i,k,iper) = pol3xkl(i,k,iper)/ABS(pol2xkl(i,k,iper))**1.5
+          ELSE
+            pol3xkl(i,k,iper) = -999.
+          ENDIF
+          ! coefficients de correlation
+          rden = SQRT(ABS(u2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
+          IF (rden > 0.) THEN
+            ruwxkl(i,k,iper) = (uwxkl(i,k,iper)+uwsousxkl(i,k,iper))/rden
+          ELSE
+            ruwxkl(i,k,iper) = -999.
+          ENDIF
+          rden = SQRT(ABS(pt2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
+          IF (rden > 0.) THEN
+            rwptxkl(i,k,iper) = (wptxkl(i,k,iper)+wptsousxkl(i,k,iper))/rden
+          ELSE
+            rwptxkl(i,k,iper) = -999.
+          ENDIF
+          rden = SQRT(ABS(qv2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
+          IF (rden > 0.) THEN
+            rwqvxkl(i,k,iper) = (wqvxkl(i,k,iper)+wqvsousxkl(i,k,iper))/rden
+          ELSE
+            rwqvxkl(i,k,iper) = -999.
+          ENDIF
+          rden = SQRT(ABS(pol2xkl(i,k,iper)))*SQRT(ABS(w2xkl(i,k,iper)))
+          IF (rden > 0.) THEN
+            rwpolxkl(i,k,iper) = (wpolxkl(i,k,iper)+wpolsousxkl(i,k,iper))/rden
+          ELSE
+            rwpolxkl(i,k,iper) = -999.
+          ENDIF
+          ! z/L
+          zsurlxkl(i,k,iper) = (zpscal(1,1,k)-0.7*Hcanopee)/(-SQRT(SQRT((uwxkl(i,k,iper)+uwsousxkl(i,k,iper))**2+(vwxkl(i,k,iper)+vwsousxkl(i,k,iper))**2))**3*(ptbar(1,1,k)+ptxkl(i,k,iper))*(1+0.608*qvxkl(i,k,iper))/(0.40*9.81*(wptxkl(i,k,iper)+wptsousxkl(i,k,iper)+0.608*wqvxkl(i,k,iper)+0.608*wqvsousxkl(i,k,iper))))
+          ! direction du vent : moyenne des angles de chaque fichier
+          thetaxkl(i,k,iper) = ATAN(SUM(SIN(thetaxkl(i,k,lper1:lper2)))/SUM(COS(thetaxkl(i,k,lper1:lper2))))
+        ENDDO
+        DO k=1,nzsoil
+          tsoilxkl(i,k,iper) = SUM(tsoilxkl(i,k,lper1:lper2))*fper
+          qsoilxkl(i,k,iper) = SUM(qsoilxkl(i,k,lper1:lper2))*fper
+        ENDDO
+      ENDDO
+      ! echelles : moyennes sur les fichiers de la periode
+      rden = 1./REAL(lper2-lper1+1)
+      time_per(iper)       = SUM(time_arps(lper1:lper2))*rden
+      ustar_per(iper)      = SUM(ustar(lper1:lper2))*rden
+      wstar_per(iper)      = SUM(wstar(lper1:lper2))*rden
+      wstarm_per(iper)     = SUM(wstarm(lper1:lper2))*rden
+      thetastar_per(iper)  = SUM(thetastar(lper1:lper2))*rden
+      thetavstar_per(iper) = SUM(thetavstar(lper1:lper2))*rden
+      qvstar_per(iper)     = SUM(qvstar(lper1:lper2))*rden
+      polstar_per(iper)    = SUM(polstar(lper1:lper2))*rden
+    ENDDO
+
     WRITE(*,*)"Beginning of writing Champs"
 
     OPEN(95, FILE='Champs_y.plt', FORM='formatted', STATUS='unknown', IOSTAT=istat)
@@ -4201,8 +4157,11 @@ IF (HETEROGENY.EQ.1) THEN
     !DO l=fph+1, nb_fil, fph !on fait la moyenne toutes les heures des fichiers de sortie qui composent l’heure
     !DO l = 1, Nttraces !Parcourir tous les t d’intérêt
         !WRITE(95,*) 'ZONE T="temps=',time_arps(tttraces(l)),'", I=',nx-2,'J=',nz-1
-        WRITE(95,*) 'ZONE T="temps=',0,'", I=',nx-3,'J=',nz-2
-        l=tttraces(Nttraces)
+    DO iper=1,Nper !une zone par periode de moyenne
+        l = iper !indice des tableaux moyennes par periode
+        lper1 = per_deb(iper)
+        lper2 = per_fin(iper)
+        WRITE(95,*) 'ZONE T="temps=',time_per(iper),'", I=',nx-3,'J=',nz-2
         DO k=2, nz-1
           DO i=2, nx-2
           
@@ -4217,18 +4176,18 @@ IF (HETEROGENY.EQ.1) THEN
             WRITE(95,*)0.5*(x(i)+x(i+1)),0.5*(zpscal(i,1,k)+zpscal(i+1,1,k)),&
             
             uxkl(i,k,l),vxkl(i,k,l),wxkl(i,k,l),&
-            uxkl(i,k,l)/wstarm(l),vxkl(i,k,l)/wstarm(l),(wxkl(i,k,l)+wbar(1,1,k))/wstarm(l),&
-            (pxkl(i,k,l)+pbar(1,1,k)-pbar(1,1,kref)-SUM(pmoytp(kref,tttraces(:)))/Nttraces),&            
-            (ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,tttraces(:)))/Nttraces)/thetastar(l),&
-            (qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,tttraces(:)))/Nttraces)/qvstar(l),&
-            (polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,tttraces(:)))/Nttraces)/polstar(l),&
+            uxkl(i,k,l)/wstarm_per(l),vxkl(i,k,l)/wstarm_per(l),(wxkl(i,k,l)+wbar(1,1,k))/wstarm_per(l),&
+            (pxkl(i,k,l)+pbar(1,1,k)-pbar(1,1,kref)-SUM(pmoytp(kref,lper1:lper2))/nfper),&            
+            (ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper)/thetastar_per(l),&
+            (qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper)/qvstar_per(l),&
+            (polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper)/polstar_per(l),&
             
             ucartxkl(i,k,l),vcartxkl(i,k,l),&
-            SUM(zLobuk(k,tttraces(:)))/Nttraces,SUM(pbldpth_moytp(tttraces(:)))/Nttraces,SUM(zpscal(1,1,k)/pbldpth_moytp(tttraces(:)))/Nttraces,&
+            SUM(zLobuk(k,lper1:lper2))/nfper,SUM(pbldpth_moytp(lper1:lper2))/nfper,SUM(zpscal(1,1,k)/pbldpth_moytp(lper1:lper2))/nfper,&
 
-            ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,tttraces(:)))/Nttraces,&
-            qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,tttraces(:)))/Nttraces,&
-            polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,tttraces(:)))/Nttraces,&
+            ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper,&
+            qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper,&
+            polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper,&
             
             pxkl(i,k,l)+pbar(1,1,k),&
             ptxkl(i,k,l)+ptbar(1,1,k),&
@@ -4237,18 +4196,18 @@ IF (HETEROGENY.EQ.1) THEN
             
             txkl(i,k,l),rhxkl(i,k,l),vpdxkl(i,k,l),&
             t2xkl(i,k,l),rh2xkl(i,k,l),&
-            ubar(1,1,k)/wstarm(l),wbar(1,1,k)/wstarm(l),pbar(1,1,k),ptbar(1,1,k)/thetastar(l),qvbar(1,1,k)/qvstar(l),polbar(1,1,k)/polstar(l),&
+            ubar(1,1,k)/wstarm_per(l),wbar(1,1,k)/wstarm_per(l),pbar(1,1,k),ptbar(1,1,k)/thetastar_per(l),qvbar(1,1,k)/qvstar_per(l),polbar(1,1,k)/polstar_per(l),&
             
-            (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l))/wstarm(l)**2,&
+            (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l))/wstarm_per(l)**2,&
             (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l)),&
-            thetaxkl(i,k,l),ustar(l),wstar(l),wstarm(l),&
-            thetavstar(l),qvstar(l),polstar(l),&
-            SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm(l),&
-            SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm(l),&
-            SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm(l),&
-            SQRT(pt2xkl(i,k,l))/thetastar(l),&
-            SQRT(qv2xkl(i,k,l))/qvstar(l),&
-            SQRT(pol2xkl(i,k,l))/polstar(l),&
+            thetaxkl(i,k,l),ustar_per(l),wstar_per(l),wstarm_per(l),&
+            thetavstar_per(l),qvstar_per(l),polstar_per(l),&
+            SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
+            SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
+            SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
+            SQRT(pt2xkl(i,k,l))/thetastar_per(l),&
+            SQRT(qv2xkl(i,k,l))/qvstar_per(l),&
+            SQRT(pol2xkl(i,k,l))/polstar_per(l),&
             
             SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
             SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
@@ -4258,22 +4217,23 @@ IF (HETEROGENY.EQ.1) THEN
             u3xkl(i,k,l),v3xkl(i,k,l),w3xkl(i,k,l),&
             pt3xkl(i,k,l),qv3xkl(i,k,l),pol3xkl(i,k,l),&
             
-            (uwxkl(i,k,l)+uwsousxkl(i,k,l))/wstarm(l)/wstarm(l),&
-            (wptxkl(i,k,l)+wptsousxkl(i,k,l))/wstarm(l)/thetastar(l),&
-            (wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/wstarm(l)/qvstar(l),&
-            (wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/wstarm(l)/polstar(l),&
+            (uwxkl(i,k,l)+uwsousxkl(i,k,l))/wstarm_per(l)/wstarm_per(l),&
+            (wptxkl(i,k,l)+wptsousxkl(i,k,l))/wstarm_per(l)/thetastar_per(l),&
+            (wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/wstarm_per(l)/qvstar_per(l),&
+            (wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/wstarm_per(l)/polstar_per(l),&
             
             uwxkl(i,k,l)+uwsousxkl(i,k,l),&
             wptxkl(i,k,l)+wptsousxkl(i,k,l),&
             wqvxkl(i,k,l)+wqvsousxkl(i,k,l),&
             wpolxkl(i,k,l)+wpolsousxkl(i,k,l),&
             
-            SUM(ruwxkl(i,k,tttraces(:)))/Nttraces,SUM(rwptxkl(i,k,tttraces(:)))/Nttraces,SUM(rwqvxkl(i,k,tttraces(:)))/Nttraces,SUM(rwpolxkl(i,k,tttraces(:)))/Nttraces,&
+            ruwxkl(i,k,l),rwptxkl(i,k,l),rwqvxkl(i,k,l),rwpolxkl(i,k,l),&
             co2flxmoyxkl(i,k,l),latflxmoyxkl(i,k,l),shflxmoyxkl(i,k,l),rnflxmoyxkl(i,k,l),dragflxmoyxkl(i,k,l),&
             TsCxkl(i,k,l),TsCsunxkl(i,k,l),TsCshadexkl(i,k,l),&
             wuratio
             ENDDO
         ENDDO
+    ENDDO !iper
 
 
     CLOSE(95)
@@ -4285,12 +4245,12 @@ IF (HETEROGENY.EQ.1) THEN
     WRITE(95,*)' TITLE="Grandeurs moyennees sur y pour les profils verticaux"'
     WRITE(95,'(a)')'VARIABLES= "x" "z" "tsoil" "qsoil"'
 
-    DO l = 1, Nttraces !Parcourir tous les t d’intérêt
-        WRITE(95,*) 'ZONE T="temps=',time_arps(tttraces(l)),'", I=',nx-2,'J=',nzsoil
+    DO l = 1, Nper !une zone par periode de moyenne
+        WRITE(95,*) 'ZONE T="temps=',time_per(l),'", I=',nx-2,'J=',nzsoil
         DO k=1, nzsoil
-          DO i=1, nx-2
+          DO i=2, nx-1
             WRITE(95,*)0.5*(x(i)+x(i+1)),zpsoil(i,1,k),&
-                    tsoilxkl(i,k,tttraces(l)),qsoilxkl(i,k,tttraces(l))
+                    tsoilxkl(i,k,l),qsoilxkl(i,k,l)
           ENDDO
         ENDDO
     ENDDO
@@ -4310,15 +4270,15 @@ IF (HETEROGENY.EQ.1) THEN
                     
       DO i=1, Nxtraces
         !uxkl contient tous les indices de x. Ici, on consulte seulement les indices contenus dans txtraces.
-        WRITE(95,*) 'ZONE T="x=',txtraces(i),'", I=',nz-1,'J=',nb_fil
-        DO l=1, nb_fil
+        WRITE(95,*) 'ZONE T="x=',txtraces(i),'", I=',nz-1,'J=',Nper
+        DO l=1, Nper
           DO k=1, nz-1
-            WRITE(95,*)zpscal(txtraces(i),1,k),time_arps(l),&
+            WRITE(95,*)zpscal(txtraces(i),1,k),time_per(l),&
             uxkl(txtraces(i),k,l),wxkl(txtraces(i),k,l),&
             ptxkl(txtraces(i),k,l),qvxkl(txtraces(i),k,l),polxkl(txtraces(i),k,l),&
             ubar(1,1,k),wbar(1,1,k),ptbar(1,1,k),qvbar(1,1,k),polbar(1,1,k),&
             thetaxkl(txtraces(i),k,l),&
-            ustar(l),wstarm(l),thetastar(l),qvstar(l),polstar(l),&
+            ustar_per(l),wstarm_per(l),thetastar_per(l),qvstar_per(l),polstar_per(l),&
             u2xkl(txtraces(i),k,l),w2xkl(txtraces(i),k,l),&
             pt2xkl(txtraces(i),k,l),qv2xkl(txtraces(i),k,l),pol2xkl(txtraces(i),k,l),&
             u3xkl(txtraces(i),k,l),w3xkl(txtraces(i),k,l),&
@@ -4533,7 +4493,8 @@ IF (HETEROGENY.EQ.1) THEN
       deallocate ( qsoilxkl )
       deallocate ( txtraces )
       deallocate ( txcorrel )
-      deallocate ( tttraces )
+      deallocate ( per_deb, per_fin, time_per )
+      deallocate ( ustar_per, wstar_per, wstarm_per, thetastar_per, thetavstar_per, qvstar_per, polstar_per )
 ENDIF
 
 IF (AUTOCORREL.EQ.1) THEN
