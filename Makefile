@@ -77,8 +77,21 @@ endif
 # .mod dans build/ (evite les .mod perimes de module/ et un i_tecio.mod d'ailleurs)
 FFLAGS += -module $(BUILD) -I$(BUILD) -I$(INCDIR) -I.
 
-# LAPACK (dgetrf/dgetri dans fitting::polyfit) via Intel MKL
-LIBLAPACK = -qmkl=sequential
+# LAPACK (dgetrf/dgetri dans fitting::polyfit) via Intel MKL sequentielle.
+# Si MKLROOT est defini (module load mkl, setvars.sh) : edition de liens
+# explicite, valable pour tout compilateur (les anciens ifort ignorent
+# -qmkl). Sinon : option du compilateur (-mkl pour ifort, -qmkl pour ifx).
+ifneq ($(strip $(MKLROOT)),)
+  MKLLIBDIR := $(firstword $(wildcard $(MKLROOT)/lib/intel64) $(MKLROOT)/lib)
+  LIBLAPACK  = -L$(MKLLIBDIR) -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lm -ldl
+  ifeq ($(MACHINE),local)
+    LDFLAGS += -Wl,-rpath,$(MKLLIBDIR)
+  endif
+else ifeq ($(notdir $(FC)),ifort)
+  LIBLAPACK = -mkl=sequential
+else
+  LIBLAPACK = -qmkl=sequential
+endif
 ifeq ($(MACHINE),local)
   LDFLAGS += -Wl,-rpath,$(ONEAPI)/mkl/latest/lib
 endif
@@ -131,6 +144,7 @@ all: info $(EXE)
 
 info:
 	@echo "=== MACHINE=$(MACHINE)  FC=$(FC)  DEBUG=$(DEBUG)  OMP=$(OMP)"
+	@echo "=== MKL : $(LIBLAPACK)"
 
 $(EXE): $(OBJS) $(LIBTECIO)
 	$(FC) $(FFLAGS) $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
