@@ -334,60 +334,61 @@
       INTEGER :: Nxtraces,Nxcorrel
       INTEGER, allocatable :: txtraces(:),txcorrel(:)
 
-      REAL, ALLOCATABLE :: uxkl(:,:,:)
-      REAL, ALLOCATABLE :: ucartxkl(:,:,:)
-      REAL, ALLOCATABLE :: vcartxkl(:,:,:)
-      REAL, ALLOCATABLE :: vxkl(:,:,:)
-      REAL, ALLOCATABLE :: wxkl(:,:,:)
-      REAL, ALLOCATABLE :: ptxkl(:,:,:)
-      REAL, ALLOCATABLE :: txkl(:,:,:)
-      REAL, ALLOCATABLE :: rhxkl(:,:,:)
-      REAL :: t_air, esat_air, rh_air   ! 4.11 : Tair (C), esat (Pa), HR (%) en un point
-      REAL, ALLOCATABLE :: vpdxkl(:,:,:)
-      REAL, ALLOCATABLE :: t2xkl(:,:,:)
-      REAL, ALLOCATABLE :: rh2xkl(:,:,:)
-      REAL, ALLOCATABLE :: pxkl(:,:,:)
-      REAL, ALLOCATABLE :: qvxkl(:,:,:)
-      REAL, ALLOCATABLE :: polxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: uxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: ucartxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: vcartxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: vxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: wxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: ptxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: txkl(:,:,:)
+      REAL(8), ALLOCATABLE :: rhxkl(:,:,:)
+      ! 4.11 : Tair (C), esat (Pa), HR (%) et champs en un point, en double precision
+      REAL(8) :: t_air, esat_air, rh_air, u_8, v_8, w_8, pt_8, qv_8, pol_8
+      REAL(8), ALLOCATABLE :: vpdxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: t2xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: rh2xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: pxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: qvxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: polxkl(:,:,:)
       REAL, ALLOCATABLE :: thetaxkl(:,:,:)
-      REAL, ALLOCATABLE :: u2xkl(:,:,:)
-      REAL, ALLOCATABLE :: v2xkl(:,:,:)
-      REAL, ALLOCATABLE :: w2xkl(:,:,:)
-      REAL, ALLOCATABLE :: pt2xkl(:,:,:)
-      REAL, ALLOCATABLE :: qv2xkl(:,:,:)
-      REAL, ALLOCATABLE :: pol2xkl(:,:,:)
-      REAL, ALLOCATABLE :: u3xkl(:,:,:)
-      REAL, ALLOCATABLE :: v3xkl(:,:,:)
-      REAL, ALLOCATABLE :: w3xkl(:,:,:)
-      REAL, ALLOCATABLE :: pt3xkl(:,:,:)
-      REAL, ALLOCATABLE :: qv3xkl(:,:,:)
-      REAL, ALLOCATABLE :: pol3xkl(:,:,:)
-      REAL, ALLOCATABLE :: uwsousxkl(:,:,:)
-      REAL, ALLOCATABLE :: vwsousxkl(:,:,:)
-      REAL, ALLOCATABLE :: wptsousxkl(:,:,:)
-      REAL, ALLOCATABLE :: wqvsousxkl(:,:,:)
-      REAL, ALLOCATABLE :: wpolsousxkl(:,:,:)
-      REAL, ALLOCATABLE :: uwxkl(:,:,:)
-      REAL, ALLOCATABLE :: vwxkl(:,:,:)
-      REAL, ALLOCATABLE :: wptxkl(:,:,:)
-      REAL, ALLOCATABLE :: wqvxkl(:,:,:)
-      REAL, ALLOCATABLE :: wpolxkl(:,:,:)
-      REAL, ALLOCATABLE :: ruwxkl(:,:,:)
-      REAL, ALLOCATABLE :: rwptxkl(:,:,:)
-      REAL, ALLOCATABLE :: rwqvxkl(:,:,:)
-      REAL, ALLOCATABLE :: rwpolxkl(:,:,:)
-      REAL, ALLOCATABLE :: shflxmoyxkl(:,:,:)
-      REAL, ALLOCATABLE :: latflxmoyxkl(:,:,:)
-      REAL, ALLOCATABLE :: co2flxmoyxkl(:,:,:)
-      REAL, ALLOCATABLE :: rnflxmoyxkl(:,:,:)
-      REAL, ALLOCATABLE :: dragflxmoyxkl(:,:,:)
-      REAL, ALLOCATABLE :: tkemoyxkl(:,:,:)
-      REAL, ALLOCATABLE :: zsurlxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: u2xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: v2xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: w2xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: pt2xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: qv2xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: pol2xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: u3xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: v3xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: w3xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: pt3xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: qv3xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: pol3xkl(:,:,:)
+      REAL(8), ALLOCATABLE :: uwsousxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: vwsousxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: wptsousxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: wqvsousxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: wpolsousxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: uwxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: vwxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: wptxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: wqvxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: wpolxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: ruwxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: rwptxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: rwqvxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: rwpolxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: shflxmoyxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: latflxmoyxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: co2flxmoyxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: rnflxmoyxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: dragflxmoyxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: tkemoyxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: zsurlxkl(:,:,:)
       REAL, ALLOCATABLE :: tsoilxkl(:,:,:)
       REAL, ALLOCATABLE :: qsoilxkl(:,:,:)
-      REAL, ALLOCATABLE :: TsCxkl(:,:,:)
-      REAL, ALLOCATABLE :: TsCsunxkl(:,:,:)
-      REAL, ALLOCATABLE :: TsCshadexkl(:,:,:)
+      REAL(8), ALLOCATABLE :: TsCxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: TsCsunxkl(:,:,:)
+      REAL(8), ALLOCATABLE :: TsCshadexkl(:,:,:)
 
       !Pour la normalisation
       REAL, ALLOCATABLE :: ptmoymy(:),qvmoymy(:)
@@ -397,7 +398,8 @@
       ! Periodes de moyenne temporelle des sorties HETEROGENY (cf. moy_temps)
       INTEGER :: moy_temps, Nper, iper, lper1, lper2, nfper
       INTEGER, allocatable :: per_deb(:), per_fin(:)
-      REAL :: duree_moy, fper, rden, fcov(8)
+      REAL :: duree_moy, fcov(8)
+      REAL(8) :: fper, rden
       REAL, allocatable :: time_per(:), ustar_per(:), wstar_per(:), wstarm_per(:), &
                            thetastar_per(:), thetavstar_per(:), qvstar_per(:), polstar_per(:)
 
@@ -2370,47 +2372,49 @@
             TsCshadexkl(2:nx-1,k,l) = 0.
             DO j=2, ny-1
               DO i=2, nx-1
-                t_air = (pt(i,j,k) + ptbar(i,j,k)) * &
-                        (((p(i,j,k) + pbar(i,j,k))/100000)**0.287) - 273.15
-                esat_air = 610.70 * 10**(7.5 * t_air / (237.3 + t_air))
-                rh_air = (qv(i,j,k) + qvbar(i,j,k)) * 101325 / &
-                         ((qv(i,j,k) + qvbar(i,j,k)) * 0.378 + 0.622) / esat_air * 100
-                uxkl(i,k,l) = uxkl(i,k,l) + uscal(i,j,k)
+                u_8 = uscal(i,j,k) ; v_8 = vscal(i,j,k) ; w_8 = wscal(i,j,k)
+                pt_8 = pt(i,j,k) ; qv_8 = qv(i,j,k) ; pol_8 = pol(i,j,k)
+                t_air = (pt_8 + ptbar(i,j,k)) * &
+                        (((DBLE(p(i,j,k)) + pbar(i,j,k))/100000)**0.287d0) - 273.15d0
+                esat_air = 610.70d0 * 10**(7.5d0 * t_air / (237.3d0 + t_air))
+                rh_air = (qv_8 + qvbar(i,j,k)) * 101325 / &
+                         ((qv_8 + qvbar(i,j,k)) * 0.378d0 + 0.622d0) / esat_air * 100
+                uxkl(i,k,l) = uxkl(i,k,l) + u_8
                 ucartxkl(i,k,l) = ucartxkl(i,k,l) + uscalcart(i,j,k)
                 vcartxkl(i,k,l) = vcartxkl(i,k,l) + vscalcart(i,j,k)
-                vxkl(i,k,l) = vxkl(i,k,l) + vscal(i,j,k)
-                wxkl(i,k,l) = wxkl(i,k,l) + wscal(i,j,k)
+                vxkl(i,k,l) = vxkl(i,k,l) + v_8
+                wxkl(i,k,l) = wxkl(i,k,l) + w_8
                 pxkl(i,k,l) = pxkl(i,k,l) + p(i,j,k)
-                ptxkl(i,k,l) = ptxkl(i,k,l) + pt(i,j,k)
-                qvxkl(i,k,l) = qvxkl(i,k,l) + qv(i,j,k)
+                ptxkl(i,k,l) = ptxkl(i,k,l) + pt_8
+                qvxkl(i,k,l) = qvxkl(i,k,l) + qv_8
                 txkl(i,k,l) = txkl(i,k,l) + t_air
                 rhxkl(i,k,l) = rhxkl(i,k,l) + rh_air
-                vpdxkl(i,k,l) = vpdxkl(i,k,l) + esat_air*(1-rh_air/100)
+                vpdxkl(i,k,l) = vpdxkl(i,k,l) + esat_air*(1-rh_air/100d0)
                 t2xkl(i,k,l) = t2xkl(i,k,l) + t_air**2
                 rh2xkl(i,k,l) = rh2xkl(i,k,l) + rh_air**2
-                polxkl(i,k,l) = polxkl(i,k,l) + pol(i,j,k)
-                u2xkl(i,k,l) = u2xkl(i,k,l) + uscal(i,j,k)**2
-                v2xkl(i,k,l) = v2xkl(i,k,l) + vscal(i,j,k)**2
-                w2xkl(i,k,l) = w2xkl(i,k,l) + wscal(i,j,k)**2
-                pt2xkl(i,k,l) = pt2xkl(i,k,l) + pt(i,j,k)**2
-                qv2xkl(i,k,l) = qv2xkl(i,k,l) + qv(i,j,k)**2
-                pol2xkl(i,k,l) = pol2xkl(i,k,l) + pol(i,j,k)**2
-                u3xkl(i,k,l) = u3xkl(i,k,l) + uscal(i,j,k)**3
-                v3xkl(i,k,l) = v3xkl(i,k,l) + vscal(i,j,k)**3
-                w3xkl(i,k,l) = w3xkl(i,k,l) + wscal(i,j,k)**3
-                pt3xkl(i,k,l) = pt3xkl(i,k,l) + pt(i,j,k)**3
-                qv3xkl(i,k,l) = qv3xkl(i,k,l) + qv(i,j,k)**3
-                pol3xkl(i,k,l) = pol3xkl(i,k,l) + pol(i,j,k)**3
+                polxkl(i,k,l) = polxkl(i,k,l) + pol_8
+                u2xkl(i,k,l) = u2xkl(i,k,l) + u_8**2
+                v2xkl(i,k,l) = v2xkl(i,k,l) + v_8**2
+                w2xkl(i,k,l) = w2xkl(i,k,l) + w_8**2
+                pt2xkl(i,k,l) = pt2xkl(i,k,l) + pt_8**2
+                qv2xkl(i,k,l) = qv2xkl(i,k,l) + qv_8**2
+                pol2xkl(i,k,l) = pol2xkl(i,k,l) + pol_8**2
+                u3xkl(i,k,l) = u3xkl(i,k,l) + u_8**3
+                v3xkl(i,k,l) = v3xkl(i,k,l) + v_8**3
+                w3xkl(i,k,l) = w3xkl(i,k,l) + w_8**3
+                pt3xkl(i,k,l) = pt3xkl(i,k,l) + pt_8**3
+                qv3xkl(i,k,l) = qv3xkl(i,k,l) + qv_8**3
+                pol3xkl(i,k,l) = pol3xkl(i,k,l) + pol_8**3
                 uwsousxkl(i,k,l) = uwsousxkl(i,k,l) + uwsous(i,j,k)
                 vwsousxkl(i,k,l) = vwsousxkl(i,k,l) + vwsous(i,j,k)
                 wptsousxkl(i,k,l) = wptsousxkl(i,k,l) + wptsous(i,j,k)
                 wqvsousxkl(i,k,l) = wqvsousxkl(i,k,l) + wqvsous(i,j,k)
                 wpolsousxkl(i,k,l) = wpolsousxkl(i,k,l) + wpolsous(i,j,k)
-                uwxkl(i,k,l) = uwxkl(i,k,l) + uscal(i,j,k)*wscal(i,j,k)
-                vwxkl(i,k,l) = vwxkl(i,k,l) + vscal(i,j,k)*wscal(i,j,k)
-                wptxkl(i,k,l) = wptxkl(i,k,l) + pt(i,j,k)*wscal(i,j,k)
-                wqvxkl(i,k,l) = wqvxkl(i,k,l) + qv(i,j,k)*wscal(i,j,k)
-                wpolxkl(i,k,l) = wpolxkl(i,k,l) + pol(i,j,k)*wscal(i,j,k)
+                uwxkl(i,k,l) = uwxkl(i,k,l) + u_8*w_8
+                vwxkl(i,k,l) = vwxkl(i,k,l) + v_8*w_8
+                wptxkl(i,k,l) = wptxkl(i,k,l) + pt_8*w_8
+                wqvxkl(i,k,l) = wqvxkl(i,k,l) + qv_8*w_8
+                wpolxkl(i,k,l) = wpolxkl(i,k,l) + pol_8*w_8
                 shflxmoyxkl(i,k,l) = shflxmoyxkl(i,k,l) + shflx_3d(i,j,k)
                 latflxmoyxkl(i,k,l) = latflxmoyxkl(i,k,l) + latflx_3d(i,j,k)
                 co2flxmoyxkl(i,k,l) = co2flxmoyxkl(i,k,l) + co2flx_3d(i,j,k)
@@ -3389,7 +3393,7 @@
 
           WRITE(95,*) 'ZONE T="CHATS_ARPS", I=',nb_fil
 
-          rden = 1./(ny-2)
+          rden = 1.d0/(ny-2)
           DO l=1,nb_fil
             ! Covariances (resolu + sous-maille) moyennees en y pour le fichier l :
             ! les *xkl contiennent ici les sommes sur y (moyennes par periode calculees plus loin)
@@ -3564,7 +3568,7 @@
         DO iper=1,Nper
           lper1 = per_deb(iper)
           lper2 = per_fin(iper)
-          fper  = 1./REAL((ny-2)*(lper2-lper1+1))
+          fper  = 1.d0/DBLE((ny-2)*(lper2-lper1+1))
           DO i=2,nx-1
             DO k=1,nz-1
               ! moyennes et moments bruts d'ordre 2
@@ -3695,7 +3699,7 @@
             ENDDO
           ENDDO
           ! echelles : moyennes sur les fichiers de la periode
-          rden = 1./REAL(lper2-lper1+1)
+          rden = 1.d0/DBLE(lper2-lper1+1)
           time_per(iper)       = SUM(time_arps(lper1:lper2))*rden
           ustar_per(iper)      = SUM(ustar(lper1:lper2))*rden
           wstar_per(iper)      = SUM(wstar(lper1:lper2))*rden
@@ -3747,64 +3751,64 @@
               !ici, on écrit les résultats de la moyenne en y pour chaque t d’intérêt défini dans ttttraces
               !Recalcul de xscal au vol puisqu’il a été deallocate avant
               !TKE: 1/2(u2+v2+w2), la tke de sous-maille est déjà inclue pour un tiers à chaque fois dans chacune des variances.
-              WRITE(95,*)0.5*(x(i)+x(i+1)),0.5*(zpscal(i,1,k)+zpscal(i+1,1,k)),&
+              WRITE(95,*)REAL(0.5*(x(i)+x(i+1))),REAL(0.5*(zpscal(i,1,k)+zpscal(i+1,1,k))),&
 
-                  uxkl(i,k,l),vxkl(i,k,l),wxkl(i,k,l),&
-                  uxkl(i,k,l)/wstarm_per(l),vxkl(i,k,l)/wstarm_per(l),(wxkl(i,k,l)+wbar(1,1,k))/wstarm_per(l),&
-                  (pxkl(i,k,l)+pbar(1,1,k)-pbar(1,1,kref)-SUM(pmoytp(kref,lper1:lper2))/nfper),&
-                  (ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper)/thetastar_per(l),&
-                  (qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper)/qvstar_per(l),&
-                  (polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper)/polstar_per(l),&
+                  REAL(uxkl(i,k,l)),REAL(vxkl(i,k,l)),REAL(wxkl(i,k,l)),&
+                  REAL(uxkl(i,k,l)/wstarm_per(l)),REAL(vxkl(i,k,l)/wstarm_per(l)),REAL((wxkl(i,k,l)+wbar(1,1,k))/wstarm_per(l)),&
+                  REAL((pxkl(i,k,l)+pbar(1,1,k)-pbar(1,1,kref)-SUM(pmoytp(kref,lper1:lper2))/nfper)),&
+                  REAL((ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper)/thetastar_per(l)),&
+                  REAL((qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper)/qvstar_per(l)),&
+                  REAL((polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper)/polstar_per(l)),&
 
-                  ucartxkl(i,k,l),vcartxkl(i,k,l),&
-                  SUM(zLobuk(k,lper1:lper2))/nfper,SUM(pbldpth_moytp(lper1:lper2))/nfper,SUM(zpscal(1,1,k)/pbldpth_moytp(lper1:lper2))/nfper,&
+                  REAL(ucartxkl(i,k,l)),REAL(vcartxkl(i,k,l)),&
+                  REAL(SUM(zLobuk(k,lper1:lper2))/nfper),REAL(SUM(pbldpth_moytp(lper1:lper2))/nfper),REAL(SUM(zpscal(1,1,k)/pbldpth_moytp(lper1:lper2))/nfper),&
 
-                  ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper,&
-                  qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper,&
-                  polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper,&
+                  REAL(ptxkl(i,k,l)+ptbar(1,1,k)-ptbar(1,1,kref)-SUM(ptmoytp(kref,lper1:lper2))/nfper),&
+                  REAL(qvxkl(i,k,l)+qvbar(1,1,k)-qvbar(1,1,kref)-SUM(qvmoytp(kref,lper1:lper2))/nfper),&
+                  REAL(polxkl(i,k,l)+polbar(1,1,k)-polbar(1,1,kref)-SUM(polmoytp(kref,lper1:lper2))/nfper),&
 
-                  pxkl(i,k,l)+pbar(1,1,k),&
-                  ptxkl(i,k,l)+ptbar(1,1,k),&
-                  qvxkl(i,k,l)+qvbar(1,1,k),&
-                  polxkl(i,k,l)+polbar(1,1,k),&
+                  REAL(pxkl(i,k,l)+pbar(1,1,k)),&
+                  REAL(ptxkl(i,k,l)+ptbar(1,1,k)),&
+                  REAL(qvxkl(i,k,l)+qvbar(1,1,k)),&
+                  REAL(polxkl(i,k,l)+polbar(1,1,k)),&
 
-                  txkl(i,k,l),rhxkl(i,k,l),vpdxkl(i,k,l),&
-                  t2xkl(i,k,l),rh2xkl(i,k,l),&
-                  ubar(1,1,k)/wstarm_per(l),wbar(1,1,k)/wstarm_per(l),pbar(1,1,k),ptbar(1,1,k)/thetastar_per(l),qvbar(1,1,k)/qvstar_per(l),polbar(1,1,k)/polstar_per(l),&
+                  REAL(txkl(i,k,l)),REAL(rhxkl(i,k,l)),REAL(vpdxkl(i,k,l)),&
+                  REAL(t2xkl(i,k,l)),REAL(rh2xkl(i,k,l)),&
+                  REAL(ubar(1,1,k)/wstarm_per(l)),REAL(wbar(1,1,k)/wstarm_per(l)),REAL(pbar(1,1,k)),REAL(ptbar(1,1,k)/thetastar_per(l)),REAL(qvbar(1,1,k)/qvstar_per(l)),REAL(polbar(1,1,k)/polstar_per(l)),&
 
-                  (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l))/wstarm_per(l)**2,&
-                  (0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l)),&
-                  thetaxkl(i,k,l),ustar_per(l),wstar_per(l),wstarm_per(l),&
-                  thetavstar_per(l),qvstar_per(l),polstar_per(l),&
-                  SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
-                  SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
-                  SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l),&
-                  SQRT(pt2xkl(i,k,l))/thetastar_per(l),&
-                  SQRT(qv2xkl(i,k,l))/qvstar_per(l),&
-                  SQRT(pol2xkl(i,k,l))/polstar_per(l),&
+                  REAL((0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l))/wstarm_per(l)**2),&
+                  REAL((0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l))),&
+                  REAL(thetaxkl(i,k,l)),REAL(ustar_per(l)),REAL(wstar_per(l)),REAL(wstarm_per(l)),&
+                  REAL(thetavstar_per(l)),REAL(qvstar_per(l)),REAL(polstar_per(l)),&
+                  REAL(SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l)),&
+                  REAL(SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l)),&
+                  REAL(SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l)),&
+                  REAL(SQRT(pt2xkl(i,k,l))/thetastar_per(l)),&
+                  REAL(SQRT(qv2xkl(i,k,l))/qvstar_per(l)),&
+                  REAL(SQRT(pol2xkl(i,k,l))/polstar_per(l)),&
 
-                  SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
-                  SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
-                  SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l)),&
-                  SQRT(pt2xkl(i,k,l)),SQRT(qv2xkl(i,k,l)),SQRT(pol2xkl(i,k,l)),&
+                  REAL(SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))),&
+                  REAL(SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))),&
+                  REAL(SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))),&
+                  REAL(SQRT(pt2xkl(i,k,l))),REAL(SQRT(qv2xkl(i,k,l))),REAL(SQRT(pol2xkl(i,k,l))),&
 
-                  u3xkl(i,k,l),v3xkl(i,k,l),w3xkl(i,k,l),&
-                  pt3xkl(i,k,l),qv3xkl(i,k,l),pol3xkl(i,k,l),&
+                  REAL(u3xkl(i,k,l)),REAL(v3xkl(i,k,l)),REAL(w3xkl(i,k,l)),&
+                  REAL(pt3xkl(i,k,l)),REAL(qv3xkl(i,k,l)),REAL(pol3xkl(i,k,l)),&
 
-                  (uwxkl(i,k,l)+uwsousxkl(i,k,l))/wstarm_per(l)/wstarm_per(l),&
-                  (wptxkl(i,k,l)+wptsousxkl(i,k,l))/wstarm_per(l)/thetastar_per(l),&
-                  (wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/wstarm_per(l)/qvstar_per(l),&
-                  (wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/wstarm_per(l)/polstar_per(l),&
+                  REAL((uwxkl(i,k,l)+uwsousxkl(i,k,l))/wstarm_per(l)/wstarm_per(l)),&
+                  REAL((wptxkl(i,k,l)+wptsousxkl(i,k,l))/wstarm_per(l)/thetastar_per(l)),&
+                  REAL((wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/wstarm_per(l)/qvstar_per(l)),&
+                  REAL((wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/wstarm_per(l)/polstar_per(l)),&
 
-                  uwxkl(i,k,l)+uwsousxkl(i,k,l),&
-                  wptxkl(i,k,l)+wptsousxkl(i,k,l),&
-                  wqvxkl(i,k,l)+wqvsousxkl(i,k,l),&
-                  wpolxkl(i,k,l)+wpolsousxkl(i,k,l),&
+                  REAL(uwxkl(i,k,l)+uwsousxkl(i,k,l)),&
+                  REAL(wptxkl(i,k,l)+wptsousxkl(i,k,l)),&
+                  REAL(wqvxkl(i,k,l)+wqvsousxkl(i,k,l)),&
+                  REAL(wpolxkl(i,k,l)+wpolsousxkl(i,k,l)),&
 
-                  ruwxkl(i,k,l),rwptxkl(i,k,l),rwqvxkl(i,k,l),rwpolxkl(i,k,l),&
-                  co2flxmoyxkl(i,k,l),latflxmoyxkl(i,k,l),shflxmoyxkl(i,k,l),rnflxmoyxkl(i,k,l),dragflxmoyxkl(i,k,l),&
-                  TsCxkl(i,k,l),TsCsunxkl(i,k,l),TsCshadexkl(i,k,l),&
-                  wuratio
+                  REAL(ruwxkl(i,k,l)),REAL(rwptxkl(i,k,l)),REAL(rwqvxkl(i,k,l)),REAL(rwpolxkl(i,k,l)),&
+                  REAL(co2flxmoyxkl(i,k,l)),REAL(latflxmoyxkl(i,k,l)),REAL(shflxmoyxkl(i,k,l)),REAL(rnflxmoyxkl(i,k,l)),REAL(dragflxmoyxkl(i,k,l)),&
+                  REAL(TsCxkl(i,k,l)),REAL(TsCsunxkl(i,k,l)),REAL(TsCshadexkl(i,k,l)),&
+                  REAL(wuratio)
             ENDDO
           ENDDO
         ENDDO !iper
@@ -3843,18 +3847,18 @@
           WRITE(95,*) 'ZONE T="x=',txtraces(i),'", I=',nz-1,'J=',Nper
           DO l=1, Nper
             DO k=1, nz-1
-              WRITE(95,*)zpscal(txtraces(i),1,k),time_per(l),&
-                  uxkl(txtraces(i),k,l),wxkl(txtraces(i),k,l),&
-                  ptxkl(txtraces(i),k,l),qvxkl(txtraces(i),k,l),polxkl(txtraces(i),k,l),&
-                  ubar(1,1,k),wbar(1,1,k),ptbar(1,1,k),qvbar(1,1,k),polbar(1,1,k),&
-                  thetaxkl(txtraces(i),k,l),&
-                  ustar_per(l),wstarm_per(l),thetastar_per(l),qvstar_per(l),polstar_per(l),&
-                  u2xkl(txtraces(i),k,l),w2xkl(txtraces(i),k,l),&
-                  pt2xkl(txtraces(i),k,l),qv2xkl(txtraces(i),k,l),pol2xkl(txtraces(i),k,l),&
-                  u3xkl(txtraces(i),k,l),w3xkl(txtraces(i),k,l),&
-                  pt3xkl(txtraces(i),k,l),qv3xkl(txtraces(i),k,l),pol3xkl(txtraces(i),k,l),&
-                  uwxkl(txtraces(i),k,l)+uwsousxkl(txtraces(i),k,l),wptxkl(txtraces(i),k,l)+wptsousxkl(txtraces(i),k,l),&
-                  wqvxkl(txtraces(i),k,l)+wqvsousxkl(txtraces(i),k,l),wpolxkl(txtraces(i),k,l)+wpolsousxkl(txtraces(i),k,l),zsurlxkl(txtraces(i),k,l)
+              WRITE(95,*)REAL(zpscal(txtraces(i),1,k)),REAL(time_per(l)),&
+                  REAL(uxkl(txtraces(i),k,l)),REAL(wxkl(txtraces(i),k,l)),&
+                  REAL(ptxkl(txtraces(i),k,l)),REAL(qvxkl(txtraces(i),k,l)),REAL(polxkl(txtraces(i),k,l)),&
+                  REAL(ubar(1,1,k)),REAL(wbar(1,1,k)),REAL(ptbar(1,1,k)),REAL(qvbar(1,1,k)),REAL(polbar(1,1,k)),&
+                  REAL(thetaxkl(txtraces(i),k,l)),&
+                  REAL(ustar_per(l)),REAL(wstarm_per(l)),REAL(thetastar_per(l)),REAL(qvstar_per(l)),REAL(polstar_per(l)),&
+                  REAL(u2xkl(txtraces(i),k,l)),REAL(w2xkl(txtraces(i),k,l)),&
+                  REAL(pt2xkl(txtraces(i),k,l)),REAL(qv2xkl(txtraces(i),k,l)),REAL(pol2xkl(txtraces(i),k,l)),&
+                  REAL(u3xkl(txtraces(i),k,l)),REAL(w3xkl(txtraces(i),k,l)),&
+                  REAL(pt3xkl(txtraces(i),k,l)),REAL(qv3xkl(txtraces(i),k,l)),REAL(pol3xkl(txtraces(i),k,l)),&
+                  REAL(uwxkl(txtraces(i),k,l)+uwsousxkl(txtraces(i),k,l)),REAL(wptxkl(txtraces(i),k,l)+wptsousxkl(txtraces(i),k,l)),&
+                  REAL(wqvxkl(txtraces(i),k,l)+wqvsousxkl(txtraces(i),k,l)),REAL(wpolxkl(txtraces(i),k,l)+wpolsousxkl(txtraces(i),k,l)),REAL(zsurlxkl(txtraces(i),k,l))
             ENDDO
           ENDDO
         ENDDO
