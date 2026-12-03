@@ -339,8 +339,7 @@
       REAL, ALLOCATABLE :: ptxkl(:,:,:)
       REAL, ALLOCATABLE :: txkl(:,:,:)
       REAL, ALLOCATABLE :: rhxkl(:,:,:)
-      REAL, ALLOCATABLE :: t_3dmyr(:,:,:)
-      REAL, ALLOCATABLE :: rh_3dmyr(:,:,:)
+      REAL :: t_air, esat_air, rh_air   ! 4.11 : Tair (C), esat (Pa), HR (%) en un point
       REAL, ALLOCATABLE :: vpdxkl(:,:,:)
       REAL, ALLOCATABLE :: t2xkl(:,:,:)
       REAL, ALLOCATABLE :: rh2xkl(:,:,:)
@@ -733,8 +732,6 @@
         allocate ( pxkl(nx,nz,nb_fil), stat=istatus )
         allocate ( txkl(nx,nz,nb_fil), stat=istatus )
         allocate ( rhxkl(nx,nz,nb_fil), stat=istatus )
-        allocate ( t_3dmyr(nx,ny,nz), stat=istatus )
-        allocate ( rh_3dmyr(nx,ny,nz), stat=istatus )
         allocate ( vpdxkl(nx,nz,nb_fil), stat=istatus )
         allocate ( t2xkl(nx,nz,nb_fil), stat=istatus )
         allocate ( rh2xkl(nx,nz,nb_fil), stat=istatus )
@@ -2308,100 +2305,130 @@
 !-----------------------------------------------------------------------
 
         IF (HETEROGENY.EQ.1) THEN
-          DO i=2,nx-1
-            DO j=2,ny-1
-              DO k=1,nz-1
-                t_3dmyr(i,j,k) = (pt(i,j,k) + ptbar(i,j,k)) * &
-                                 (((p(i,j,k) + pbar(i,j,k))/100000)**0.287) - 273.15
-                rh_3dmyr(i,j,k) = (qv(i,j,k) + qvbar(i,j,k)) * 101325 / &
-                                 (qv(i,j,k) + qvbar(i,j,k) * 0.378 + 0.622) / &
-                                 (610.70 * 10**(7.5 * t_3dmyr(i,j,k) / (237.3 + t_3dmyr(i,j,k)))) * 100
+          ! Sommes sur y (moments bruts) pour chaque (i,k) : boucles k, j, i avec i
+          ! le plus interne (acces memoire contigus) ; temperature de l'air (C),
+          ! humidite relative (%) et pression de vapeur saturante (Pa) calculees une
+          ! seule fois par point. Tair = pttot*(ptot/100000)**0.287 - 273.15 ;
+          ! esat = 610.70*10**(7.5*Tair/(237.3+Tair)) ; RH = e/esat*100 avec
+          ! e = qvtot*101325/(qvtot*0.378+0.622) ; vpd = esat*(1-RH/100).
+          ! (thetaxkl est calcule en 4.3, avant la rotation de uscal ;
+          ! tkemoyxkl ne contient que la TKE sous-maille.)
+          DO k=1, nz-1
+            uxkl(2:nx-1,k,l) = 0.
+            ucartxkl(2:nx-1,k,l) = 0.
+            vcartxkl(2:nx-1,k,l) = 0.
+            vxkl(2:nx-1,k,l) = 0.
+            wxkl(2:nx-1,k,l) = 0.
+            pxkl(2:nx-1,k,l) = 0.
+            ptxkl(2:nx-1,k,l) = 0.
+            qvxkl(2:nx-1,k,l) = 0.
+            txkl(2:nx-1,k,l) = 0.
+            rhxkl(2:nx-1,k,l) = 0.
+            vpdxkl(2:nx-1,k,l) = 0.
+            t2xkl(2:nx-1,k,l) = 0.
+            rh2xkl(2:nx-1,k,l) = 0.
+            polxkl(2:nx-1,k,l) = 0.
+            u2xkl(2:nx-1,k,l) = 0.
+            v2xkl(2:nx-1,k,l) = 0.
+            w2xkl(2:nx-1,k,l) = 0.
+            pt2xkl(2:nx-1,k,l) = 0.
+            qv2xkl(2:nx-1,k,l) = 0.
+            pol2xkl(2:nx-1,k,l) = 0.
+            u3xkl(2:nx-1,k,l) = 0.
+            v3xkl(2:nx-1,k,l) = 0.
+            w3xkl(2:nx-1,k,l) = 0.
+            pt3xkl(2:nx-1,k,l) = 0.
+            qv3xkl(2:nx-1,k,l) = 0.
+            pol3xkl(2:nx-1,k,l) = 0.
+            uwsousxkl(2:nx-1,k,l) = 0.
+            vwsousxkl(2:nx-1,k,l) = 0.
+            wptsousxkl(2:nx-1,k,l) = 0.
+            wqvsousxkl(2:nx-1,k,l) = 0.
+            wpolsousxkl(2:nx-1,k,l) = 0.
+            uwxkl(2:nx-1,k,l) = 0.
+            vwxkl(2:nx-1,k,l) = 0.
+            wptxkl(2:nx-1,k,l) = 0.
+            wqvxkl(2:nx-1,k,l) = 0.
+            wpolxkl(2:nx-1,k,l) = 0.
+            shflxmoyxkl(2:nx-1,k,l) = 0.
+            latflxmoyxkl(2:nx-1,k,l) = 0.
+            co2flxmoyxkl(2:nx-1,k,l) = 0.
+            rnflxmoyxkl(2:nx-1,k,l) = 0.
+            dragflxmoyxkl(2:nx-1,k,l) = 0.
+            tkemoyxkl(2:nx-1,k,l) = 0.
+            TsCxkl(2:nx-1,k,l) = 0.
+            TsCsunxkl(2:nx-1,k,l) = 0.
+            TsCshadexkl(2:nx-1,k,l) = 0.
+            DO j=2, ny-1
+              DO i=2, nx-1
+                t_air = (pt(i,j,k) + ptbar(i,j,k)) * &
+                        (((p(i,j,k) + pbar(i,j,k))/100000)**0.287) - 273.15
+                esat_air = 610.70 * 10**(7.5 * t_air / (237.3 + t_air))
+                rh_air = (qv(i,j,k) + qvbar(i,j,k)) * 101325 / &
+                         (qv(i,j,k) + qvbar(i,j,k) * 0.378 + 0.622) / esat_air * 100
+                uxkl(i,k,l) = uxkl(i,k,l) + uscal(i,j,k)
+                ucartxkl(i,k,l) = ucartxkl(i,k,l) + uscalcart(i,j,k)
+                vcartxkl(i,k,l) = vcartxkl(i,k,l) + vscalcart(i,j,k)
+                vxkl(i,k,l) = vxkl(i,k,l) + vscal(i,j,k)
+                wxkl(i,k,l) = wxkl(i,k,l) + wscal(i,j,k)
+                pxkl(i,k,l) = pxkl(i,k,l) + p(i,j,k)
+                ptxkl(i,k,l) = ptxkl(i,k,l) + pt(i,j,k)
+                qvxkl(i,k,l) = qvxkl(i,k,l) + qv(i,j,k)
+                txkl(i,k,l) = txkl(i,k,l) + t_air
+                rhxkl(i,k,l) = rhxkl(i,k,l) + rh_air
+                vpdxkl(i,k,l) = vpdxkl(i,k,l) + esat_air*(1-rh_air/100)
+                t2xkl(i,k,l) = t2xkl(i,k,l) + t_air**2
+                rh2xkl(i,k,l) = rh2xkl(i,k,l) + rh_air**2
+                polxkl(i,k,l) = polxkl(i,k,l) + pol(i,j,k)
+                u2xkl(i,k,l) = u2xkl(i,k,l) + uscal(i,j,k)**2
+                v2xkl(i,k,l) = v2xkl(i,k,l) + vscal(i,j,k)**2
+                w2xkl(i,k,l) = w2xkl(i,k,l) + wscal(i,j,k)**2
+                pt2xkl(i,k,l) = pt2xkl(i,k,l) + pt(i,j,k)**2
+                qv2xkl(i,k,l) = qv2xkl(i,k,l) + qv(i,j,k)**2
+                pol2xkl(i,k,l) = pol2xkl(i,k,l) + pol(i,j,k)**2
+                u3xkl(i,k,l) = u3xkl(i,k,l) + uscal(i,j,k)**3
+                v3xkl(i,k,l) = v3xkl(i,k,l) + vscal(i,j,k)**3
+                w3xkl(i,k,l) = w3xkl(i,k,l) + wscal(i,j,k)**3
+                pt3xkl(i,k,l) = pt3xkl(i,k,l) + pt(i,j,k)**3
+                qv3xkl(i,k,l) = qv3xkl(i,k,l) + qv(i,j,k)**3
+                pol3xkl(i,k,l) = pol3xkl(i,k,l) + pol(i,j,k)**3
+                uwsousxkl(i,k,l) = uwsousxkl(i,k,l) + uwsous(i,j,k)
+                vwsousxkl(i,k,l) = vwsousxkl(i,k,l) + vwsous(i,j,k)
+                wptsousxkl(i,k,l) = wptsousxkl(i,k,l) + wptsous(i,j,k)
+                wqvsousxkl(i,k,l) = wqvsousxkl(i,k,l) + wqvsous(i,j,k)
+                wpolsousxkl(i,k,l) = wpolsousxkl(i,k,l) + wpolsous(i,j,k)
+                uwxkl(i,k,l) = uwxkl(i,k,l) + uscal(i,j,k)*wscal(i,j,k)
+                vwxkl(i,k,l) = vwxkl(i,k,l) + vscal(i,j,k)*wscal(i,j,k)
+                wptxkl(i,k,l) = wptxkl(i,k,l) + pt(i,j,k)*wscal(i,j,k)
+                wqvxkl(i,k,l) = wqvxkl(i,k,l) + qv(i,j,k)*wscal(i,j,k)
+                wpolxkl(i,k,l) = wpolxkl(i,k,l) + pol(i,j,k)*wscal(i,j,k)
+                shflxmoyxkl(i,k,l) = shflxmoyxkl(i,k,l) + shflx_3d(i,j,k)
+                latflxmoyxkl(i,k,l) = latflxmoyxkl(i,k,l) + latflx_3d(i,j,k)
+                co2flxmoyxkl(i,k,l) = co2flxmoyxkl(i,k,l) + co2flx_3d(i,j,k)
+                rnflxmoyxkl(i,k,l) = rnflxmoyxkl(i,k,l) + rnflx_3d(i,j,k)
+                dragflxmoyxkl(i,k,l) = dragflxmoyxkl(i,k,l) + dragflx_3d(i,j,k)
+                tkemoyxkl(i,k,l) = tkemoyxkl(i,k,l) + tke(i,j,k)
+                TsCxkl(i,k,l) = TsCxkl(i,k,l) + TsC(i,j,k)
+                TsCsunxkl(i,k,l) = TsCsunxkl(i,k,l) + TsC_sun(i,j,k)
+                TsCshadexkl(i,k,l) = TsCshadexkl(i,k,l) + TsC_shade(i,j,k)
               ENDDO
             ENDDO
+            ! Coefficients de correlation croisee (attention : probablement faux
+            ! depuis le changement de calcul des variances) et z/L
+            ruwxkl(2:nx-1,k,l) = (uwxkl(2:nx-1,k,l)+uwsousxkl(2:nx-1,k,l))/SQRT(ABS(u2xkl(2:nx-1,k,l)))/SQRT(ABS(w2xkl(2:nx-1,k,l)))
+            rwptxkl(2:nx-1,k,l) = (wptxkl(2:nx-1,k,l)+wptsousxkl(2:nx-1,k,l))/SQRT(ABS(pt2xkl(2:nx-1,k,l)))/SQRT(ABS(w2xkl(2:nx-1,k,l)))
+            rwqvxkl(2:nx-1,k,l) = (wqvxkl(2:nx-1,k,l)+wqvsousxkl(2:nx-1,k,l))/SQRT(ABS(qv2xkl(2:nx-1,k,l)))/SQRT(ABS(w2xkl(2:nx-1,k,l)))
+            rwpolxkl(2:nx-1,k,l) = (wpolxkl(2:nx-1,k,l)+wpolsousxkl(2:nx-1,k,l))/SQRT(ABS(pol2xkl(2:nx-1,k,l)))/SQRT(ABS(w2xkl(2:nx-1,k,l)))
+            zsurlxkl(2:nx-1,k,l) = (zpscal(1,1,k)-0.7*Hcanopee)/(-SQRT(SQRT((uwxkl(2:nx-1,k,l)+uwsousxkl(2:nx-1,k,l))**2+(vwxkl(2:nx-1,k,l)+vwsousxkl(2:nx-1,k,l))**2))**3*(ptbar(1,1,k)+ptxkl(2:nx-1,k,l))*(1+0.608*qvxkl(2:nx-1,k,l))/(0.40*9.81*(wptxkl(2:nx-1,k,l)+wptsousxkl(2:nx-1,k,l)+0.608*wqvxkl(2:nx-1,k,l)+0.608*wqvsousxkl(2:nx-1,k,l))))
           ENDDO
 
           DO i=2, nx-1
-            DO k=1, nz-1
-              !C'est degueu comme facon de faire maintenant qu'on ne regarde que
-              !la dimension spatiale il faudrait juste faire une var sans dim temporelle
-              !et sommer a chaque pas de temps dans la meme var.
-              uxkl(i,k,l) = SUM(uscal(i,2:ny-1,k))
-              ucartxkl(i,k,l) = SUM(uscalcart(i,2:ny-1,k))
-              vcartxkl(i,k,l) = SUM(vscalcart(i,2:ny-1,k))
-              vxkl(i,k,l) = SUM(vscal(i,2:ny-1,k))
-              wxkl(i,k,l) = SUM(wscal(i,2:ny-1,k))
-              pxkl(i,k,l) = SUM(p(i,2:ny-1,k))
-              ptxkl(i,k,l) = SUM(pt(i,2:ny-1,k))
-              qvxkl(i,k,l) = SUM(qv(i,2:ny-1,k))
-              !Tair: ptot = p+pbar, Tair=pttot * (ptot/100000)^0.287 - 273.15
-              !RH = e / esat * 100, avec esat = 610.70 * 10^(7.5 * Tair / (237.3 + Tair)) et e = qvtot * 101325 / (qvtot * 0.378 + 0.622)
-              !vpd = esat * (1-RH/100)
-              txkl(i,k,l) = SUM(t_3dmyr(i,2:ny-1,k))
-              rhxkl(i,k,l) = SUM(rh_3dmyr(i,2:ny-1,k))
-              vpdxkl(i,k,l) = SUM((610.70 * 10**(7.5 * t_3dmyr(i,2:ny-1,k) / (237.3 + t_3dmyr(i,2:ny-1,k))))*(1-rh_3dmyr(i,2:ny-1,k)/100))
-              t2xkl(i,k,l) = SUM(t_3dmyr(i,2:ny-1,k)**2)
-              rh2xkl(i,k,l) = SUM(rh_3dmyr(i,2:ny-1,k)**2)
-              polxkl(i,k,l) = SUM(pol(i,2:ny-1,k))
-              !thetaxkl(i,k,l) calculé en début (à "IF (ROTATION.EQ.1) THEN", avant que uscal ne soit réalloué)
-              !Calcul des variances
-              u2xkl(i,k,l) = SUM((uscal(i,2:ny-1,k))**2)
-              v2xkl(i,k,l) = SUM((vscal(i,2:ny-1,k))**2)
-              w2xkl(i,k,l) = SUM((wscal(i,2:ny-1,k))**2)
-              pt2xkl(i,k,l) = SUM((pt(i,2:ny-1,k))**2)
-              qv2xkl(i,k,l) = SUM((qv(i,2:ny-1,k))**2)
-              pol2xkl(i,k,l) = SUM((pol(i,2:ny-1,k))**2)
-              !Calcul des skewness normalisées par les variances à la puissance 3/2
-              u3xkl(i,k,l) = SUM(uscal(i,2:ny-1,k)**3)
-              v3xkl(i,k,l) = SUM(vscal(i,2:ny-1,k)**3)
-              w3xkl(i,k,l) = SUM(wscal(i,2:ny-1,k)**3)
-              pt3xkl(i,k,l) = SUM(pt(i,2:ny-1,k)**3)
-              qv3xkl(i,k,l) = SUM(qv(i,2:ny-1,k)**3)
-              pol3xkl(i,k,l) = SUM(pol(i,2:ny-1,k)**3)
-              !Calcul des écarts-types normalisés par la moyenne locale
-              !Calcul des flux (sous-maille et flux totaux)
-              uwsousxkl(i,k,l) = SUM(uwsous(i,2:ny-1,k))
-              vwsousxkl(i,k,l) = SUM(vwsous(i,2:ny-1,k))
-              wptsousxkl(i,k,l) = SUM(wptsous(i,2:ny-1,k))
-              wqvsousxkl(i,k,l) = SUM(wqvsous(i,2:ny-1,k))
-              wpolsousxkl(i,k,l) = SUM(wpolsous(i,2:ny-1,k))
-              uwxkl(i,k,l) = SUM((uscal(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-              vwxkl(i,k,l) = SUM((vscal(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-              wptxkl(i,k,l) = SUM((pt(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-              wqvxkl(i,k,l) = SUM((qv(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-              wpolxkl(i,k,l) = SUM((pol(i,2:ny-1,k))*(wscal(i,2:ny-1,k)))
-              !Calcul des coefficients de corrélation croisée
-              !Attention les calculs sont probablement faux depuis le changement de calcul des variances
-              ruwxkl(i,k,l) = (uwxkl(i,k,l)+uwsousxkl(i,k,l))/SQRT(ABS(u2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
-              rwptxkl(i,k,l) = (wptxkl(i,k,l)+wptsousxkl(i,k,l))/SQRT(ABS(pt2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
-              rwqvxkl(i,k,l) = (wqvxkl(i,k,l)+wqvsousxkl(i,k,l))/SQRT(ABS(qv2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
-              rwpolxkl(i,k,l) = (wpolxkl(i,k,l)+wpolsousxkl(i,k,l))/SQRT(ABS(pol2xkl(i,k,l)))/SQRT(ABS(w2xkl(i,k,l)))
-              !Flux MuSiCA
-              shflxmoyxkl(i,k,l) = SUM(shflx_3d(i,2:ny-1,k))
-              latflxmoyxkl(i,k,l) = SUM(latflx_3d(i,2:ny-1,k))
-              co2flxmoyxkl(i,k,l) = SUM(co2flx_3d(i,2:ny-1,k))
-              rnflxmoyxkl(i,k,l) = SUM(rnflx_3d(i,2:ny-1,k))
-              dragflxmoyxkl(i,k,l) = SUM(dragflx_3d(i,2:ny-1,k))
-              !Est-ce que je suis sûre de moi pour le calcul de la TKE ?
-              tkemoyxkl(i,k,l) = SUM(tke(i,2:ny-1,k)) !Attention, uniquement la TKE de sousmaille ici!
-              !zsurl je ne sais pas comment gerer le /ny qui n'y etait pas quand il etait fait avant
-              zsurlxkl(i,k,l) = (zpscal(1,1,k)-0.7*Hcanopee)/(-SQRT(SQRT((uwxkl(i,k,l)+uwsousxkl(i,k,l))**2+(vwxkl(i,k,l)+vwsousxkl(i,k,l))**2))**3*(ptbar(1,1,k)+ptxkl(i,k,l))*(1+0.608*qvxkl(i,k,l))/(0.40*9.81*(wptxkl(i,k,l)+wptsousxkl(i,k,l)+0.608*wqvxkl(i,k,l)+0.608*wqvsousxkl(i,k,l))))
-              TsCxkl(i,k,l) = SUM(TsC(i,2:ny-1,k))
-              TsCsunxkl(i,k,l) = SUM(TsC_sun(i,2:ny-1,k))
-              TsCshadexkl(i,k,l) = SUM(TsC_shade(i,2:ny-1,k))
-
-              !Hauteur de pbl non ajoutée
-
-              ! Replace nan and huge values
-            ENDDO
-
-            !flux quantite de mouvement a la surface pour drag
+            ! flux de quantite de mouvement a la surface pour drag
             dragflxmoyxkl(i,1,l) = SUM(SQRT(usflx(i,2:ny-1)**2 + vsflx(i,2:ny-1)**2))
-
             DO k=1, nzsoil
               tsoilxkl(i,k,l) = SUM(tsoil(i,2:ny-1,k))
               qsoilxkl(i,k,l) = SUM(qsoil(i,2:ny-1,k))
             ENDDO
-
           ENDDO
           where (abs(ruwxkl(:,:,l))>HUGE(abs(ruwxkl(:,:,l)))) ruwxkl(:,:,l)=-999.
           where (abs(rwptxkl(:,:,l))>HUGE(abs(rwptxkl(:,:,l)))) rwptxkl(:,:,l)=-999.
@@ -3980,8 +4007,6 @@
         deallocate ( txkl )
         deallocate ( rhxkl )
         deallocate ( vpdxkl )
-        deallocate ( t_3dmyr )
-        deallocate ( rh_3dmyr )
         deallocate ( polxkl )
         deallocate ( thetaxkl )
         deallocate ( pt2xkl )
