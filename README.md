@@ -106,6 +106,9 @@ ccc_msub run_irene.sh
 Le code est séquentiel : les cœurs demandés (`#MSUB -c`) servent uniquement à
 obtenir de la mémoire (~1,8 Go par cœur sur rome). Augmenter `-c` si le job est
 tué faute de mémoire ; le pic mémoire est indiqué dans le fichier `.e`.
+L'essentiel de la mémoire va aux ~65 champs 3D (nx×ny×nz) : environ 1,4 Go pour
+la grille d'exemple 171×171×140. Avec HETEROGENY, une cinquantaine de tableaux
+(nx×nz) en double précision s'y ajoutent par fichier traité.
 
 ## Sorties
 
@@ -132,6 +135,26 @@ négatif... Pour les `.plt` binaires, la conversion est faite dans le programme
 (`TECDAT_M999`) ; pour les fichiers texte, par `nan2m999.sh` en fin de
 `run.sh` / `run_irene.sh`. Si l'exécutable est lancé directement :
 `./nan2m999.sh <fichiers>`.
+
+## Modifications affectant les résultats
+
+À garder en tête pour comparer avec des sorties produites par une version
+antérieure (détails dans `git log` et `CLAUDE.md`) :
+
+| Commit | Modification | Sorties concernées |
+|---|---|---|
+| `3d5b07a` | moyennes HETEROGENY par périodes (`moy_temps`, `duree_moy`) au lieu de l'ancien découpage `tttraces` | `Champs_y*.plt`, `Profil_moy_y.plt`, `arps.txt` |
+| `363583a` | gradient `ptgrad` calculé pour chaque fichier (indice hors bornes auparavant) | `Profile_time.plt` |
+| `dfea7af` | humidité relative : `e = qvtot·101325/(qvtot·0,378 + 0,622)` (parenthèses fausses auparavant, < 0,2 %) | `RH`, `RH2`, `vpd` de `Champs_y.plt` |
+| `12a601c` | calculs HETEROGENY en double précision : les moments centrés obtenus par différence de moments bruts étaient dominés par les erreurs d'arrondi | surtout `u3norm`, `ruw`, `zsurl`, `u2_nonnorm`, `Tair2`, `RH2` (`Champs_y.plt`, `Profil_moy_y.plt`) |
+| `c42b900` | écarts-types `SQRT(variance + 2/3·TKE sous-maille)` : `2/3` était une division entière (= 0) | `u2 v2 w2`, `u2_nonnorm v2_nonnorm w2_nonnorm` de `Champs_y.plt` |
+| `bced216` | conversion en degrés avec π au lieu de 3,14 (0,05 %) | `wind_dir1`, `wind_dir2` de `Profile_time.plt` |
+
+Les autres modifications récentes ne changent les résultats qu'au niveau de
+l'arrondi : section 4.11 réécrite (calcul environ 2 fois plus rapide, `59bd35c`),
+tableaux des quadrants réduits à des sommes sur les fichiers (mémoire
+indépendante du nombre de fichiers, `34dc5c6`), sorties dans `directory_output`
+(`58b6bf2`).
 
 ## Organisation du programme principal
 
