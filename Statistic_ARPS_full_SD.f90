@@ -2374,7 +2374,7 @@
                         (((p(i,j,k) + pbar(i,j,k))/100000)**0.287) - 273.15
                 esat_air = 610.70 * 10**(7.5 * t_air / (237.3 + t_air))
                 rh_air = (qv(i,j,k) + qvbar(i,j,k)) * 101325 / &
-                         (qv(i,j,k) + qvbar(i,j,k) * 0.378 + 0.622) / esat_air * 100
+                         ((qv(i,j,k) + qvbar(i,j,k)) * 0.378 + 0.622) / esat_air * 100
                 uxkl(i,k,l) = uxkl(i,k,l) + uscal(i,j,k)
                 ucartxkl(i,k,l) = ucartxkl(i,k,l) + uscalcart(i,j,k)
                 vcartxkl(i,k,l) = vcartxkl(i,k,l) + vscalcart(i,j,k)
