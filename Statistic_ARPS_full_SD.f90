@@ -3780,16 +3780,16 @@
                   REAL((0.5*(u2xkl(i,k,l)+v2xkl(i,k,l)+w2xkl(i,k,l))+tkemoyxkl(i,k,l))),&
                   REAL(thetaxkl(i,k,l)),REAL(ustar_per(l)),REAL(wstar_per(l)),REAL(wstarm_per(l)),&
                   REAL(thetavstar_per(l)),REAL(qvstar_per(l)),REAL(polstar_per(l)),&
-                  REAL(SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l)),&
-                  REAL(SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l)),&
-                  REAL(SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))/wstarm_per(l)),&
+                  REAL(SQRT(u2xkl(i,k,l)+2./3.*tkemoyxkl(i,k,l))/wstarm_per(l)),&
+                  REAL(SQRT(v2xkl(i,k,l)+2./3.*tkemoyxkl(i,k,l))/wstarm_per(l)),&
+                  REAL(SQRT(w2xkl(i,k,l)+2./3.*tkemoyxkl(i,k,l))/wstarm_per(l)),&
                   REAL(SQRT(pt2xkl(i,k,l))/thetastar_per(l)),&
                   REAL(SQRT(qv2xkl(i,k,l))/qvstar_per(l)),&
                   REAL(SQRT(pol2xkl(i,k,l))/polstar_per(l)),&
 
-                  REAL(SQRT(u2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))),&
-                  REAL(SQRT(v2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))),&
-                  REAL(SQRT(w2xkl(i,k,l)+2/3*tkemoyxkl(i,k,l))),&
+                  REAL(SQRT(u2xkl(i,k,l)+2./3.*tkemoyxkl(i,k,l))),&
+                  REAL(SQRT(v2xkl(i,k,l)+2./3.*tkemoyxkl(i,k,l))),&
+                  REAL(SQRT(w2xkl(i,k,l)+2./3.*tkemoyxkl(i,k,l))),&
                   REAL(SQRT(pt2xkl(i,k,l))),REAL(SQRT(qv2xkl(i,k,l))),REAL(SQRT(pol2xkl(i,k,l))),&
 
                   REAL(u3xkl(i,k,l)),REAL(v3xkl(i,k,l)),REAL(w3xkl(i,k,l)),&
