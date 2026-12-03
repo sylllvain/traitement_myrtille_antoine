@@ -1659,7 +1659,7 @@
             ! FIN AJOUT
 
           ENDDO
-          print *,'#### angle rotation canopy top = ',thetamoycts(kref,l)*180/3.141592654
+          print *,'#### angle rotation canopy top = ',thetamoycts(kref,l)*180./pi
 
           uscalcart = uscal
           vscalcart = vscal
@@ -2234,7 +2234,7 @@
                                     /(zpscal(1,1,k)-zpscal(1,1,k-1)) , &
                                 ((zpscal(1,1,k)-point_mesure)*vscal(i,j,k-1) + &
                                     (point_mesure-zpscal(1,1,k-1))*vscal(i,j,k))&
-                                    /(zpscal(1,1,k)-zpscal(1,1,k-1)) ),2*3.141592654)*180./3.141592654  !angle in degree, 0 to 360
+                                    /(zpscal(1,1,k)-zpscal(1,1,k-1)) ),2*pi)*180./pi  !angle in degree, 0 to 360
 
                   pression_musica(l) = pression_musica(l) + &
                                 ((zpscal(1,1,k)-point_mesure)*(pbar(i,j,k-1)+pprt(i,j,k-1)*rhobar(i,j,k-1)) + &
@@ -5557,7 +5557,7 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 			SQRT(ABS(pol2moytp(k,l)))/(polbar(1,1,k)+polmoytp(k,l)),zLobuk(k,l),&
 
-             thetamoycts(k,l)*180/3.14,ATAN(vbar(1,1,k)/ubar(1,1,k))*180/3.14,ptgrad(k,l),&
+             thetamoycts(k,l)*180./pi,ATAN(vbar(1,1,k)/ubar(1,1,k))*180./pi,ptgrad(k,l),&
 
              SQRT(SQRT((uwmoytp(k,l)+uwsousmoytp(k,l))**2+(vwmoytp(k,l)+vwsousmoytp(k,l))**2))/norm_uw,&
 
@@ -5652,7 +5652,7 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 			SQRT(ABS(pol2moytp(k,l)))/(polbar(1,1,k)+polmoytp(k,l)),zLobuk(k,l),&
 
-             thetamoycts(k,l)*180/3.14,ATAN(vbar(1,1,k)/ubar(1,1,k))*180/3.14,ptgrad(k,l),&
+             thetamoycts(k,l)*180./pi,ATAN(vbar(1,1,k)/ubar(1,1,k))*180./pi,ptgrad(k,l),&
 
              SQRT(SQRT((uwmoytp(k,l)+uwsousmoytp(k,l))**2+(vwmoytp(k,l)+vwsousmoytp(k,l))**2))/wstarm(l),&
 
@@ -5752,7 +5752,7 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
 			SQRT(ABS(pol2moytp(k,l)))/(polbar(1,1,k)+polmoytp(k,l)),zLobuk(k,l),&
 
-             thetamoycts(k,l)*180/3.14,ATAN(vbar(1,1,k)/ubar(1,1,k))*180/3.14,ptgrad(k,l),&
+             thetamoycts(k,l)*180./pi,ATAN(vbar(1,1,k)/ubar(1,1,k))*180./pi,ptgrad(k,l),&
 
              SQRT(SQRT((uwmoytp(k,l)+uwsousmoytp(k,l))**2+(vwmoytp(k,l)+vwsousmoytp(k,l))**2)),&
 
