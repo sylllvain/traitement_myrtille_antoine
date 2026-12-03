@@ -201,14 +201,17 @@
       REAL, allocatable ::  TsC_vent_moytp(:,:),TsC_w_moytp(:,:),TsC_pt_moytp(:,:),TsC_qv_moytp(:,:),TsC_pol_moytp(:,:),&
                                         TsC_TsC_moytp(:,:),TsC_tsoil_moytp(:,:),TsC_qsoil_moytp(:,:)
 
-      REAL, allocatable ::                uwI(:,:,:),uwII(:,:,:),uwIII(:,:,:),uwIV(:,:,:),uwInb(:,:,:),uwIInb(:,:,:),uwIIInb(:,:,:),uwIVnb(:,:,:),&
-               uwIm(:,:,:),uwIIm(:,:,:),uwIIIm(:,:,:),uwIVm(:,:,:),uwInbm(:,:,:),uwIInbm(:,:,:),uwIIInbm(:,:,:),uwIVnbm(:,:,:),&
-               wtI(:,:,:),wtII(:,:,:),wtIII(:,:,:),wtIV(:,:,:),wtInb(:,:,:),wtIInb(:,:,:),wtIIInb(:,:,:),wtIVnb(:,:,:),&
-               wtIm(:,:,:),wtIIm(:,:,:),wtIIIm(:,:,:),wtIVm(:,:,:),wtInbm(:,:,:),wtIInbm(:,:,:),wtIIInbm(:,:,:),wtIVnbm(:,:,:),&
-               wqI(:,:,:),wqII(:,:,:),wqIII(:,:,:),wqIV(:,:,:),wqInb(:,:,:),wqIInb(:,:,:),wqIIInb(:,:,:),wqIVnb(:,:,:),&
-               wqIm(:,:,:),wqIIm(:,:,:),wqIIIm(:,:,:),wqIVm(:,:,:),wqInbm(:,:,:),wqIInbm(:,:,:),wqIIInbm(:,:,:),wqIVnbm(:,:,:),&
-               wcI(:,:,:),wcII(:,:,:),wcIII(:,:,:),wcIV(:,:,:),wcInb(:,:,:),wcIInb(:,:,:),wcIIInb(:,:,:),wcIVnb(:,:,:),&
-               wcIm(:,:,:),wcIIm(:,:,:),wcIIIm(:,:,:),wcIVm(:,:,:),wcInbm(:,:,:),wcIInbm(:,:,:),wcIIInbm(:,:,:),wcIVnbm(:,:,:)
+      REAL, allocatable ::                uwI(:,:),uwII(:,:),uwIII(:,:),uwIV(:,:),uwInb(:,:),uwIInb(:,:),uwIIInb(:,:),uwIVnb(:,:),&
+               uwIm(:,:),uwIIm(:,:),uwIIIm(:,:),uwIVm(:,:),uwInbm(:,:),uwIInbm(:,:),uwIIInbm(:,:),uwIVnbm(:,:),&
+               wtI(:,:),wtII(:,:),wtIII(:,:),wtIV(:,:),wtInb(:,:),wtIInb(:,:),wtIIInb(:,:),wtIVnb(:,:),&
+               wtIm(:,:),wtIIm(:,:),wtIIIm(:,:),wtIVm(:,:),wtInbm(:,:),wtIInbm(:,:),wtIIInbm(:,:),wtIVnbm(:,:),&
+               wqI(:,:),wqII(:,:),wqIII(:,:),wqIV(:,:),wqInb(:,:),wqIInb(:,:),wqIIInb(:,:),wqIVnb(:,:),&
+               wqIm(:,:),wqIIm(:,:),wqIIIm(:,:),wqIVm(:,:),wqInbm(:,:),wqIInbm(:,:),wqIIInbm(:,:),wqIVnbm(:,:),&
+               wcI(:,:),wcII(:,:),wcIII(:,:),wcIV(:,:),wcInb(:,:),wcIInb(:,:),wcIIInb(:,:),wcIVnb(:,:),&
+               wcIm(:,:),wcIIm(:,:),wcIIIm(:,:),wcIVm(:,:),wcInbm(:,:),wcIInbm(:,:),wcIIInbm(:,:),wcIVnbm(:,:)
+      ! Quadrants : sommes sur les fichiers des fractions par fichier (moyenne = /nb_fil
+      ! dans SORTIDYNTEC) ; *IVII* : sommes des rapports IV/II par fichier
+      REAL, allocatable :: uwIVII(:,:),uwIVIIm(:,:),uwIVIInb(:,:),uwIVIInbm(:,:)
 
       REAL, allocatable :: x( :),y( :),z( :),zp( :, :, :)
       REAL, allocatable ::  zpsoil( :, :, :)    ! Physical height coordinate defined at
@@ -974,14 +977,15 @@
       allocate(rnflxmoytp_can(nb_fil,5),shflxmoytp_can(nb_fil,5),latflxmoytp_can(nb_fil,5),co2flxmoytp_can(nb_fil,5),tsurf(nb_fil,5),pbldpth_moytp(nb_fil))
       !cf definition de rnflxmoytp plus haut
 
-      allocate (uwI(nx,nz,nb_fil),uwII(nx,nz,nb_fil),uwIII(nx,nz,nb_fil),uwIV(nx,nz,nb_fil),uwInb(nx,nz,nb_fil),uwIInb(nx,nz,nb_fil),uwIIInb(nx,nz,nb_fil),uwIVnb(nx,nz,nb_fil),&
-               uwIm(nx,nz,nb_fil),uwIIm(nx,nz,nb_fil),uwIIIm(nx,nz,nb_fil),uwIVm(nx,nz,nb_fil),uwInbm(nx,nz,nb_fil),uwIInbm(nx,nz,nb_fil),uwIIInbm(nx,nz,nb_fil),uwIVnbm(nx,nz,nb_fil),&
-               wtI(nx,nz,nb_fil),wtII(nx,nz,nb_fil),wtIII(nx,nz,nb_fil),wtIV(nx,nz,nb_fil),wtInb(nx,nz,nb_fil),wtIInb(nx,nz,nb_fil),wtIIInb(nx,nz,nb_fil),wtIVnb(nx,nz,nb_fil),&
-               wtIm(nx,nz,nb_fil),wtIIm(nx,nz,nb_fil),wtIIIm(nx,nz,nb_fil),wtIVm(nx,nz,nb_fil),wtInbm(nx,nz,nb_fil),wtIInbm(nx,nz,nb_fil),wtIIInbm(nx,nz,nb_fil),wtIVnbm(nx,nz,nb_fil),&
-               wqI(nx,nz,nb_fil),wqII(nx,nz,nb_fil),wqIII(nx,nz,nb_fil),wqIV(nx,nz,nb_fil),wqInb(nx,nz,nb_fil),wqIInb(nx,nz,nb_fil),wqIIInb(nx,nz,nb_fil),wqIVnb(nx,nz,nb_fil),&
-               wqIm(nx,nz,nb_fil),wqIIm(nx,nz,nb_fil),wqIIIm(nx,nz,nb_fil),wqIVm(nx,nz,nb_fil),wqInbm(nx,nz,nb_fil),wqIInbm(nx,nz,nb_fil),wqIIInbm(nx,nz,nb_fil),wqIVnbm(nx,nz,nb_fil),&
-               wcI(nx,nz,nb_fil),wcII(nx,nz,nb_fil),wcIII(nx,nz,nb_fil),wcIV(nx,nz,nb_fil),wcInb(nx,nz,nb_fil),wcIInb(nx,nz,nb_fil),wcIIInb(nx,nz,nb_fil),wcIVnb(nx,nz,nb_fil),&
-               wcIm(nx,nz,nb_fil),wcIIm(nx,nz,nb_fil),wcIIIm(nx,nz,nb_fil),wcIVm(nx,nz,nb_fil),wcInbm(nx,nz,nb_fil),wcIInbm(nx,nz,nb_fil),wcIIInbm(nx,nz,nb_fil),wcIVnbm(nx,nz,nb_fil))
+      allocate (uwI(nx,nz),uwII(nx,nz),uwIII(nx,nz),uwIV(nx,nz),uwInb(nx,nz),uwIInb(nx,nz),uwIIInb(nx,nz),uwIVnb(nx,nz),&
+               uwIm(nx,nz),uwIIm(nx,nz),uwIIIm(nx,nz),uwIVm(nx,nz),uwInbm(nx,nz),uwIInbm(nx,nz),uwIIInbm(nx,nz),uwIVnbm(nx,nz),&
+               wtI(nx,nz),wtII(nx,nz),wtIII(nx,nz),wtIV(nx,nz),wtInb(nx,nz),wtIInb(nx,nz),wtIIInb(nx,nz),wtIVnb(nx,nz),&
+               wtIm(nx,nz),wtIIm(nx,nz),wtIIIm(nx,nz),wtIVm(nx,nz),wtInbm(nx,nz),wtIInbm(nx,nz),wtIIInbm(nx,nz),wtIVnbm(nx,nz),&
+               wqI(nx,nz),wqII(nx,nz),wqIII(nx,nz),wqIV(nx,nz),wqInb(nx,nz),wqIInb(nx,nz),wqIIInb(nx,nz),wqIVnb(nx,nz),&
+               wqIm(nx,nz),wqIIm(nx,nz),wqIIIm(nx,nz),wqIVm(nx,nz),wqInbm(nx,nz),wqIInbm(nx,nz),wqIIInbm(nx,nz),wqIVnbm(nx,nz),&
+               wcI(nx,nz),wcII(nx,nz),wcIII(nx,nz),wcIV(nx,nz),wcInb(nx,nz),wcIInb(nx,nz),wcIIInb(nx,nz),wcIVnb(nx,nz),&
+               wcIm(nx,nz),wcIIm(nx,nz),wcIIIm(nx,nz),wcIVm(nx,nz),wcInbm(nx,nz),wcIInbm(nx,nz),wcIIInbm(nx,nz),wcIVnbm(nx,nz),&
+               uwIVII(nx,nz),uwIVIIm(nx,nz),uwIVIInb(nx,nz),uwIVIInbm(nx,nz))
 
       ventmoytp = 0.            !
       vent2moytp = 0.           !
@@ -1169,6 +1173,10 @@
       wcIInbm=0.
       wcIIInbm=0.
       wcIVnbm=0.
+      uwIVII=0.
+      uwIVIIm=0.
+      uwIVIInb=0.
+      uwIVIInbm=0.
 
 !-----------------------------------------------------------------------
 !  3.5 Fichiers MuSICA : noms, ouverture de input_musica*.dat
@@ -2190,14 +2198,15 @@
                            TsC_vent_moytp(:,l),TsC_w_moytp(:,l),TsC_pt_moytp(:,l),TsC_qv_moytp(:,l),TsC_pol_moytp(:,l),&
                    TsC_TsC_moytp(:,l),TsC_tsoil_moytp(:,l),TsC_qsoil_moytp(:,l), &
 
-               uwI(:,:,l),uwII(:,:,l),uwIII(:,:,l),uwIV(:,:,l),uwInb(:,:,l),uwIInb(:,:,l),uwIIInb(:,:,l),uwIVnb(:,:,l),&
-               uwIm(:,:,l),uwIIm(:,:,l),uwIIIm(:,:,l),uwIVm(:,:,l),uwInbm(:,:,l),uwIInbm(:,:,l),uwIIInbm(:,:,l),uwIVnbm(:,:,l),&
-               wtI(:,:,l),wtII(:,:,l),wtIII(:,:,l),wtIV(:,:,l),wtInb(:,:,l),wtIInb(:,:,l),wtIIInb(:,:,l),wtIVnb(:,:,l),&
-               wtIm(:,:,l),wtIIm(:,:,l),wtIIIm(:,:,l),wtIVm(:,:,l),wtInbm(:,:,l),wtIInbm(:,:,l),wtIIInbm(:,:,l),wtIVnbm(:,:,l),&
-               wqI(:,:,l),wqII(:,:,l),wqIII(:,:,l),wqIV(:,:,l),wqInb(:,:,l),wqIInb(:,:,l),wqIIInb(:,:,l),wqIVnb(:,:,l),&
-               wqIm(:,:,l),wqIIm(:,:,l),wqIIIm(:,:,l),wqIVm(:,:,l),wqInbm(:,:,l),wqIInbm(:,:,l),wqIIInbm(:,:,l),wqIVnbm(:,:,l),&
-               wcI(:,:,l),wcII(:,:,l),wcIII(:,:,l),wcIV(:,:,l),wcInb(:,:,l),wcIInb(:,:,l),wcIIInb(:,:,l),wcIVnb(:,:,l),&
-               wcIm(:,:,l),wcIIm(:,:,l),wcIIIm(:,:,l),wcIVm(:,:,l),wcInbm(:,:,l),wcIInbm(:,:,l),wcIIInbm(:,:,l),wcIVnbm(:,:,l) &
+               uwI,uwII,uwIII,uwIV,uwInb,uwIInb,uwIIInb,uwIVnb,&
+               uwIm,uwIIm,uwIIIm,uwIVm,uwInbm,uwIInbm,uwIIInbm,uwIVnbm,&
+               wtI,wtII,wtIII,wtIV,wtInb,wtIInb,wtIIInb,wtIVnb,&
+               wtIm,wtIIm,wtIIIm,wtIVm,wtInbm,wtIInbm,wtIIInbm,wtIVnbm,&
+               wqI,wqII,wqIII,wqIV,wqInb,wqIInb,wqIIInb,wqIVnb,&
+               wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm,&
+               wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
+               wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm,&
+               uwIVII,uwIVIIm,uwIVIInb,uwIVIInbm &
 
                            )
 
@@ -3326,6 +3335,7 @@
              wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm,&
              wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
              wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm,&
+             uwIVII,uwIVIIm,uwIVIInb,uwIVIInbm,&
               TsCmoytp,TsCsunmoytp,TsCshademoytp&
           )
 
@@ -4099,7 +4109,8 @@
                wqI,wqII,wqIII,wqIV,wqInb,wqIInb,wqIIInb,wqIVnb,&
                wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm,&
                wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
-               wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm)
+               wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm,&
+               uwIVII,uwIVIIm,uwIVIInb,uwIVIInbm)
 
       STOP
 
@@ -5159,6 +5170,7 @@
                wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm,&
                wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
                wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm, &
+               uwIVII,uwIVIIm,uwIVIInb,uwIVIInbm, &
                 TsCmoytp,TsCsunmoytp,TsCshademoytp&
              )
 
@@ -5205,14 +5217,16 @@
 
       z(nz),shflxmoytp(nz,nb_fil),latflxmoytp(nz,nb_fil),co2flxmoytp(nz,nb_fil),TsCmoytp(nz,nb_fil),TsCsunmoytp(nz,nb_fil),TsCshademoytp(nz,nb_fil)
 
-      REAL     uwI(nx,nz,nb_fil),uwII(nx,nz,nb_fil),uwIII(nx,nz,nb_fil),uwIV(nx,nz,nb_fil),uwInb(nx,nz,nb_fil),uwIInb(nx,nz,nb_fil),uwIIInb(nx,nz,nb_fil),uwIVnb(nx,nz,nb_fil),&
-               uwIm(nx,nz,nb_fil),uwIIm(nx,nz,nb_fil),uwIIIm(nx,nz,nb_fil),uwIVm(nx,nz,nb_fil),uwInbm(nx,nz,nb_fil),uwIInbm(nx,nz,nb_fil),uwIIInbm(nx,nz,nb_fil),uwIVnbm(nx,nz,nb_fil),&
-               wtI(nx,nz,nb_fil),wtII(nx,nz,nb_fil),wtIII(nx,nz,nb_fil),wtIV(nx,nz,nb_fil),wtInb(nx,nz,nb_fil),wtIInb(nx,nz,nb_fil),wtIIInb(nx,nz,nb_fil),wtIVnb(nx,nz,nb_fil),&
-               wtIm(nx,nz,nb_fil),wtIIm(nx,nz,nb_fil),wtIIIm(nx,nz,nb_fil),wtIVm(nx,nz,nb_fil),wtInbm(nx,nz,nb_fil),wtIInbm(nx,nz,nb_fil),wtIIInbm(nx,nz,nb_fil),wtIVnbm(nx,nz,nb_fil),&
-               wqI(nx,nz,nb_fil),wqII(nx,nz,nb_fil),wqIII(nx,nz,nb_fil),wqIV(nx,nz,nb_fil),wqInb(nx,nz,nb_fil),wqIInb(nx,nz,nb_fil),wqIIInb(nx,nz,nb_fil),wqIVnb(nx,nz,nb_fil),&
-               wqIm(nx,nz,nb_fil),wqIIm(nx,nz,nb_fil),wqIIIm(nx,nz,nb_fil),wqIVm(nx,nz,nb_fil),wqInbm(nx,nz,nb_fil),wqIInbm(nx,nz,nb_fil),wqIIInbm(nx,nz,nb_fil),wqIVnbm(nx,nz,nb_fil),&
-               wcI(nx,nz,nb_fil),wcII(nx,nz,nb_fil),wcIII(nx,nz,nb_fil),wcIV(nx,nz,nb_fil),wcInb(nx,nz,nb_fil),wcIInb(nx,nz,nb_fil),wcIIInb(nx,nz,nb_fil),wcIVnb(nx,nz,nb_fil),&
-               wcIm(nx,nz,nb_fil),wcIIm(nx,nz,nb_fil),wcIIIm(nx,nz,nb_fil),wcIVm(nx,nz,nb_fil),wcInbm(nx,nz,nb_fil),wcIInbm(nx,nz,nb_fil),wcIIInbm(nx,nz,nb_fil),wcIVnbm(nx,nz,nb_fil)
+      REAL     uwI(nx,nz),uwII(nx,nz),uwIII(nx,nz),uwIV(nx,nz),uwInb(nx,nz),uwIInb(nx,nz),uwIIInb(nx,nz),uwIVnb(nx,nz),&
+               uwIm(nx,nz),uwIIm(nx,nz),uwIIIm(nx,nz),uwIVm(nx,nz),uwInbm(nx,nz),uwIInbm(nx,nz),uwIIInbm(nx,nz),uwIVnbm(nx,nz),&
+               wtI(nx,nz),wtII(nx,nz),wtIII(nx,nz),wtIV(nx,nz),wtInb(nx,nz),wtIInb(nx,nz),wtIIInb(nx,nz),wtIVnb(nx,nz),&
+               wtIm(nx,nz),wtIIm(nx,nz),wtIIIm(nx,nz),wtIVm(nx,nz),wtInbm(nx,nz),wtIInbm(nx,nz),wtIIInbm(nx,nz),wtIVnbm(nx,nz),&
+               wqI(nx,nz),wqII(nx,nz),wqIII(nx,nz),wqIV(nx,nz),wqInb(nx,nz),wqIInb(nx,nz),wqIIInb(nx,nz),wqIVnb(nx,nz),&
+               wqIm(nx,nz),wqIIm(nx,nz),wqIIIm(nx,nz),wqIVm(nx,nz),wqInbm(nx,nz),wqIInbm(nx,nz),wqIIInbm(nx,nz),wqIVnbm(nx,nz),&
+               wcI(nx,nz),wcII(nx,nz),wcIII(nx,nz),wcIV(nx,nz),wcInb(nx,nz),wcIInb(nx,nz),wcIIInb(nx,nz),wcIVnb(nx,nz),&
+               wcIm(nx,nz),wcIIm(nx,nz),wcIIIm(nx,nz),wcIVm(nx,nz),wcInbm(nx,nz),wcIInbm(nx,nz),wcIIInbm(nx,nz),wcIVnbm(nx,nz)
+      ! sommes sur les fichiers (fractions et rapports IV/II par fichier)
+      REAL     uwIVII(nx,nz),uwIVIIm(nx,nz),uwIVIInb(nx,nz),uwIVIInbm(nx,nz)
 
       REAL, ALLOCATABLE :: xscal(:),yscal(:),zpscal(:,:,:),zc(:),zm(:,:,:),umoy(:),ugradz(:)
       
@@ -5774,16 +5788,16 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 
             ! z/zi avec le zi moyen sur les fichiers (l valait nb_fil+1 ici : hors bornes)
             write(11,*) xscal(i),zpscal(1,1,k),zpscal(1,1,k)/Hcanopee,log10(zpscal(1,1,k)/Hcanopee),zpscal(1,1,k)/(SUM(pbldpth_moytp)/nb_fil),zpscal(1,1,k),&
-               SUM(uwI(i,k,:))/nb_fil,SUM(uwII(i,k,:))/nb_fil,SUM(uwIII(i,k,:))/nb_fil,SUM(uwIV(i,k,:))/nb_fil,SUM(uwInb(i,k,:))/nb_fil,SUM(uwIInb(i,k,:))/nb_fil,SUM(uwIIInb(i,k,:))/nb_fil,SUM(uwIVnb(i,k,:))/nb_fil,&
-               SUM(uwIm(i,k,:))/nb_fil,SUM(uwIIm(i,k,:))/nb_fil,SUM(uwIIIm(i,k,:))/nb_fil,SUM(uwIVm(i,k,:))/nb_fil,SUM(uwInbm(i,k,:))/nb_fil,SUM(uwIInbm(i,k,:))/nb_fil,SUM(uwIIInbm(i,k,:))/nb_fil,SUM(uwIVnbm(i,k,:))/nb_fil,&
-               SUM(wtI(i,k,:))/nb_fil,SUM(wtII(i,k,:))/nb_fil,SUM(wtIII(i,k,:))/nb_fil,SUM(wtIV(i,k,:))/nb_fil,SUM(wtInb(i,k,:))/nb_fil,SUM(wtIInb(i,k,:))/nb_fil,SUM(wtIIInb(i,k,:))/nb_fil,SUM(wtIVnb(i,k,:))/nb_fil,&
-               SUM(wtIm(i,k,:))/nb_fil,SUM(wtIIm(i,k,:))/nb_fil,SUM(wtIIIm(i,k,:))/nb_fil,SUM(wtIVm(i,k,:))/nb_fil,SUM(wtInbm(i,k,:))/nb_fil,SUM(wtIInbm(i,k,:))/nb_fil,SUM(wtIIInbm(i,k,:))/nb_fil,SUM(wtIVnbm(i,k,:))/nb_fil,&
-               SUM(wqI(i,k,:))/nb_fil,SUM(wqII(i,k,:))/nb_fil,SUM(wqIII(i,k,:))/nb_fil,SUM(wqIV(i,k,:))/nb_fil,SUM(wqInb(i,k,:))/nb_fil,SUM(wqIInb(i,k,:))/nb_fil,SUM(wqIIInb(i,k,:))/nb_fil,SUM(wqIVnb(i,k,:))/nb_fil,&
-               SUM(wqIm(i,k,:))/nb_fil,SUM(wqIIm(i,k,:))/nb_fil,SUM(wqIIIm(i,k,:))/nb_fil,SUM(wqIVm(i,k,:))/nb_fil,SUM(wqInbm(i,k,:))/nb_fil,SUM(wqIInbm(i,k,:))/nb_fil,SUM(wqIIInbm(i,k,:))/nb_fil,SUM(wqIVnbm(i,k,:))/nb_fil,&
-               SUM(wcI(i,k,:))/nb_fil,SUM(wcII(i,k,:))/nb_fil,SUM(wcIII(i,k,:))/nb_fil,SUM(wcIV(i,k,:))/nb_fil,SUM(wcInb(i,k,:))/nb_fil,SUM(wcIInb(i,k,:))/nb_fil,SUM(wcIIInb(i,k,:))/nb_fil,SUM(wcIVnb(i,k,:))/nb_fil,&
-               SUM(wcIm(i,k,:))/nb_fil,SUM(wcIIm(i,k,:))/nb_fil,SUM(wcIIIm(i,k,:))/nb_fil,SUM(wcIVm(i,k,:))/nb_fil,SUM(wcInbm(i,k,:))/nb_fil,SUM(wcIInbm(i,k,:))/nb_fil,SUM(wcIIInbm(i,k,:))/nb_fil,SUM(wcIVnbm(i,k,:))/nb_fil,&
-               SUM(uwIV(i,k,:)/uwII(i,k,:))/nb_fil,SUM(uwIVm(i,k,:)/uwIIm(i,k,:))/nb_fil,&
-               SUM(uwIVnb(i,k,:)/uwIInb(i,k,:))/nb_fil,SUM(uwIVnbm(i,k,:)/uwIInbm(i,k,:))/nb_fil
+               uwI(i,k)/nb_fil,uwII(i,k)/nb_fil,uwIII(i,k)/nb_fil,uwIV(i,k)/nb_fil,uwInb(i,k)/nb_fil,uwIInb(i,k)/nb_fil,uwIIInb(i,k)/nb_fil,uwIVnb(i,k)/nb_fil,&
+               uwIm(i,k)/nb_fil,uwIIm(i,k)/nb_fil,uwIIIm(i,k)/nb_fil,uwIVm(i,k)/nb_fil,uwInbm(i,k)/nb_fil,uwIInbm(i,k)/nb_fil,uwIIInbm(i,k)/nb_fil,uwIVnbm(i,k)/nb_fil,&
+               wtI(i,k)/nb_fil,wtII(i,k)/nb_fil,wtIII(i,k)/nb_fil,wtIV(i,k)/nb_fil,wtInb(i,k)/nb_fil,wtIInb(i,k)/nb_fil,wtIIInb(i,k)/nb_fil,wtIVnb(i,k)/nb_fil,&
+               wtIm(i,k)/nb_fil,wtIIm(i,k)/nb_fil,wtIIIm(i,k)/nb_fil,wtIVm(i,k)/nb_fil,wtInbm(i,k)/nb_fil,wtIInbm(i,k)/nb_fil,wtIIInbm(i,k)/nb_fil,wtIVnbm(i,k)/nb_fil,&
+               wqI(i,k)/nb_fil,wqII(i,k)/nb_fil,wqIII(i,k)/nb_fil,wqIV(i,k)/nb_fil,wqInb(i,k)/nb_fil,wqIInb(i,k)/nb_fil,wqIIInb(i,k)/nb_fil,wqIVnb(i,k)/nb_fil,&
+               wqIm(i,k)/nb_fil,wqIIm(i,k)/nb_fil,wqIIIm(i,k)/nb_fil,wqIVm(i,k)/nb_fil,wqInbm(i,k)/nb_fil,wqIInbm(i,k)/nb_fil,wqIIInbm(i,k)/nb_fil,wqIVnbm(i,k)/nb_fil,&
+               wcI(i,k)/nb_fil,wcII(i,k)/nb_fil,wcIII(i,k)/nb_fil,wcIV(i,k)/nb_fil,wcInb(i,k)/nb_fil,wcIInb(i,k)/nb_fil,wcIIInb(i,k)/nb_fil,wcIVnb(i,k)/nb_fil,&
+               wcIm(i,k)/nb_fil,wcIIm(i,k)/nb_fil,wcIIIm(i,k)/nb_fil,wcIVm(i,k)/nb_fil,wcInbm(i,k)/nb_fil,wcIInbm(i,k)/nb_fil,wcIIInbm(i,k)/nb_fil,wcIVnbm(i,k)/nb_fil,&
+               uwIVII(i,k)/nb_fil,uwIVIIm(i,k)/nb_fil,&
+               uwIVIInb(i,k)/nb_fil,uwIVIInbm(i,k)/nb_fil
 
        enddo
     enddo
@@ -5938,7 +5952,8 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
                wqI,wqII,wqIII,wqIV,wqInb,wqIInb,wqIIInb,wqIVnb,&
                wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm,&
                wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,&
-               wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm &
+               wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm, &
+               uwIVII,uwIVIIm,uwIVIInb,uwIVIInbm &
 			   )
 
 	IMPLICIT none
@@ -5978,6 +5993,9 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
                wqIm(nx,nz),wqIIm(nx,nz),wqIIIm(nx,nz),wqIVm(nx,nz),wqInbm(nx,nz),wqIInbm(nx,nz),wqIIInbm(nx,nz),wqIVnbm(nx,nz),&
                wcI(nx,nz),wcII(nx,nz),wcIII(nx,nz),wcIV(nx,nz),wcInb(nx,nz),wcIInb(nx,nz),wcIIInb(nx,nz),wcIVnb(nx,nz),&
                wcIm(nx,nz),wcIIm(nx,nz),wcIIIm(nx,nz),wcIVm(nx,nz),wcInbm(nx,nz),wcIInbm(nx,nz),wcIIInbm(nx,nz),wcIVnbm(nx,nz)
+    ! sommes sur les fichiers des rapports IV/II (u-w) ; rpoub : rapports non utilises
+    REAL       uwIVII(nx,nz),uwIVIIm(nx,nz),uwIVIInb(nx,nz),uwIVIInbm(nx,nz)
+    REAL       rpoub1(nx,nz),rpoub2(nx,nz)
 
 	REAL TsCmoy(nz,5),TsCsunmoy(nz),TsCshademoy(nz),tsoilmoy(nzsoil),qsoilmoy(nzsoil)
 	REAL TsC2moy(nz),TsCsun2moy(nz),TsCshade2moy(nz),tsoil2moy(nzsoil),qsoil2moy(nzsoil)
@@ -6250,22 +6268,22 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
       ENDDO
       
       CALL Quadrant(nx,ny,nz,uscal,wscal,umoy,wmoy,uwmoy,0.,&
-	                    uwI,uwII,uwIII,uwIV,uwInb,uwIInb,uwIIInb,uwIVnb)
+	                    uwI,uwII,uwIII,uwIV,uwInb,uwIInb,uwIIInb,uwIVnb,uwIVII,uwIVIInb)
       CALL Quadrant(nx,ny,nz,pt,wscal,ptmoy,wmoy,wptmoy,0.,&
-	                    wtI,wtII,wtIII,wtIV,wtInb,wtIInb,wtIIInb,wtIVnb)
+	                    wtI,wtII,wtIII,wtIV,wtInb,wtIInb,wtIIInb,wtIVnb,rpoub1,rpoub2)
       CALL Quadrant(nx,ny,nz,qv,wscal,qvmoy,wmoy,wqvmoy,0.,&
-	                    wqI,wqII,wqIII,wqIV,wqInb,wqIInb,wqIIInb,wqIVnb)
+	                    wqI,wqII,wqIII,wqIV,wqInb,wqIInb,wqIIInb,wqIVnb,rpoub1,rpoub2)
       CALL Quadrant(nx,ny,nz,pol,wscal,polmoy,wmoy,wpolmoy,0.,&
-	                    wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb)
+	                    wcI,wcII,wcIII,wcIV,wcInb,wcIInb,wcIIInb,wcIVnb,rpoub1,rpoub2)
 
       CALL Quadrant(nx,ny,nz,uscal,wscal,umoy,wmoy,uwmoy,3.,&
-	                    uwIm,uwIIm,uwIIIm,uwIVm,uwInbm,uwIInbm,uwIIInbm,uwIVnbm)
+	                    uwIm,uwIIm,uwIIIm,uwIVm,uwInbm,uwIInbm,uwIIInbm,uwIVnbm,uwIVIIm,uwIVIInbm)
       CALL Quadrant(nx,ny,nz,pt,wscal,ptmoy,wmoy,wptmoy,3.,&
-	                    wtIm,wtIIm,wtIIIm,wtIVm,wtInbm,wtIInbm,wtIIInbm,wtIVnbm)
+	                    wtIm,wtIIm,wtIIIm,wtIVm,wtInbm,wtIInbm,wtIIInbm,wtIVnbm,rpoub1,rpoub2)
       CALL Quadrant(nx,ny,nz,qv,wscal,qvmoy,wmoy,wqvmoy,3.,&
-	                    wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm)
+	                    wqIm,wqIIm,wqIIIm,wqIVm,wqInbm,wqIInbm,wqIIInbm,wqIVnbm,rpoub1,rpoub2)
       CALL Quadrant(nx,ny,nz,pol,wscal,polmoy,wmoy,wpolmoy,3.,&
-	                    wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm)
+	                    wcIm,wcIIm,wcIIIm,wcIVm,wcInbm,wcIInbm,wcIIInbm,wcIVnbm,rpoub1,rpoub2)
 
 !-------------------------------------------------------------------------------
       DEALLOCATE(tmp_vent2)
@@ -6279,7 +6297,12 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
 !*****************************************************************************
 
 	SUBROUTINE Quadrant(nx,ny,nz,uscal,wscal,umoy,wmoy,uwmoy,coef,&
-	                    uwI,uwII,uwIII,uwIV,uwInb,uwIInb,uwIIInb,uwIVnb)
+	                    suwI,suwII,suwIII,suwIV,suwInb,suwIInb,suwIIInb,suwIVnb,&
+	                    srIVII,srIVIInb)
+
+	! Fractions par quadrant pour le fichier courant (uwI... locaux), ajoutees
+	! aux sommes sur les fichiers suwI... ; srIVII, srIVIInb : sommes des
+	! rapports uwIV/uwII et uwIVnb/uwIInb du fichier.
 
 	IMPLICIT none
 
@@ -6288,12 +6311,17 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
     REAL uscal(nx,ny,nz),wscal(nx,ny,nz)
     REAL umoy(nz),wmoy(nz),uwmoy(nz)
     REAL coef
+    REAL suwI(nx,nz),suwII(nx,nz),suwIII(nx,nz),suwIV(nx,nz),suwInb(nx,nz),suwIInb(nx,nz),suwIIInb(nx,nz),suwIVnb(nx,nz)
+    REAL srIVII(nx,nz),srIVIInb(nx,nz)
     REAL uwI(nx,nz),uwII(nx,nz),uwIII(nx,nz),uwIV(nx,nz),uwInb(nx,nz),uwIInb(nx,nz),uwIIInb(nx,nz),uwIVnb(nx,nz)
     
     INTEGER i,j,k
     REAL nb_tot,uw_tot
     
     !--------------------------------------
+
+    uwI=0. ; uwII=0. ; uwIII=0. ; uwIV=0.
+    uwInb=0. ; uwIInb=0. ; uwIIInb=0. ; uwIVnb=0.
         
     DO k=2,nz-1
 
@@ -6355,6 +6383,12 @@ where (abs(zLobuk)>HUGE(abs(zLobuk))) zLobuk=-9999999999. !if value is infinity
       
     ENDDO
     
+    ! Ajout aux sommes sur les fichiers
+    suwI=suwI+uwI ; suwII=suwII+uwII ; suwIII=suwIII+uwIII ; suwIV=suwIV+uwIV
+    suwInb=suwInb+uwInb ; suwIInb=suwIInb+uwIInb ; suwIIInb=suwIIInb+uwIIInb ; suwIVnb=suwIVnb+uwIVnb
+    srIVII=srIVII+uwIV/uwII
+    srIVIInb=srIVIInb+uwIVnb/uwIInb
+
     RETURN
 
     END
